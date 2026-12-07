@@ -81,6 +81,19 @@ a.md-c:hover{filter:brightness(.97);}
 .card .porte-fiche b,.card .md-c b{color:var(--forest-dark)!important;}
 .md-note{background:#EAF3EC;border-radius:14px;padding:11px 14px;font:500 14.5px/1.45 var(--body);color:var(--forest-dark);margin:4px 0 8px;}
 .md-note a{color:var(--c-res);font-weight:800;}
+.dir-card{--gc:#1F3329;position:relative;border:0!important;border-left:6px solid var(--gc)!important;border-radius:16px;box-shadow:0 2px 10px rgba(31,51,41,.08);padding:15px 15px 15px 14px;transition:transform .15s, box-shadow .15s;}
+.dir-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,51,41,.13);}
+.dir-av{background:var(--gc)!important;color:#fff!important;width:48px;height:48px;font-size:16px;}
+.dir-tag{background:color-mix(in srgb,var(--gc) 14%,#fff)!important;color:var(--gc)!important;font-size:12px;padding:4px 10px;}
+.dir-nm{font-size:17px;}
+.dir-org{color:var(--gc)!important;}
+.dir-ds{font-size:14px;line-height:1.55;color:#3A372C;}
+.dir-for{display:inline-block;align-self:flex-start;background:#F6F1E7;border-radius:8px;padding:3px 8px;margin-top:2px;}
+.dir-lk a{background:color-mix(in srgb,var(--gc) 10%,#fff)!important;border-color:color-mix(in srgb,var(--gc) 35%,#fff)!important;color:var(--gc)!important;}
+.dir-go{color:var(--gc);}
+.dir-chip{border-color:color-mix(in srgb,var(--gc) 35%,#fff)!important;color:var(--gc)!important;}
+.dir-chip[aria-pressed="true"]{background:var(--gc)!important;border-color:var(--gc)!important;color:#fff!important;}
+@media(min-width:760px){.dir-list{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;}}
 </style>
 <style>
   :root{
@@ -1752,8 +1765,10 @@ function pickBtn(k,i,title,sub){ const d=DREAMS.find(x=>x.k===k), p=progressOf(k
   return h('button',{class:'pick p'+i+(sug?' suggest':''), 'data-k':k, onclick:()=>go('dream',k)},
     `<span class="pick-e">${d.e}</span><span class="pick-b"><b>${title||d.pick}</b><small>${sub||d.sub}</small><span class="pick-p"><span class="dots" aria-label="Niveau ${p.lv} sur ${p.max}">${dots}</span>${p.lv>=p.max?'✓ Tout exploré':p.lv?'Continuer →':'Commencer →'}</span></span><em class="reco-tag">👉 Conseillé</em>`); }
 const dirIni=n=>n.replace(/[^A-Za-zÀ-ÿ' -]/g,'').split(/[\s-]+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-function dirMed([r,n,o,u]){ return `<a class="dir-card" href="${u}" target="_blank" rel="noopener"><span class="dir-av">${dirIni(n)}</span><span class="dir-bd"><span class="dir-tag">📍 ${r}</span><span class="dir-nm">${n}</span><span class="dir-org">${o}</span></span><span class="dir-go" aria-hidden="true">→</span></a>`; }
-function dirPro([n,r,x],g,gi){ return `<div class="dir-card" data-g="${gi}"><span class="dir-av alt">${dirIni(n)}</span><span class="dir-bd"><span class="dir-tag">${g.e} ${g.label}</span><span class="dir-nm">${n}</span>${x&&x.org?`<span class="dir-org">${x.org}</span>`:''}<span class="dir-ds">${x&&x.d?x.d:r}</span>${x&&x.pour?`<span class="dir-for">👥 Pour : ${x.pour}</span>`:''}${x&&x.l&&x.l.length?`<span class="dir-lk">${x.l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</span>`:''}</span></div>`; }
+const GC=['#2E6A8E','#C0612F','#3E7D4F','#7A4E8C','#B8891A','#2C8C8C','#B5485D','#4F5D8C','#6E7A42','#8E4A33'];
+const gcol=gi=>GC[gi%GC.length];
+function dirMed([r,n,o,u]){ return `<a class="dir-card" style="--gc:#3E7D4F" href="${u}" target="_blank" rel="noopener"><span class="dir-av">${dirIni(n)}</span><span class="dir-bd"><span class="dir-tag">📍 ${r}</span><span class="dir-nm">${n}</span><span class="dir-org">${o}</span></span><span class="dir-go" aria-hidden="true">→</span></a>`; }
+function dirPro([n,r,x],g,gi){ return `<div class="dir-card" data-g="${gi}" style="--gc:${gcol(gi)}"><span class="dir-av">${dirIni(n)}</span><span class="dir-bd"><span class="dir-tag">${g.e} ${g.label}</span><span class="dir-nm">${n}</span>${x&&x.org?`<span class="dir-org">${x.org}</span>`:''}<span class="dir-ds">${x&&x.d?x.d:r}</span>${x&&x.pour?`<span class="dir-for">👥 Pour : ${x.pour}</span>`:''}${x&&x.l&&x.l.length?`<span class="dir-lk">${x.l.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</span>`:''}</span></div>`; }
 function dirTeam(){ return `<div class="dir"><div class="dir-list">${COLLAB_GROUPS.map((g,gi)=>g.m.map(m=>dirPro(m,g,gi)).join('')).join('')}</div></div>`; }
 function prosNode(){
   const nPros=COLLAB_GROUPS.reduce((t,g)=>t+g.m.length,0);
@@ -1763,7 +1778,7 @@ function prosNode(){
   <div class="dir-tabs" role="tablist"><button class="dir-tab" role="tab" data-t="med" aria-selected="true">🗺️ Médiateurs<small>${MEDIATEURS.length}</small></button><button class="dir-tab" role="tab" data-t="th" aria-selected="false">🧩 Thématiques<small>${THEMES.length}</small></button><button class="dir-tab" role="tab" data-t="pro" aria-selected="false">🤝 Professionnels<small>${nPros}</small></button></div>
   <div class="dir-pane" data-p="med"><div class="dir-list">${MEDIATEURS.map(dirMed).join('')}</div></div>
   <div class="dir-pane" data-p="th" hidden><p class="dir-lead">Dans chaque thématique, un <b>médiateur</b> anime sa filière, à chaque échelle, et la relie aux autres. Ces rôles sont <b>à pourvoir</b>&nbsp;: choisissez une thématique pour vous proposer.</p><div class="md-chips">${thLinks()}</div></div>
-  <div class="dir-pane" data-p="pro" hidden><div class="dir-chips">${['Tous',...COLLAB_GROUPS.map(g=>g.e+' '+g.label)].map((l,i)=>`<button class="dir-chip" data-g="${i-1}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>
+  <div class="dir-pane" data-p="pro" hidden><div class="dir-chips">${['Tous',...COLLAB_GROUPS.map(g=>g.e+' '+g.label)].map((l,i)=>`<button class="dir-chip" data-g="${i-1}" aria-pressed="${i===0}" style="--gc:${i?gcol(i-1):'#1F3329'}">${l}</button>`).join('')}</div>
   <div class="dir-list">${COLLAB_GROUPS.map((g,gi)=>g.m.map(m=>dirPro(m,g,gi)).join('')).join('')}</div></div>
   <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur dans ma région')}">🗺️ Je deviens médiateur de ma région</a><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique')}">🧩 Je deviens médiateur d'une thématique</a><a class="sec" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Rejoindre les professionnels du réseau')}">🤝 Je rejoins les professionnels</a></div></div>`;
   w.querySelectorAll('.dir-tab').forEach(t=>t.onclick=()=>{ w.querySelectorAll('.dir-tab').forEach(x=>x.setAttribute('aria-selected',x===t)); w.querySelectorAll('.dir-pane').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t); });

@@ -125,6 +125,16 @@ a.md-c:hover{filter:brightness(.97);}
 .ag-ok p{margin:0 0 12px;font:500 16px var(--body);color:var(--forest-dark);}
 .ag-go{display:inline-block;background:var(--c-agir);color:#fff!important;text-decoration:none;font:800 17px var(--display);padding:14px 30px;border-radius:999px;box-shadow:0 4px 12px rgba(192,97,47,.3);}
 #cardRoot[data-tab="agir"] .tab-sub{display:none;}
+.pb{margin:14px 0 6px;}
+.pb-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:12px;}
+.pb-ch span{font:700 14px var(--body);padding:7px 12px;border-radius:999px;background:#FBEDE6;color:#9A4524;}
+.pb-l{text-align:center;font:500 17px/1.45 var(--body);color:var(--forest-dark);margin:0 auto 14px;max-width:560px;}
+.card .pb b,.card .pb-st b{background:none!important;padding:0!important;color:var(--forest)!important;}
+.pb-st{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:820px;counter-reset:pb;}
+.pb-st li{position:relative;background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(31,51,41,.08);padding:14px 12px 12px;font:500 14.5px/1.4 var(--body);color:var(--forest-dark);text-align:center;}
+.pb-st li span{display:block;font-size:26px;margin-bottom:4px;}.pb-st li p{margin:0;}
+.pb-st li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--gold);z-index:1;}
+@media(max-width:640px){.pb-st{grid-template-columns:1fr;}.pb-st li{display:flex;align-items:center;gap:12px;text-align:left;}.pb-st li span{margin:0;}.pb-st li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%);}}
 </style>
 <style>
   :root{
@@ -1845,7 +1855,9 @@ function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.inne
 function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
-  add(h('p',{class:'hero-lead'},"Les problèmes individuels et collectifs proviennent de <b>l'organisation de notre société</b>."));
+  add(h('section',{class:'pb',id:'pb'},`<div class="pb-ch"><span>🚗 Accidents</span><span>🩺 Maladies</span><span>⚔️ Guerres</span><span>🏭 Pollution</span><span>💔 Tensions</span></div>
+    <p class="pb-l">Et si tout venait de <b>notre organisation</b>&nbsp;? Bien organisés, on évite les problèmes… ou on trouve <b>facilement les solutions</b>.</p>
+    <ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie mondiale</p></li></ol>`));
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
     const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
     <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis trouver les acteurs qui répondent à vos besoins</small></span><i>→</i></button>`);

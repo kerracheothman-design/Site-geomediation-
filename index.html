@@ -175,6 +175,16 @@ html{scroll-behavior:smooth;}
 .ess-h{font:800 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px;}
 .ess p:not(.ess-h){margin:6px 0;font:500 15.5px/1.5 var(--body);}
 .card .ess b{background:none!important;padding:0!important;color:#F3D77A!important;}
+.portes-s{text-align:center;font:500 15px/1.45 var(--body);color:var(--ink-soft);margin:-4px auto 14px;max-width:520px;}
+.card .portes-s b{background:none!important;padding:0!important;color:var(--forest)!important;}
+.plus-l{font:500 14.5px/1.5 var(--body);color:var(--ink-soft);margin:4px 0 12px;}
+.plus-l a{color:var(--c-dec);font-weight:800;}
+.plus-i{background:#fff;border-radius:14px;border-left:5px solid var(--c-dec);box-shadow:0 2px 8px rgba(31,51,41,.07);margin:0 0 10px;}
+.plus-i>summary{cursor:pointer;list-style:none;padding:13px 16px;font:800 16px var(--display);color:var(--forest-dark);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.plus-i>summary::-webkit-details-marker{display:none;}
+.plus-i>summary::after{content:'＋';flex:none;color:var(--c-dec);}
+.plus-i[open]>summary::after{content:'−';}
+.plus-i>section,.plus-i>div{margin:0 10px 12px;}
 </style>
 <style>
   :root{
@@ -1295,7 +1305,7 @@ const DEPART={k:'depart', type:'chips1', label:"Où en êtes-vous ?", opts:['�
 function L1(o){ return {intro:o.intro,
   fields:(()=>{ const q={k:'question', type:'chips1', label:`Et vous, avez-vous déjà posé LA question\u00a0?`, opts:["✅ Oui, c'est fait","📅 Je vais le faire","🌱 Bientôt"]}; return [...(o.pre||[]), ...(o.extra||[]), q]; })().concat([
           {k:'besoins', type:'area', label:o.labA+' <span style="font-weight:500;opacity:.7">(facultatif)</span>', ph:o.phA||''}, {k:'ressources', type:'area', label:o.labR+' <span style="font-weight:500;opacity:.7">(facultatif)</span>', ph:o.phR||''}])}; }
-function L2(ou, lab){ return {intro:`Où en est l'organisation ${ou}\u00a0? Notez chaque étape, de <b>0</b> (à imaginer) à <b>5</b> (bien en place).`,
+function L2(ou, lab){ return {intro:`Où en est l'organisation ${ou}\u00a0? Notez chaque étape, de <b>0</b> (à imaginer) à <b>5</b> (bien en place).<br><small>Exemple\u00a0: pour «\u00a0Besoins\u00a0», a-t-on demandé à chacun ce qui lui manque\u00a0?</small>`,
   fields:[{k:'eval', type:'stepsEval'}, {k:'projet', type:'area', label:lab||'Une idée de projet\u00a0?'}], details:[STEPS_DETAIL]}; }
 
 const ACTEURS=[
@@ -1621,7 +1631,7 @@ function renderDoc(){ const d=DOCS.find(x=>x.k===state.doc)||DOCS[0];
   const n=h('div',{class:'nav'}); n.append(h('button',{class:'btn btn-ghost', onclick:goBack},'← Retour'), h('button',{class:'btn btn-soft', onclick:()=>go('home')},'🏠 Menu principal')); add(n); }
 const DREAMS = [
   {k:'entreprise', e:'💼', cat:'Travail & association', defi:"Posez LA question à la prochaine réunion : 5 minutes suffisent.", pick:"Mon organisation professionnelle", sub:"Mon entreprise, mon établissement, mon association", dream:"améliorer l'organisation de <b>votre entreprise</b>, de <b>votre établissement</b>…", t:"Mon organisation professionnelle", levels:[
-    L1({qui:'à vos collaborateurs', intro:"Des <b>rôles clairs</b>, des <b>réunions efficaces</b>, des <b>résultats concrets</b>. Et si vous posiez <b>LA question</b> à votre équipe\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0»",
+    L1({qui:'à vos collaborateurs', intro:"Des <b>rôles clairs</b>, des <b>réunions efficaces</b>, des <b>résultats concrets</b>. Et si vous posiez <b>LA question</b> à votre équipe\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0» Ensuite, on recense ensemble les <b>besoins</b> et les <b>solutions</b>, puis on <b>co-construit les projets</b>.",
         extra:[{k:'leviers', type:'chips', label:'Par quoi aimeriez-vous commencer ?', opts:LEVIERS}], labA:"Vos besoins, pour vous ou pour l'équipe", labR:'Les solutions envisagées'}),
     L2('dans votre structure'),
     {intro:"🌱 Deux clés pour aller plus loin\u00a0:",
@@ -1629,10 +1639,10 @@ const DREAMS = [
      parts:[{h:"🧭 Un médiateur à vos côtés", p:"Il adapte la méthode à votre <b>métier</b>, et chacun trace sa <b>feuille de route</b>."},{h:"🔁 Les bonnes idées circulent", p:"Ce qui marche dans une équipe <b>inspire les autres</b>."}]}
   ]},
   {k:'idees', e:'🗺️', cat:'Territoire', defi:"Citez 3 acteurs près de chez vous, et dites-leur qu'un réseau existe.", pick:"L'organisation de nos territoires", sub:"Mon quartier, ma commune, ma région", dream:"un territoire où chacun trouve <b>ce dont il a besoin</b>, tout près de chez lui", t:"L'organisation de nos territoires", levels:[
-    L1({qui:'aux acteurs de votre territoire', pre:[{k:'echelle', type:'scales', label:'À quelle échelle aimeriez-vous agir\u00a0? <span class="q-hint">Précisez votre ou vos territoires : on vous met en relation avec les bons acteurs.</span>'},{k:'domaine', type:'chips', label:'Sur quelles thématiques\u00a0?', opts:THEMES.map(t=>t.e+' '+t.n)}, TEMOIGNAGE], intro:"Des <b>services à deux pas</b>, des <b>emplois qui ont du sens</b>, un <b>environnement respecté</b>. Et si vous posiez <b>LA question</b> aux acteurs de votre territoire\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0»", labA:'Vos besoins, pour vous ou pour tous', labR:'Vos ressources, les vôtres ou celles du territoire', phA:'ex. une place en crèche, un marché le soir, des pistes cyclables…', phR:'ex. mes talents de bricoleur, une asso dynamique, un jardin partagé…', }),
+    L1({qui:'aux acteurs de votre territoire', pre:[{k:'echelle', type:'scales', label:'À quelle échelle aimeriez-vous agir\u00a0? <span class="q-hint">Précisez votre ou vos territoires : on vous met en relation avec les bons acteurs.</span>'},{k:'domaine', type:'chips', label:'Sur quelles thématiques\u00a0?', opts:THEMES.map(t=>t.e+' '+t.n)},{k:'role', type:'cards1', label:"Et pour ces échanges, vous aimeriez…", opts:DEGRES.slice(0,3)}, TEMOIGNAGE], intro:"Des <b>services à deux pas</b>, des <b>emplois qui ont du sens</b>, un <b>environnement respecté</b>. C'est la <b>cohérence</b> entre enjeux sociaux, économiques et environnementaux\u00a0: grâce à une <b>gestion concertée</b>, chacun a sa place et valorise son <b>expertise d'usage</b>. Et si vous posiez <b>LA question</b> aux acteurs de votre territoire\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0» Ensuite, on met en commun les envies et les talents, et les habitants choisissent <b>ensemble</b> leurs projets.", labA:'Vos besoins, pour vous ou pour tous', labR:'Vos ressources, les vôtres ou celles du territoire', phA:'ex. une place en crèche, un marché le soir, des pistes cyclables…', phR:'ex. mes talents de bricoleur, une asso dynamique, un jardin partagé…', }),
     {intro:"Où en est l'organisation près de chez vous\u00a0? Notez chaque étape, de <b>0</b> (à imaginer) à <b>5</b> (bien en place).",
      fields:[{k:'evalEch', type:'stepsEvalMulti', src:'echelle'}, {k:'projet', type:'area', label:'Une idée de projet\u00a0?'}], details:[STEPS_DETAIL]},
-    {intro:"🌱 Deux clés pour aller plus loin\u00a0:", parts:[{h:"🗺️ L'aménagement du territoire", p:"La partie <b>concrète</b> de la géographie\u00a0: bien répartir les <b>habitants</b>, les <b>activités</b> et les <b>services</b>, pour répondre <b>durablement</b> aux besoins de chacun."}, {h:"🌍 La région, un tremplin", p:"Toutes les échelles se complètent. La <b>région</b> est assez petite pour se réunir, assez grande pour porter un vrai <b>plan de développement</b>. Et le <b>Sud-Ouest</b> en a tous les atouts\u00a0: <b>culture girondine</b>, <b>bassin de la Garonne</b>, <b>économies d'échelle</b>."}],
+    {intro:"🌱 Deux clés pour aller plus loin\u00a0:", parts:[{h:"🗺️ L'aménagement du territoire", p:"La partie <b>concrète</b> de la géographie\u00a0: améliorer la façon dont on <b>prend les décisions</b>, et bien répartir les <b>habitants</b>, les <b>activités</b> et les <b>services</b>, pour répondre <b>durablement</b> aux besoins de chacun."}, {h:"🌍 La région, un tremplin", p:"Toutes les échelles se complètent. La <b>région</b> est assez petite pour se réunir, assez grande pour porter un vrai <b>plan de développement</b>. Et le <b>Sud-Ouest</b> en a tous les atouts\u00a0: <b>culture girondine</b>, <b>bassin de la Garonne</b>, <b>économies d'échelle</b>. De quoi proposer des <b>prix raisonnables</b> tout en restant compétitifs, et <b>mutualiser les services</b> des 5 grands domaines dans un même quartier\u00a0: une vraie <b>transition organisationnelle et démocratique</b>."}],
      details:[
       {sum:"+ Les dossiers à consulter", html:`<p><b>En annexe des enjeux.</b> Plans régionaux, études, frise des géographes, exemple suisse, kits pratiques.</p><a class="ex-doc" href="#" onclick="openDocs();return false">📚 <span><b>Ouvrir les dossiers</b><small>Plans, études et kits</small></span><i>→</i></a>`},
       {sum:"+ Le déploiement en 6 étapes, et 2 gestes pour se lancer", html:`<p><b>Les 6 étapes du déploiement</b></p><ol class="steps6"><li>Structurer les acteurs de la transition</li><li>Sonder et échanger, pour créer la confiance</li><li>Co-construire la feuille de route de chaque filière, à court, moyen et long terme, et les accorder entre elles</li><li>Les faire valider par les institutions et les citoyens</li><li>Expérimenter et évaluer</li><li>Inspirer d'autres territoires, en France et ailleurs</li></ol>
@@ -1645,23 +1655,25 @@ const DREAMS = [
     {intro:"Votre <b>corps</b> est le <b>tableau de bord</b> de votre <b>état d'esprit</b>. Et si vous appreniez à le lire\u00a0?",
      fields:[{k:'lien', type:'chips1', label:"Voyez-vous le lien entre votre façon de penser et ce que vous vivez\u00a0?", opts:['✨ Oui, clairement','🌿 En partie','🌱 Je le découvre']},
              {k:'soi', type:'chips', label:'De quoi aimeriez-vous prendre soin\u00a0?', opts:DOM_NAMES}]},
-    {intro:"🚀 Pendant <b>7 jours</b>, notez chaque soir <b>une sensation</b> de votre corps… et <b>la pensée</b> qui l'accompagnait. Surprenant, non\u00a0?",
+    {intro:"🚀 Pendant <b>7 jours</b>, notez chaque soir <b>une sensation</b> de votre corps… et <b>la pensée</b> qui l'accompagnait. Surprenant, non\u00a0? Et pour commencer\u00a0: quelle attention portez-vous à chaque domaine de votre vie\u00a0?",
      fields:[{k:'indiv', type:'domainsEval'}, {k:'envie', type:'text', label:'Ce que vous avez remarqué', ph:'ex. mal au dos les jours de stress…'}]},
     {intro:"🌱 Trois clés pour aller plus loin\u00a0:",
-     parts:[{h:"🌿 Le plaisir de prendre soin de soi", p:"Bien dormir, bien manger, bouger, rire\u00a0: chaque petit soin du corps <b>apaise aussi l'esprit</b>."},
+     parts:[{h:"🌿 Le plaisir de prendre soin de soi", p:"Bien dormir, bien manger, bouger, rire\u00a0: chaque petit soin du corps <b>apaise aussi l'esprit</b>. Et notre psychologie se nourrit de notre <b>environnement</b>\u00a0: on prend soin des deux, en même temps."},
             {h:"⚖️ Le féminin et le masculin en soi", p:"Le féminin, c'est <b>écouter</b> ce que la vie nous dit. Le masculin, c'est <b>s'organiser</b> pour que ça se réalise. Quand les deux s'accordent, on se sent <b>aligné</b>."},
-            {h:"🧭 Le coaching global", p:"Une <b>cheville fragile</b>\u00a0? Elle peut parler d'une <b>difficulté à ancrer ses projets</b> dans le réel. Le coaching global vous aide à faire ces liens, en complément d'un suivi médical."}],
-     fields:[{k:'ecriture', type:'area', label:"✍️ Qui aimeriez-vous être\u00a0? Que voulez-vous vivre\u00a0?"}]}
+            {h:"🧭 Le coaching global", p:"Une <b>cheville fragile</b>\u00a0? Elle peut parler d'une <b>difficulté à ancrer ses projets</b> dans le réel. Le coaching global vous aide à faire ces liens, en complément d'un suivi médical."},
+            {h:"🎓 Et ensuite\u00a0?", p:"Des <b>ateliers</b>, des <b>formations</b> ou un <b>accompagnement adapté</b> à votre situation\u00a0: un médiateur vous oriente."}],
+     fields:[{k:'ecriture', type:'area', label:"✍️ Qui aimeriez-vous être\u00a0? Que voulez-vous vivre\u00a0? Dans quelle société\u00a0?"}]}
   ]},
   {k:'maison', e:'🏡', cat:'Famille & proches', defi:"Posez LA question au prochain repas, et notez les idées de chacun.", pick:"Mon organisation familiale", sub:"Mon foyer : famille, couple, colocation", dream:"une <b>vie de famille</b> encore plus <b>harmonieuse</b>", t:"Mon organisation familiale", levels:[
-    L1({qui:'à vos proches', intro:"Des <b>repas</b>, des <b>tâches</b> et un <b>budget</b> bien partagés… et plus de <b>temps ensemble</b>. Et si vous posiez <b>LA question</b> au prochain repas\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0»",
+    L1({qui:'à vos proches', intro:"Des <b>repas</b>, des <b>tâches</b> et un <b>budget</b> bien partagés… et plus de <b>temps ensemble</b>. Et si vous posiez <b>LA question</b> au prochain repas\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0» Ensuite, chacun <b>propose ses idées</b>, et l'on retient celles qui font l'<b>unanimité</b>.",
         extra:[{k:'cercle', type:'chips', label:'Avec qui\u00a0?', opts:['En couple','En famille','En colocation']},
                {k:'sujets', type:'chips', label:'Sur quels sujets\u00a0?', opts:['Repas','Tâches du quotidien','Budget','Agenda','Loisirs','Vacances']}],
         labA:'Les idées à proposer', labR:'Ce que chacun peut apporter'}),
     L2('en famille', 'Une idée à mettre en place ensemble'),
     {intro:"🌱 Deux clés pour aller plus loin\u00a0:",
      parts:[{h:"💬 Le cercle de parole", p:"Un souci, un projet\u00a0? On se réunit, chacun parle à son tour… et <b>tout le monde est écouté</b>."},
-            {h:"🍎 Des règles qui ont du sens", p:"Une bêtise\u00a0? Au repas suivant\u00a0: <b>fruits et légumes</b>. Pas pour punir, mais pour <b>nourrir le corps et l'esprit</b>, et retrouver son <b>calme</b>."},
+            {h:"🍎 Des règles qui ont du sens", p:"Sans conséquence, une règle tient mal. Une bêtise\u00a0? Au repas suivant\u00a0: <b>fruits et légumes</b>. Pas pour punir, mais pour <b>nourrir le corps et l'esprit</b>, retrouver sa <b>concentration</b> et apaiser sa <b>nervosité</b>."},
+            {h:"🎉 On célèbre", p:"Quand <b>chacun va bien</b>, toute la famille <b>rayonne</b>. Et à chaque idée mise en place, on <b>célèbre</b> ensemble\u00a0!"},
             {link:['pensee',"🧠 Mon organisation personnelle →"]}],
      fields:[]}
   ]},
@@ -1916,7 +1928,7 @@ function renderHome(){
     <ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol>
     <p class="pb-w">⏳ Et en attendant, vous pouvez déjà accéder aux <b>solutions adaptées à votre situation</b>, pour votre <b>épanouissement personnel et professionnel</b>.</p>`));
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
-    const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
+    const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><p class="portes-s">🧭 Une plateforme pour <b>accéder aux ressources de nos territoires</b>… et les <b>rendre plus visibles</b>.</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
     <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis trouver les acteurs qui répondent à vos besoins</small></span><i>→</i></button>`);
     s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>showTab(b.dataset.tab)); s.querySelector('.porte-fiche').onclick=()=>go('recap'); add(s); }
   add(h('div',{class:'hero-stats home-stats'},`<div class="hs-go" data-t="med" role="button" tabindex="0"><b>${MEDIATEURS.length}</b>médiateurs en région</div><div class="hs-go" data-t="pro" role="button" tabindex="0"><b>${COLLAB_GROUPS.reduce((n,g)=>n+g.m.length,0)}</b>professionnels engagés</div><div class="hs-go" data-t="th" role="button" tabindex="0"><b>${THEMES.length}</b>thématiques à animer</div>`));
@@ -1983,13 +1995,24 @@ function renderHome(){
   paintB(); add(bc);
   add(h('p',{class:'grp-h rv',id:'g-agir'},`<span class="gt">🚀 Agir<small>En 3 clics</small></span>`));
   add(agirNode());
+  add(h('section',{class:'soi rv',id:'soi'},`<p class="soi-t">Prendre soin de soi… <b>et de la société&nbsp;?</b></p>
+    <div class="soi-g"><div class="soi-c"><span>🙋</span><p>Difficile de se sentir concerné par l'organisation de la société quand on a déjà du mal à <b>s'organiser soi-même</b>…</p></div>
+    <div class="soi-x" aria-hidden="true">⇄</div>
+    <div class="soi-c"><span>🌍</span><p>…et difficile de <b>prendre soin de soi</b> dans un environnement mal organisé.</p></div></div>
+    <p class="soi-r">Pourquoi ne pas associer <b>enjeux individuels et collectifs</b>, pour que chacun avance <b>à son rythme</b>… en faisant avancer la société, tranquillement&nbsp;?</p>`));
+  add(audNode());
   add(fold('f-offres','💼 Nos accompagnements','Pour un individu, une famille, une entreprise, une filière, un territoire',[offresNode()]));
-  if(0) add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
-  if(0) add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
+  add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
+  add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
   add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Trouver les bons acteurs, ou nous rejoindre</small></span>`));
+  add(h('section',{class:'px rv',id:'paradoxe'},`<p class="px-h">Pourquoi la transition patine-t-elle&nbsp;?</p>
+    <p class="px-l">Démocratie, écologie, solidarité&nbsp;: des milliers de citoyens s'engagent… mais chacun dans son coin.</p>
+    <div class="px-g"><div class="px-c v"><p class="px-k">😕 Aujourd'hui</p><ol><li>🧩 Chacun agit de son côté</li><li>🤔 Difficile de s'y retrouver… et de faire confiance</li><li>📉 Beaucoup d'énergie, peu de résultats durables</li></ol></div>
+    <div class="px-c o"><p class="px-k">🌱 Et si on s'unissait&nbsp;?</p><ol><li>🤝 Une initiative commune</li><li>✅ La confiance revient</li><li>🧭 Un plan régional, construit ensemble</li><li>🎉 Des efforts qui portent enfin leurs fruits</li></ol></div></div>`));
   add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Des médiateurs, par territoire et par thématique</p>
     <p class="px-l">Ils <b>réunissent les acteurs</b>, <b>animent les échanges</b> et <b>relient les initiatives</b>.</p>
     <div class="md2"><div class="md-c t"><span>🗺️</span><b>Les médiateurs territoriaux</b><small>Ils relient tous les acteurs d'un territoire&nbsp;: région, département, bassin de vie, commune. <b>Au moins 10 par région.</b></small></div><div class="md-c m"><span>🧩</span><b>Les médiateurs thématiques</b><small>Ils animent leur thématique&nbsp;: économie, logement, santé, culture, environnement… <b>à chaque échelle.</b></small></div></div>
+    <p class="rp-d">🤝 Partout, le même duo&nbsp;: un <b>savoir-faire technique</b> et la <b>médiation</b> pour coopérer.</p>
     <p class="rp-d">🌍 Le but&nbsp;: un espace comme celui-ci pour <b>chaque région</b> et <b>chaque thématique</b>, avec ses sous-thématiques et toutes les échelles du territoire.</p>
     <div class="rp-sol"><p>💡 <b>Vous avez une solution pour votre territoire&nbsp;?</b> Nous avons une méthode pour la rendre <b>accessible au plus grand nombre</b>.</p><a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Ma solution pour le territoire')}">Je la présente →</a></div>`));
 
@@ -2016,7 +2039,12 @@ function renderHome(){
   add(h('section',{class:'site-sec rv', id:'contact'},`<div class="ct"><h2 class="site-h" style="color:var(--cream);justify-content:center">✉️ Contact</h2><p>Une <b>question</b>, une envie d'<b>agir</b> ou de <b>soutenir le projet</b> ? Écrivez-nous.</p>
     <div class="ct-b"><a class="c1" href="mailto:${CONTACT_MAIL}">✉️ Contacter un médiateur</a><a class="c2" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Soutenir Géomédiation')}">💚 Faire un don</a></div><small>Tout commence par <b>un échange</b>.</small><div id="ct-nom"></div><div class="socials"><p>Suivez Othman et la Géomédiation</p><div class="so-row">${SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div></div>`));  { const slot=$('ct-nom'); if(slot) slot.appendChild(nomNode()); }
 
-  { ['principe','mode'].forEach(i=>{ const e=$(i); if(e) e.remove(); }); const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
+  { const PL=[['paradoxe','🤔 Pourquoi la transition patine-t-elle ?'],['principe','🧭 Comment ça marche ?'],['mode','📇 Votre fiche acteur'],['vous','🙋 Vous êtes…'],['soi','🌱 Prendre soin de soi… et de la société']];
+    const body=h('div',{class:'plus-b'}); body.appendChild(h('p',{class:'plus-l'},"Toutes les ressources du site, rangées ici pour ceux qui veulent approfondir."));
+    PL.forEach(([id,t])=>{ const e=$(id); if(!e) return; const d=h('details',{class:'plus-i'}); d.innerHTML=`<summary>${t}</summary>`; e.classList.add('in'); const fh=e.querySelector('h2,h3,.px-h,.soi-t'); if(fh){ const ft=fh.textContent.replace(/[?\s\u00a0…]+$/,'').trim(); if(ft && t.includes(ft.slice(0,20))) fh.remove(); } d.appendChild(e); body.appendChild(d); });
+    ['f-accomp','f-quiz'].forEach(id=>{ const e=$(id); if(e){ e.classList.add('in'); body.appendChild(e); } });
+    body.appendChild(h('p',{class:'plus-l'},`🎞️ <a href="#" onclick="go('dream','comprendre');return false">Le projet en images</a> · 🌐 <a href="#" onclick="go('dream','reseau');return false">Le réseau en détail</a>`));
+    const fp=fold('f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation, profils, méthode…',[body]); const bn=$('f-method'); if(bn) bn.after(fp); const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
   add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
 }
 
@@ -2407,7 +2435,7 @@ function airy(){ document.querySelectorAll('#cardRoot .doc-art p, #cardRoot .lvl
 new MutationObserver(()=>airy()).observe(document.getElementById('cardRoot'),{childList:true,subtree:true}); airy();
 
 var MENU={
-  decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
+  decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération'],['f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation…']],
   agir:[],
   reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['f-med','🤝 Rejoindre le réseau','Compétences ou animation'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
   contact:[['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
@@ -2446,7 +2474,7 @@ function showTab(t,quiet){ if(!TABS.some(x=>x[0]===t)) t='accueil'; state.tab=t;
 addEventListener('popstate',()=>{ const t=location.hash.slice(1)||'accueil'; if(TABS.some(x=>x[0]===t)){ if(state.view!=='home'){ state.tab=t; state.view='home'; render(); } else showTab(t,true); } });
 function navGo(id){ restoreInl(); const sn=$('subnav'); if(sn) sn.hidden=true;
   if(id==='recap'){ go('recap'); scrollTo({top:0,behavior:'smooth'}); return; } if(id==='reseau'){ go('dream','reseau'); scrollTo({top:0,behavior:'smooth'}); return; }
-  const goTo=()=>{ const el=document.getElementById(id); if(!el) return; const t=tabOf(el); if(t&&t!=='all'&&t!==root.dataset.tab) showTab(t,true); if(el.tagName==='DETAILS') el.open=true; const pd=el.parentElement&&el.parentElement.closest('details'); if(pd) pd.open=true; el.classList.add('in'); el.scrollIntoView({behavior:'smooth',block:'start'}); };
+  const goTo=()=>{ const el=document.getElementById(id); if(!el) return; const t=tabOf(el); if(t&&t!=='all'&&t!==root.dataset.tab) showTab(t,true); if(el.tagName==='DETAILS') el.open=true; let pd=el.parentElement&&el.parentElement.closest('details'); while(pd){ pd.open=true; pd=pd.parentElement&&pd.parentElement.closest('details'); } el.classList.add('in'); el.scrollIntoView({behavior:'smooth',block:'start'}); };
   if(state.view!=='home'){ go('home'); setTimeout(goTo,350); } else goTo(); }
 document.querySelectorAll('.sitenav .nv').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 if(state.view==='home') showTab(state.tab||'accueil',true);

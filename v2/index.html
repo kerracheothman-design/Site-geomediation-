@@ -145,6 +145,7 @@ a.md-c:hover{filter:brightness(.97);}
 .card .qs-q b{background:none!important;padding:0!important;color:var(--qc)!important;font-weight:800;}
 .qs-q em{color:var(--qc)!important;font-size:18px;}
 .md-lk{color:var(--c-dec);font-weight:800;text-decoration:none;}
+.pb-v{text-align:center;font:500 15px/1.45 var(--body);color:var(--ink-soft);margin:-4px auto 14px;max-width:560px;font-style:italic;}
 </style>
 <style>
   :root{
@@ -1865,8 +1866,9 @@ function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.inne
 function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
-  add(h('section',{class:'pb',id:'pb'},`<div class="pb-ch"><span>🚗 Accidents</span><span>🩺 Maladies</span><span>⚔️ Guerres</span><span>🏭 Pollution</span><span>💔 Tensions</span></div>
+  add(h('section',{class:'pb',id:'pb'},`<div class="pb-ch"><span>🚗 Accidents</span><span>🩺 Maladies</span><span>⚔️ Guerres</span><span>🏭 Pollution</span><span>👊 Violences</span><span>📉 Crises économiques</span></div>
     <p class="pb-l">Et si tout venait de <b>notre organisation</b>&nbsp;? Bien organisés, on <b>limite les problèmes</b>… et on trouve <b>facilement les solutions</b>.</p>
+    <p class="pb-v">Et si, plutôt que de seulement condamner la violence, on s'attaquait à <b>ses origines</b>&nbsp;: le <b>bien-être psychique</b> de chacun, et l'<b>épanouissement économique et démocratique</b> de tous&nbsp;?</p>
     <ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol>
     <p class="pb-w">⏳ Et en attendant, vous pouvez déjà accéder aux <b>solutions adaptées à votre situation</b>, pour votre <b>épanouissement personnel et professionnel</b>.</p>`));
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];

@@ -138,6 +138,13 @@ a.md-c:hover{filter:brightness(.97);}
 .pb-st li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--gold);z-index:1;}
 @media(max-width:640px){.pb-st{grid-template-columns:1fr;}.pb-st li{display:flex;align-items:center;gap:12px;text-align:left;}.pb-st li span{margin:0;}.pb-st li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%);}}
 .pb-w{text-align:center;font:500 16px/1.45 var(--body);color:var(--forest-dark);margin:16px auto 0;max-width:560px;background:#FFF8E3;border-radius:14px;padding:12px 14px;}
+.qs-t{text-align:center;font-size:24px!important;}
+.qs-g{gap:12px!important;}
+.qs-q{--qc:#2F4A3B;background:color-mix(in srgb,var(--qc) 7%,#fff)!important;border:0!important;border-left:6px solid var(--qc)!important;border-radius:16px!important;box-shadow:0 2px 10px rgba(31,51,41,.08);padding:15px 14px!important;font-weight:500!important;font-size:16px!important;color:#2B2A22!important;}
+.qs-q:hover{box-shadow:0 6px 16px rgba(31,51,41,.14);}
+.qs-q i{width:44px;height:44px;border-radius:14px;background:var(--qc);display:flex;align-items:center;justify-content:center;font-size:22px!important;}
+.card .qs-q b{background:none!important;padding:0!important;color:var(--qc)!important;font-weight:800;}
+.qs-q em{color:var(--qc)!important;font-size:18px;}
 </style>
 <style>
   :root{
@@ -1892,17 +1899,17 @@ function renderHome(){
     add(mp); }
   add(h('p',{class:'grp-h rv',id:'g-decouvrir'},`<span class="gt">💡 Découvrir<small>L'organisation de la société&nbsp;: enjeux et méthode</small></span>`));
   { const QS=[
-      ['🌱',"Comment s'épanouir dans un monde en perdition\u00a0?",'#agir-go'],
-      ['💶',"Comment investir intelligemment, dans l'intérêt de nos territoires\u00a0?",'f-enjeux'],
-      ['🤝',"Comment structurer les acteurs de la transition, pour une gestion démocratique locale, dans l'intérêt de tous\u00a0?",'f-pros'],
-      ['🔥',"Pourquoi, malgré des solutions dans tous les domaines, les tensions grandissent-elles encore\u00a0: dans les foyers, les entreprises, entre citoyens\u00a0?",'f-enjeux'],
-      ['⚖️',"Pourquoi aucun acteur n'a-t-il la légitimité d'organiser la coopération territoriale\u00a0?",'%legitime'],
-      ['🔬',"Et pourquoi parle-t-on si peu de la science de la gestion des territoires\u00a0?",'?',`<p>Parce que ses principes sont <b>trop compliqués à mettre en place</b>… sans&nbsp;:</p><ul><li>🧭 une manière d'aborder le sujet, co-construite pendant <b>une quinzaine d'années</b>&nbsp;;</li><li>🤝 un écosystème capable de les appréhender&nbsp;;</li><li>🗺️ un territoire favorable à cette dynamique.</li></ul>`],
-      ['🛒',"Pourquoi consommons-nous de moins en moins ce que nous produisons\u00a0?",'%amenagement'],
-      ['🗳️',"Comment avoir son mot à dire sur l'avenir de son territoire\u00a0?",'f-method']];
+      ['🌱',"Comment <b>s'épanouir</b> dans un monde en perdition\u00a0?",'#agir-go'],
+      ['💶',"Comment <b>investir intelligemment</b>, dans l'intérêt de nos territoires\u00a0?",'f-enjeux'],
+      ['🤝',"Comment <b>structurer les acteurs de la transition</b>, pour une gestion démocratique locale\u00a0?",'f-pros'],
+      ['🔥',"Pourquoi, malgré <b>des solutions partout</b>, les <b>tensions</b> grandissent-elles encore\u00a0?",'f-enjeux'],
+      ['⚖️',"Pourquoi <b>aucun acteur</b> n'a-t-il la <b>légitimité</b> d'organiser la coopération\u00a0?",'%legitime'],
+      ['🔬',"Pourquoi parle-t-on si peu de la <b>science de la gestion des territoires</b>\u00a0?",'?',`<p>Parce que ses principes sont <b>trop compliqués à mettre en place</b>… sans&nbsp;:</p><ul><li>🧭 une manière d'aborder le sujet, co-construite pendant <b>une quinzaine d'années</b>&nbsp;;</li><li>🤝 un écosystème capable de les appréhender&nbsp;;</li><li>🗺️ un territoire favorable à cette dynamique.</li></ul>`],
+      ['🛒',"Pourquoi consommons-nous de moins en moins <b>ce que nous produisons</b>\u00a0?",'%amenagement'],
+      ['🗳️',"Comment avoir <b>son mot à dire</b> sur l'avenir de son territoire\u00a0?",'f-method']];
     const s=h('section',{class:'qs rv',id:'qs'}); s.appendChild(h('p',{class:'qs-t'},'Vous aussi, <b>vous vous posez ces questions&nbsp;?</b>'));
     const g=h('div',{class:'qs-g'});
-    QS.forEach(([e,q,t,ans])=>{ const b=h('button',{class:'qs-q',type:'button'},`<i>${e}</i><span>${q}</span><em>${ans?'＋':'→'}</em>`);
+    QS.forEach(([e,q,t,ans],qi)=>{ const b=h('button',{class:'qs-q',type:'button',style:'--qc:'+GC[qi%GC.length]},`<i>${e}</i><span>${q}</span><em>${ans?'＋':'→'}</em>`);
       if(ans){ const w=h('div',{class:'qs-w'}); const a=h('div',{class:'qs-a',hidden:''},ans); const l=h('a',{href:'#',class:'hl-more'},'📖 Lire le dossier →'); l.onclick=ev=>{ ev.preventDefault(); openDoc('legitime'); }; a.appendChild(l);
         b.setAttribute('aria-expanded','false'); b.onclick=()=>{ const o=a.hidden; a.hidden=!o; b.setAttribute('aria-expanded',String(o)); b.querySelector('em').textContent=o?'－':'＋'; };
         w.append(b,a); g.appendChild(w); return; }

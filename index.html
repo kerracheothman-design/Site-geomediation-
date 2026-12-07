@@ -95,6 +95,17 @@ a.md-c:hover{filter:brightness(.97);}
 .dir-chip{border-color:color-mix(in srgb,var(--gc) 35%,#fff)!important;color:var(--gc)!important;}
 .dir-chip[aria-pressed="true"]{background:var(--gc)!important;border-color:var(--gc)!important;color:#fff!important;}
 @media(min-width:760px){.dir-list{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;}}
+.thm{display:grid;grid-template-columns:1fr;gap:10px;margin:8px 0 10px;}
+@media(min-width:760px){.thm{grid-template-columns:1fr 1fr;}}
+.thm-c{background:#fff;border-radius:16px;border-top:5px solid var(--gc);box-shadow:0 2px 10px rgba(31,51,41,.08);padding:12px 14px 14px;}
+.thm-h{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gc);margin-bottom:8px;}
+.thm-h span{font-size:24px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--gc) 13%,#fff);}
+.thm-h b{font:800 16px/1.25 var(--display);color:var(--gc)!important;background:none!important;padding:0!important;}
+.thm-l{display:flex;flex-wrap:wrap;gap:6px;}
+.thm-l a{font:700 13px var(--body);padding:6px 11px;border-radius:999px;text-decoration:none;color:var(--gc);background:color-mix(in srgb,var(--gc) 9%,#fff);border:1.5px solid color-mix(in srgb,var(--gc) 30%,#fff);}
+.thm-l a:hover{background:var(--gc);color:#fff;}
+.thm-x{background:#F6F1E7;border-radius:14px;padding:11px 14px;margin:2px 0 12px;}
+.thm-x p{margin:4px 0;font:500 14.5px/1.5 var(--body);color:var(--forest-dark);}
 </style>
 <style>
   :root{
@@ -1286,6 +1297,11 @@ const COLLAB_GROUPS = [
   {label:"Santé & bien-être", e:"💛", m:[
     ["Stéphanie Wünsche","Équilibre psycho-corporel et pratiques d'harmonisation",{org:"Psychothérapeute, professeure de yoga", d:"Retrouver l'équilibre du corps et de l'esprit, seul ou en groupe.", pour:"Particuliers, groupes", l:[LK('in LinkedIn','https://fr.linkedin.com/in/st%C3%A9phanie-st%C3%A9phanie-w%C3%BCnsche-b0415040'),LK('▶ YouTube','https://www.youtube.com/channel/UCNAYZ6O8Y2STh0bhWjCMhow')]}],
     ["Fanny Walter","Bien-être et qualité de vie, réseau BNB (Bonheur National Brut)",{org:"Ambassadrice du Bonheur National Brut", d:"Mesurer la richesse par le bonheur : conférences, formations, et accompagnement de communes.", pour:"Communes, entrepreneurs, particuliers", l:[LK('🌐 Site','https://fannywalter.com/'),LK('▶ Conférence','https://www.youtube.com/watch?v=gUGC_iMrcXk')]}]]}];
+const TH_TR={eco:['Économie locale','Finance solidaire','Mobilité','Urbanisme','Numérique'],vie:['Logement','Emploi & formation','Services publics','Accompagnement social'],culture:['Culture','Sport','Tiers-lieux','Éducation populaire'],sante:['Santé & prévention','Médiation & justice','Solidarité','Bien-être'],envt:['Alimentation','Agriculture','Énergie','Eau','Biodiversité','Déchets']};
+const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F'};
+const thMail=(x,t)=>`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+x+(t?' ('+t+')':''))}`;
+const thMap=()=>`<div class="thm">${THEMES.map(t=>`<div class="thm-c" style="--gc:${TH_COL[t.k]||'#1F3329'}"><a class="thm-h" href="${thMail(t.n)}"><span>${t.e}</span><b>${t.n}</b></a><div class="thm-l">${(TH_TR[t.k]||[]).map(x=>`<a href="${thMail(x,t.n)}">${x}</a>`).join('')}</div></div>`).join('')}</div>
+<div class="thm-x"><p>🔗 <b>Ce qui relie toutes les thématiques</b>&nbsp;: démocratie et concertation, gouvernance, communication.</p><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
 const thLinks=()=>THEMES.map(t=>`<a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+t.n)}">${t.e} ${t.n}</a>`).join('');
 const MEDIATEURS = [
   ["Bordeaux & Nouvelle-Aquitaine","Othman Kerrache","Géomédiation","https://geomediation.fr"],
@@ -1777,7 +1793,7 @@ function prosNode(){
   <ol class="dir-steps"><li>Je contacte le médiateur de ma région</li><li>Il m'oriente vers les bons acteurs</li><li>On avance ensemble</li></ol>
   <div class="dir-tabs" role="tablist"><button class="dir-tab" role="tab" data-t="med" aria-selected="true">🗺️ Médiateurs<small>${MEDIATEURS.length}</small></button><button class="dir-tab" role="tab" data-t="th" aria-selected="false">🧩 Thématiques<small>${THEMES.length}</small></button><button class="dir-tab" role="tab" data-t="pro" aria-selected="false">🤝 Professionnels<small>${nPros}</small></button></div>
   <div class="dir-pane" data-p="med"><div class="dir-list">${MEDIATEURS.map(dirMed).join('')}</div></div>
-  <div class="dir-pane" data-p="th" hidden><p class="dir-lead">Dans chaque thématique, un <b>médiateur</b> anime sa filière, à chaque échelle, et la relie aux autres. Ces rôles sont <b>à pourvoir</b>&nbsp;: choisissez une thématique pour vous proposer.</p><div class="md-chips">${thLinks()}</div></div>
+  <div class="dir-pane" data-p="th" hidden><p class="dir-lead">Les <b>grandes thématiques du territoire</b>, et dans chacune, les <b>thématiques de la transition</b>, plus précises. Chaque thématique a son <b>médiateur</b>, qui la relie aux autres. Ces rôles sont <b>à pourvoir</b>&nbsp;: cliquez sur une thématique pour vous proposer.</p>${thMap()}</div>
   <div class="dir-pane" data-p="pro" hidden><div class="dir-chips">${['Tous',...COLLAB_GROUPS.map(g=>g.e+' '+g.label)].map((l,i)=>`<button class="dir-chip" data-g="${i-1}" aria-pressed="${i===0}" style="--gc:${i?gcol(i-1):'#1F3329'}">${l}</button>`).join('')}</div>
   <div class="dir-list">${COLLAB_GROUPS.map((g,gi)=>g.m.map(m=>dirPro(m,g,gi)).join('')).join('')}</div></div>
   <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur dans ma région')}">🗺️ Je deviens médiateur de ma région</a><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique')}">🧩 Je deviens médiateur d'une thématique</a><a class="sec" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Rejoindre les professionnels du réseau')}">🤝 Je rejoins les professionnels</a></div></div>`;
@@ -1891,7 +1907,7 @@ function renderHome(){
         <p class="md-q">Deux façons de rejoindre le réseau&nbsp;:</p>
         <div class="md2"><a class="md-c m" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Je rejoins le réseau : mes compétences')}"><span>🧰</span><b>Rendre accessibles mes compétences</b><small>Vos savoir-faire ou vos connaissances, au service des acteurs qui en ont besoin</small></a><a class="md-c t" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Je rejoins le réseau : animer les échanges')}"><span>🧭</span><b>Animer les échanges</b><small>Avec les acteurs d'une thématique ou d'un territoire qui vous intéresse&nbsp;: vous devenez médiateur</small></a></div>
         <div class="md-note">👀 Vous voulez simplement <b>suivre</b> ou <b>participer</b>&nbsp;? <a href="#" data-nav="f-pros">Contactez les médiateurs</a> de vos territoires et de vos thématiques.</div>
-        <p class="md-q">Les thématiques à animer&nbsp;:</p><div class="md-chips">${thLinks()}</div>
+        <p class="md-q">Les thématiques à animer&nbsp;: les grandes thématiques du territoire, et celles de la transition&nbsp;:</p>${thMap()}
         <p class="md-q">Pour animer, <b>3 gestes</b> simples&nbsp;:</p>
         <div class="med3"><div><i>1</i><span><b>Lister les acteurs</b> de son territoire ou de sa filière : citoyens, entreprises, collectivités, associations, médias, scientifiques</span></div><div><i>2</i><span>Les <b>sonder</b> sur l'importance d'une <b>bonne organisation</b></span></div><div><i>3</i><span>Les <b>inviter à débattre</b></span></div></div>
     <div class="med-q"><p>💬 <b>Les 2 questions à poser</b></p><p>1. Voyez-vous le lien entre nos problèmes et <b>la façon dont notre société est organisée</b> ?</p><p>2. Êtes-vous d'accord qu'une bonne organisation, c'est <b>analyser les besoins et les ressources</b>, <b>co-créer des projets</b>, puis les faire <b>approuver et évaluer</b> par les citoyens concernés ?</p></div>

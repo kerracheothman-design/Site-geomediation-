@@ -110,6 +110,7 @@ a.md-c:hover{filter:brightness(.97);}
 .ag{background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(31,51,41,.09);padding:20px 18px;margin:8px 0 22px;display:flex;flex-direction:column;gap:20px;}
 .ag-q{display:flex;align-items:center;gap:10px;font:800 18px var(--display);color:var(--forest-dark);margin:0 0 10px;}
 .ag-q i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c-agir);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px var(--display);}
+.ag-pays{margin-top:8px;}
 .ag-sel{width:100%;font:600 16px var(--body);padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#FBF8F1;color:var(--forest-dark);}
 .ag-ch{display:flex;flex-wrap:wrap;gap:8px;}
 .ag-sub{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
@@ -1444,20 +1445,21 @@ const AUD=[
  ['🏛️','Un élu, une collectivité',"Associer habitants et acteurs <b>dès le départ</b> : moins de blocages, et un <b>plan de développement territorial</b> approuvé et évalué par les citoyens.",[['🧭 Le plan régional','%region'],['💼 Nos accompagnements','#f-offres'],['🗣️ Le kit débat','%debat']]],
  ['🔬','Un scientifique',"Analyser, évaluer et <b>éclairer les décisions</b> par la connaissance.",[['📊 Le comparatif des méthodes','%comparatif'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]],
  ['📣','Un média',"Informer, raconter et <b>faire connaître les solutions</b> qui marchent.",[['🎙️ Interviews et reportages','#f-soon'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]]];
-const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Outre-mer',null]];
+const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Guadeloupe',null,'om'],['Martinique',null,'om'],['Mayotte',null,'om'],['La Réunion',null,'om'],['Belgique',null,'ex'],['Suisse',null,'ex'],['Autre pays',null,'ex']];
 const ROLES=[['suivre','👀','Suivre','Les infos'],['participer','🙋','Participer','Aux échanges'],['animer','🧭','Animer','Les échanges']];
 function agirNode(){
   const w=h('section',{class:'ag rv in',id:'agir-go'});
   const paint=()=>{ const A=state.agir||(state.agir={});
     const rg=REGS.find(x=>x[0]===A.reg); const meds=rg&&rg[1]?MEDIATEURS.filter(m=>rg[1].test(m[0])):[];
     const th=THEMES.find(t=>t.k===A.th); const ro=ROLES.find(r=>r[0]===A.role);
-    const ok=A.reg&&th&&ro; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${A.reg}`:'';
-    w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${REGS.map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</select></div>
+    const ok=A.reg&&th&&ro; const lieu=A.reg==='Autre pays'?(A.pays||'Autre pays'):A.reg; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${lieu}`:'';
+    w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${[['France',undefined],['Outre-mer','om'],['Ailleurs','ex']].map(([g,c])=>`<optgroup label="${g}">${REGS.filter(x=>x[2]===c).map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select>${A.reg==='Autre pays'?`<input class="ag-sel ag-pays" type="text" placeholder="Précisez le pays" value="${(A.pays||'').replace(/"/g,'&quot;')}">`:''}</div>
     <div class="ag-s"><p class="ag-q"><i>2</i>Ma thématique</p><div class="ag-ch">${THEMES.map(t=>`<button type="button" class="ag-c${A.th===t.k?' on':''}" data-th="${t.k}" style="--gc:${TH_COL[t.k]}">${t.e} ${t.n}</button>`).join('')}</div>${th?`<div class="ag-ch ag-sub">${(TH_TR[th.k]||[]).map(x=>`<button type="button" class="ag-c sm${A.sub===x?' on':''}" data-sub="${x}" style="--gc:${TH_COL[th.k]}">${x}</button>`).join('')}</div>`:''}</div>
     <div class="ag-s"><p class="ag-q"><i>3</i>Je souhaite</p><div class="ag-r">${ROLES.map(([k,e,n,d])=>`<button type="button" class="ag-ro${A.role===k?' on':''}" data-ro="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
     ${ok?`<div class="ag-ok"><p>${meds.length?`Votre médiateur&nbsp;: <b>${meds.map(m=>m[1]).join(', ')}</b>`:A.role==='animer'?`Et si vous étiez le premier médiateur de votre région&nbsp;?`:`Un médiateur vous répond personnellement.`}</p><a class="ag-go" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(subj)}">✉️ C'est parti</a></div>`:''}`;
     const set=(k,v)=>{ A[k]=A[k]===v?null:v; if(k==='th') A.sub=null; save(); paint(); };
     w.querySelector('.ag-sel').onchange=e=>{ A.reg=e.target.value||null; save(); paint(); };
+    const ps=w.querySelector('.ag-pays'); if(ps) ps.oninput=e=>{ A.pays=e.target.value; save(); const g=w.querySelector('.ag-go'); if(g&&ok) g.href=`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${A.pays||'Autre pays'}`)}`; };
     w.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>set('th',b.dataset.th));
     w.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>set('sub',b.dataset.sub));
     w.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>set('role',b.dataset.ro)); };

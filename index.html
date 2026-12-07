@@ -158,6 +158,15 @@ p,li,small,.qs-q span,.dir-ds,.md-c small,.porte-fiche small,figcaption{text-wra
 .of-ct .evb b{background:none!important;padding:0!important;color:inherit!important;font-weight:800;}
 .of-ct .evb{text-align:center;line-height:1.35;}
 .evb span,.btn span{text-wrap:balance;}
+.thw{display:block;width:100%;max-width:420px;margin:4px auto 0;}
+.thw-c{font:800 15.5px var(--display);fill:#F6F1E7;}
+.thw-t{font:800 12.5px var(--body);fill:#fff;}
+.thw-n{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center;}
+.thw-n:hover,.thw-n:focus{transform:scale(1.07);outline:none;}
+.thw-l{text-align:center;font:500 14px/1.45 var(--body);color:var(--ink-soft);margin:2px auto 12px;max-width:440px;}
+.card .thw-l b{background:none!important;padding:0!important;color:var(--forest-dark)!important;}
+@keyframes thflash{0%{box-shadow:0 0 0 0 var(--gc);}100%{box-shadow:0 0 0 14px transparent;}}
+.thm-c.flash{animation:thflash .9s ease-out 2;}
 </style>
 <style>
   :root{
@@ -1353,7 +1362,16 @@ const COLLAB_GROUPS = [
 const TH_TR={eco:['Économie locale','Finance solidaire','Mobilité','Urbanisme','Numérique'],vie:['Logement','Emploi & formation','Services publics','Accompagnement social'],culture:['Culture','Sport','Tiers-lieux','Éducation populaire'],sante:['Santé & prévention','Médiation & justice','Solidarité','Bien-être'],envt:['Alimentation','Agriculture','Énergie','Eau','Biodiversité','Déchets']};
 const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F'};
 const thMail=(x,t)=>`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+x+(t?' ('+t+')':''))}`;
-const thMap=()=>`<div class="thm">${THEMES.map(t=>`<div class="thm-c" style="--gc:${TH_COL[t.k]||'#1F3329'}"><a class="thm-h" href="${thMail(t.n)}"><span>${t.e}</span><b>${t.n}</b></a><div class="thm-l">${(TH_TR[t.k]||[]).map(x=>`<a href="${thMail(x,t.n)}">${x}</a>`).join('')}</div></div>`).join('')}</div>
+const TH_LB={eco:['Économie &','aménagement'],vie:['Logement, emploi','& services'],culture:['Culture, sport','& tiers-lieux'],sante:['Santé &','cohésion sociale'],envt:['Environnement','& alimentation']};
+const thWheel=()=>{ const C=200,R=136,n=THEMES.length; const P=THEMES.map((t,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [t,C+R*Math.cos(a),C+R*Math.sin(a)]; });
+  return `<svg class="thw" viewBox="0 0 400 400" role="img" aria-label="L'organisation de la société au centre, reliée aux 5 grandes thématiques">
+  <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#D4A82A" stroke-width="2" stroke-dasharray="5 6"/>
+  ${P.map(([t,x,y])=>`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${TH_COL[t.k]}" stroke-width="3" opacity=".55"/>`).join('')}
+  <circle cx="${C}" cy="${C}" r="66" fill="#2F4A3B"/><circle cx="${C}" cy="${C}" r="58" fill="none" stroke="#D4A82A" stroke-width="2"/>
+  <text x="${C}" y="${C-16}" text-anchor="middle" font-size="22">🧭</text><text x="${C}" y="${C+8}" text-anchor="middle" class="thw-c">L'organisation</text><text x="${C}" y="${C+26}" text-anchor="middle" class="thw-c">de la société</text>
+  ${P.map(([t,x,y])=>`<g class="thw-n" data-thk="${t.k}" tabindex="0" role="button" aria-label="${t.n}"><circle cx="${x}" cy="${y}" r="60" fill="${TH_COL[t.k]}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y-16}" text-anchor="middle" font-size="22">${t.e}</text><text x="${x}" y="${y+8}" text-anchor="middle" class="thw-t">${TH_LB[t.k][0]}</text><text x="${x}" y="${y+24}" text-anchor="middle" class="thw-t">${TH_LB[t.k][1]}</text></g>`).join('')}
+  </svg><p class="thw-l">Au centre, <b>l'organisation de la société</b>&nbsp;: elle relie toutes les thématiques. Touchez une thématique pour la découvrir.</p>`; };
+const thMap=()=>`${thWheel()}<div class="thm">${THEMES.map(t=>`<div class="thm-c" id="thm-${t.k}" style="--gc:${TH_COL[t.k]||'#1F3329'}"><a class="thm-h" href="${thMail(t.n)}"><span>${t.e}</span><b>${t.n}</b></a><div class="thm-l">${(TH_TR[t.k]||[]).map(x=>`<a href="${thMail(x,t.n)}">${x}</a>`).join('')}</div></div>`).join('')}</div>
 <div class="thm-x"><p>🌐 <b>Chaque acteur a une vision globale, transversale.</b> Ici, on entre simplement par une thématique.</p><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
 const thLinks=()=>THEMES.map(t=>`<a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+t.n)}">${t.e} ${t.n}</a>`).join('');
 const MEDIATEURS = [
@@ -2424,6 +2442,7 @@ const rvIO=('IntersectionObserver' in window)? new IntersectionObserver(es=>es.f
 new MutationObserver(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'))).observe(document.getElementById('cardRoot'),{childList:true,subtree:true});
 document.querySelectorAll('.rv').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'));
 
+document.addEventListener('click',e=>{ const k=e.target.closest('[data-thk]'); if(k){ const c=document.querySelectorAll('#thm-'+k.dataset.thk); const el=[...c].find(x=>x.offsetParent); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; } });
 document.addEventListener('click',e=>{ const n=e.target.closest('[data-nav]'); if(n){ e.preventDefault(); navGo(n.dataset.nav); return; } });
 document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
 

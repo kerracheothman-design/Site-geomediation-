@@ -107,6 +107,24 @@ a.md-c:hover{filter:brightness(.97);}
 .thm-x p{margin:4px 0;font:500 14.5px/1.5 var(--body);color:var(--forest-dark);}
 .thm-tr{margin:0 0 10px;border-top-color:var(--gold)!important;background:#FFFBEF;}
 @media(max-width:600px){.dir-tab{white-space:normal!important;min-width:0;padding:9px 3px!important;font-size:12px!important;line-height:1.2;}.dir-tab small{display:block!important;margin:2px 0 0!important;}}
+.ag{background:#fff;border-radius:22px;box-shadow:0 4px 18px rgba(31,51,41,.09);padding:20px 18px;margin:8px 0 22px;display:flex;flex-direction:column;gap:20px;}
+.ag-q{display:flex;align-items:center;gap:10px;font:800 18px var(--display);color:var(--forest-dark);margin:0 0 10px;}
+.ag-q i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c-agir);color:#fff;display:flex;align-items:center;justify-content:center;font:800 15px var(--display);}
+.ag-sel{width:100%;font:600 16px var(--body);padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:#FBF8F1;color:var(--forest-dark);}
+.ag-ch{display:flex;flex-wrap:wrap;gap:8px;}
+.ag-sub{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.ag-c{--gc:#1F3329;font:700 14.5px var(--body);padding:10px 14px;border-radius:999px;border:2px solid color-mix(in srgb,var(--gc) 35%,#fff);background:color-mix(in srgb,var(--gc) 8%,#fff);color:var(--gc);cursor:pointer;}
+.ag-c.sm{font-size:13.5px;padding:7px 12px;}
+.ag-c.on{background:var(--gc);border-color:var(--gc);color:#fff;}
+.ag-r{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.ag-ro{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px;border-radius:16px;border:2px solid var(--line);background:#FBF8F1;cursor:pointer;font-family:var(--body);color:var(--forest-dark);}
+.ag-ro span{font-size:28px;}.ag-ro b{font:800 16px var(--display);}.ag-ro small{font:500 12.5px var(--body);color:var(--ink-soft);}
+.ag-ro.on{background:var(--c-agir);border-color:var(--c-agir);color:#fff;}.ag-ro.on small{color:#fff;}
+.card .ag-ro b,.card .ag-ok b{background:none!important;padding:0!important;color:inherit!important;}
+.ag-ok{background:#EAF3EC;border-radius:16px;padding:16px;text-align:center;}
+.ag-ok p{margin:0 0 12px;font:500 16px var(--body);color:var(--forest-dark);}
+.ag-go{display:inline-block;background:var(--c-agir);color:#fff!important;text-decoration:none;font:800 17px var(--display);padding:14px 30px;border-radius:999px;box-shadow:0 4px 12px rgba(192,97,47,.3);}
+#cardRoot[data-tab="agir"] .tab-sub{display:none;}
 </style>
 <style>
   :root{
@@ -1415,6 +1433,24 @@ const AUD=[
  ['🏛️','Un élu, une collectivité',"Associer habitants et acteurs <b>dès le départ</b> : moins de blocages, et un <b>plan de développement territorial</b> approuvé et évalué par les citoyens.",[['🧭 Le plan régional','%region'],['💼 Nos accompagnements','#f-offres'],['🗣️ Le kit débat','%debat']]],
  ['🔬','Un scientifique',"Analyser, évaluer et <b>éclairer les décisions</b> par la connaissance.",[['📊 Le comparatif des méthodes','%comparatif'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]],
  ['📣','Un média',"Informer, raconter et <b>faire connaître les solutions</b> qui marchent.",[['🎙️ Interviews et reportages','#f-soon'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]]];
+const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Outre-mer',null]];
+const ROLES=[['suivre','👀','Suivre','Les infos'],['participer','🙋','Participer','Aux échanges'],['animer','🧭','Animer','Les échanges']];
+function agirNode(){
+  const w=h('section',{class:'ag rv in',id:'agir-go'});
+  const paint=()=>{ const A=state.agir||(state.agir={});
+    const rg=REGS.find(x=>x[0]===A.reg); const meds=rg&&rg[1]?MEDIATEURS.filter(m=>rg[1].test(m[0])):[];
+    const th=THEMES.find(t=>t.k===A.th); const ro=ROLES.find(r=>r[0]===A.role);
+    const ok=A.reg&&th&&ro; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${A.reg}`:'';
+    w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${REGS.map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</select></div>
+    <div class="ag-s"><p class="ag-q"><i>2</i>Ma thématique</p><div class="ag-ch">${THEMES.map(t=>`<button type="button" class="ag-c${A.th===t.k?' on':''}" data-th="${t.k}" style="--gc:${TH_COL[t.k]}">${t.e} ${t.n}</button>`).join('')}</div>${th?`<div class="ag-ch ag-sub">${(TH_TR[th.k]||[]).map(x=>`<button type="button" class="ag-c sm${A.sub===x?' on':''}" data-sub="${x}" style="--gc:${TH_COL[th.k]}">${x}</button>`).join('')}</div>`:''}</div>
+    <div class="ag-s"><p class="ag-q"><i>3</i>Je souhaite</p><div class="ag-r">${ROLES.map(([k,e,n,d])=>`<button type="button" class="ag-ro${A.role===k?' on':''}" data-ro="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
+    ${ok?`<div class="ag-ok"><p>${meds.length?`Votre médiateur&nbsp;: <b>${meds.map(m=>m[1]).join(', ')}</b>`:A.role==='animer'?`Et si vous étiez le premier médiateur de votre région&nbsp;?`:`Un médiateur vous répond personnellement.`}</p><a class="ag-go" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(subj)}">✉️ C'est parti</a></div>`:''}`;
+    const set=(k,v)=>{ A[k]=A[k]===v?null:v; if(k==='th') A.sub=null; save(); paint(); };
+    w.querySelector('.ag-sel').onchange=e=>{ A.reg=e.target.value||null; save(); paint(); };
+    w.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>set('th',b.dataset.th));
+    w.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>set('sub',b.dataset.sub));
+    w.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>set('role',b.dataset.ro)); };
+  paint(); return w; }
 function audGo(t){ const c=t[0], v=t.slice(1); if(c==='@'){ location.href=v; return; } if(c==='%'){ openDoc(v); return; } if(c==='!'){ go('dream',v); return; }
   navGo(v); }
 function audNode(){ const w=h('section',{class:'aud rv',id:'vous'}); w.appendChild(h('p',{class:'how-h'},'Vous êtes…'));
@@ -1810,8 +1846,7 @@ function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
   add(h('p',{class:'hero-lead'},"Les problèmes individuels et collectifs proviennent de <b>l'organisation de notre société</b>."));
-  add(h('p',{class:'hero-plat'},"🧭 Une plateforme pour <b>accéder aux ressources de nos territoires</b>… et les <b>rendre plus visibles</b>."));
-  { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Pour moi, mon foyer, mon travail, mon territoire",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
+  { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
     const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
     <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis trouver les acteurs qui répondent à vos besoins</small></span><i>→</i></button>`);
     s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>showTab(b.dataset.tab)); s.querySelector('.porte-fiche').onclick=()=>go('recap'); add(s); }
@@ -1841,7 +1876,7 @@ function renderHome(){
     add(mp); }
   add(h('p',{class:'grp-h rv',id:'g-decouvrir'},`<span class="gt">💡 Découvrir<small>L'organisation de la société&nbsp;: enjeux et méthode</small></span>`));
   { const QS=[
-      ['🌱',"Comment s'épanouir dans un monde en perdition\u00a0?",'#soi'],
+      ['🌱',"Comment s'épanouir dans un monde en perdition\u00a0?",'#agir-go'],
       ['💶',"Comment investir intelligemment, dans l'intérêt de nos territoires\u00a0?",'f-enjeux'],
       ['🤝',"Comment structurer les acteurs de la transition, pour une gestion démocratique locale, dans l'intérêt de tous\u00a0?",'f-pros'],
       ['🔥',"Pourquoi, malgré des solutions dans tous les domaines, les tensions grandissent-elles encore\u00a0: dans les foyers, les entreprises, entre citoyens\u00a0?",'f-enjeux'],
@@ -1877,24 +1912,12 @@ function renderHome(){
   bc.onclick=e=>{ if(state.bonusOpen && !(e.target.classList&&e.target.classList.contains('bc-close'))) return; state.bonusOpen=!state.bonusOpen; save(); paintB(); };
   bc.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); state.bonusOpen=!state.bonusOpen; save(); paintB(); } };
   paintB(); add(bc);
-  add(h('p',{class:'grp-h rv',id:'g-agir'},`<span class="gt">🚀 Agir<small>Pour vous, votre famille, votre entreprise, votre territoire… avec des ateliers personnalisés</small></span>`));
-  add(h('section',{class:'soi rv',id:'soi'},`<p class="soi-t">Prendre soin de soi… <b>et de la société&nbsp;?</b></p>
-    <div class="soi-g"><div class="soi-c"><span>🙋</span><p>Difficile de se sentir concerné par l'organisation de la société quand on a déjà du mal à <b>s'organiser soi-même</b>…</p></div>
-    <div class="soi-x" aria-hidden="true">⇄</div>
-    <div class="soi-c"><span>🌍</span><p>…et difficile de <b>prendre soin de soi</b> dans un environnement mal organisé.</p></div></div>
-    <p class="soi-r">Pourquoi ne pas associer <b>enjeux individuels et collectifs</b>, pour que chacun avance <b>à son rythme</b>… en faisant avancer la société, tranquillement&nbsp;?</p>`));
-  add(audNode());
+  add(h('p',{class:'grp-h rv',id:'g-agir'},`<span class="gt">🚀 Agir<small>En 3 clics</small></span>`));
+  add(agirNode());
   add(fold('f-offres','💼 Nos accompagnements','Pour un individu, une famille, une entreprise, une filière, un territoire',[offresNode()]));
-  add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
-  add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
+  if(0) add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
+  if(0) add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
   add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Des médiateurs par territoire et par thématique, et des professionnels engagés</small></span>`));
-  { const P=[['f-pros','🔎','Trouver un médiateur ou un pro',"Pour suivre ou participer, contactez les médiateurs de vos territoires et de vos thématiques",'c-res'],['f-med','🤝','Rejoindre le réseau',"Rendre accessibles vos compétences, ou animer les échanges d'une thématique ou d'un territoire",'c-agir']];
-    const s=h('section',{class:'portes portes-3',id:'rs-portes'},`<div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-go="${t}"><span class="pe">${e}</span><span class="pt"><b>${n}</b><small>${d}</small></span><i>→</i></button>`).join('')}</div>`);
-    s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>navGo(b.dataset.go)); add(s); }
-  add(h('section',{class:'px rv',id:'paradoxe'},`<p class="px-h">Pourquoi la transition patine-t-elle&nbsp;?</p>
-    <p class="px-l">Démocratie, écologie, solidarité&nbsp;: des milliers de citoyens s'engagent… mais chacun dans son coin.</p>
-    <div class="px-g"><div class="px-c v"><p class="px-k">😕 Aujourd'hui</p><ol><li>🧩 Chacun agit de son côté</li><li>🤔 Difficile de s'y retrouver… et de faire confiance</li><li>📉 Beaucoup d'énergie, peu de résultats durables</li></ol></div>
-    <div class="px-c o"><p class="px-k">🌱 Et si on s'unissait&nbsp;?</p><ol><li>🤝 Une initiative commune</li><li>✅ La confiance revient</li><li>🧭 Un plan régional, construit ensemble</li><li>🎉 Des efforts qui portent enfin leurs fruits</li></ol></div></div>`));
   add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Notre réponse&nbsp;: des médiateurs, par territoire et par thématique</p>
     <p class="px-l">Leur rôle&nbsp;? Réunir les acteurs, animer les échanges et relier les initiatives entre elles.</p>
     <div class="md2"><div class="md-c t"><span>🗺️</span><b>Les médiateurs territoriaux</b><small>Ils relient tous les acteurs d'un territoire&nbsp;: région, département, bassin de vie, commune. <b>Au moins 10 par région.</b></small></div><div class="md-c m"><span>🧩</span><b>Les médiateurs thématiques</b><small>Ils animent leur thématique&nbsp;: économie, logement, santé, culture, environnement… <b>à chaque échelle.</b></small></div></div>
@@ -1925,7 +1948,7 @@ function renderHome(){
   add(h('section',{class:'site-sec rv', id:'contact'},`<div class="ct"><h2 class="site-h" style="color:var(--cream);justify-content:center">✉️ Contact</h2><p>Une <b>question</b>, une envie d'<b>agir</b> ou de <b>soutenir le projet</b> ? Écrivez-nous.</p>
     <div class="ct-b"><a class="c1" href="mailto:${CONTACT_MAIL}">✉️ Contacter un médiateur</a><a class="c2" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Soutenir Géomédiation')}">💚 Faire un don</a></div><small>Tout commence par <b>un échange</b>.</small><div id="ct-nom"></div><div class="socials"><p>Suivez Othman et la Géomédiation</p><div class="so-row">${SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div></div>`));  { const slot=$('ct-nom'); if(slot) slot.appendChild(nomNode()); }
 
-  { const ga=$('g-agir'), pr=$('principe'), mo=$('mode'), rj=$('rejoindre'), fq=$('f-faq'); if(ga&&pr){ ga.after(pr); if(mo) pr.after(mo); } if(fq&&rj) fq.before(rj); }
+  { ['principe','mode'].forEach(i=>{ const e=$(i); if(e) e.remove(); }); const rj=$('rejoindre'), fq=$('f-faq'), of=$('f-offres'); if(fq&&rj) fq.before(rj); if(rj&&of) rj.after(of); }
   add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
 }
 
@@ -1948,7 +1971,7 @@ function decisionBar(d, lv, li){ if(li===undefined) li=lv-1;
   row.append(btn(here&&D.q,"💬 Poser une question",()=>tog('q',true)));
   if(!d.hidden) row.append(btn(here&&D.pro,"🤝 Je souhaite un accompagnement avec un professionnel du domaine",()=>tog('pro',true)));
   row.append(h('button',{class:'go', onclick:()=>go('recap')},'📇 Ma fiche acteur'));
-  if(last && d.act) row.append(btn(false,d.act,()=>{ go('home'); setTimeout(()=>{ const el=$('principe'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }));
+  if(last && d.act) row.append(btn(false,d.act,()=>{ go('home'); setTimeout(()=>{ const el=$('agir-go'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }));
   box.appendChild(row);
   if(here && D.choix){ const id='obj-'+d.k; const f=h('div',{class:'fld'}); f.append(h('label',{class:'fld-label',for:id}, '🎯 Mes objectifs à atteindre')); const ta=h('textarea',{id, placeholder:'En une phrase, ce que je veux faire'}); ta.value=a.obj||''; ta.oninput=e=>{ a.obj=e.target.value; }; f.appendChild(ta); box.appendChild(f); }
   if(here && D.pro){ box.appendChild(field(d.k, FORMATS)); const P=prosFor(d.k); if(P.length) box.appendChild(field(d.k, {k:'proQui', type:'cardsN', label:'Les professionnels du réseau sur ce sujet (facultatif)', opts:P})); }
@@ -2176,7 +2199,7 @@ function renderRecap(){
   add(analyseNode());
   add(synNode());
   const items=recapItems();
-  if(!items.length){ add(h('p',{class:'lead'},"Votre fiche se remplit au fil de vos réponses. Choisissez d'abord ce que vous souhaitez améliorer\u00a0!")); add(h('button',{class:'btn btn-primary', onclick:()=>{ go('home'); setTimeout(()=>{ const el=$('principe'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},'🚀 Je passe à l\'action →')); }
+  if(!items.length){ add(h('p',{class:'lead'},"Votre fiche se remplit au fil de vos réponses. Choisissez d'abord ce que vous souhaitez améliorer\u00a0!")); add(h('button',{class:'btn btn-primary', onclick:()=>{ go('home'); setTimeout(()=>{ const el=$('agir-go'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},'🚀 Je passe à l\'action →')); }
   else {
   const own=items.filter(x=>!['👤 Mes coordonnées','💼 Mon accompagnement','🌍 Mes enjeux','🗳️ Mon avis sur le nom'].includes(x.g));
   const started=DREAMS.filter(d=>items.some(x=>x.dk===d.k));
@@ -2189,9 +2212,9 @@ function renderRecap(){
   const T=state.test||{}; const crit=[
     {ok:hasC, t:'👤 Ajouter mes coordonnées', go:()=>{ const el=$('rc-contact'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }},
     {ok:nObj>0, t:'🎯 Fixer un objectif', go:()=>openSheet('obj')},
-    {ok:started.length>0, t:'🧭 Lancer un parcours', go:()=>{ go('home'); setTimeout(()=>{ const el=$('principe'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},
+    {ok:started.length>0, t:'🧭 Lancer un parcours', go:()=>{ go('home'); setTimeout(()=>{ const el=$('agir-go'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},
     {ok:!!((state.offres||{}).cible||((state.offres||{}).sel||[]).length), t:'💼 Choisir mon accompagnement', go:()=>{ go('home'); setTimeout(()=>{ const el=$('f-offres'); if(el){ el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); } },150); }},
-    {ok:SPHERES.some(x=>T[x.k]), t:'📊 Faire mon auto-évaluation', go:()=>{ state.optOpen=true; go('home'); setTimeout(()=>{ const d=$('f-accomp'); if(d) d.open=true; const el=document.querySelector('.test')||d; if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },150); }}];
+    {ok:SPHERES.some(x=>T[x.k]), t:'📊 Faire mon auto-évaluation', go:()=>{ state.optOpen=true; go('home'); setTimeout(()=>{ const d=$('agir-go'); const el=document.querySelector('.test')||d; if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },150); }}];
   const unnamed=DREAMS.find(d=>{ const a=state.a[d.k]||{}; return (a.echelle||[]).some(e=>e!=='Monde' && !((a.lieux||{})[e]||'').trim()); });
   if(unnamed) crit.push({ok:false, t:'📍 Préciser mon ou mes territoires', go:()=>{ go('dream',unnamed.k); setTimeout(()=>openLevel(unnamed,1),80); }});
   const meter=h('div',{class:'rc-meter'});
@@ -2317,9 +2340,9 @@ new MutationObserver(()=>airy()).observe(document.getElementById('cardRoot'),{ch
 
 var MENU={
   decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
-  agir:[['principe','🧭 Comment ça marche','Choisir un domaine, avancer à sa façon'],['vous','🙋 Vous êtes…','Citoyen, entreprise, association, élu…'],['f-offres','💼 Nos accompagnements','Diagnostic, atelier, devis gratuit'],['f-accomp','📊 Mon auto-évaluation','En 1 minute'],['f-quiz','💭 Le quiz','5 questions']],
+  agir:[],
   reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['f-med','🤝 Rejoindre le réseau','Compétences ou animation'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
-  contact:[['rejoindre','🤝 Avec notre équipe','Questions, devis, compétences'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
+  contact:[['rejoindre','🤝 Avec notre équipe','Questions, devis, compétences'],['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
 /* Mode « une rubrique à la fois » : depuis le menu, on n'affiche que la rubrique choisie */
 const KEEP_CLS=['bon-endroit','legal-links'];
 function segStart(el){ let c=el; while(c && c.parentElement!==root) c=c.parentElement; if(!c) return null;

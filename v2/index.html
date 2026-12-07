@@ -146,6 +146,14 @@ a.md-c:hover{filter:brightness(.97);}
 .qs-q em{color:var(--qc)!important;font-size:18px;}
 .md-lk{color:var(--c-dec);font-weight:800;text-decoration:none;}
 .pb-v{text-align:center;font:500 15px/1.45 var(--body);color:var(--ink-soft);margin:-4px auto 14px;max-width:560px;font-style:italic;}
+h1,h2,h3,h4,.px-h,.qs-t,.portes-h,.pb-l,.pb-v,.pb-w,.porte b,.porte small,.md-c b,.thm-h b,.ag-q,.gt,.gt small,summary{text-wrap:balance;}
+p,li,small,.qs-q span,.dir-ds,.md-c small,.porte-fiche small,figcaption{text-wrap:pretty;}
+@media(max-width:600px){.pb-ch{gap:6px;}.pb-ch span{font-size:13px;padding:6px 9px;}}
+.brand-tag{text-wrap:balance;}
+.card .md-c small b{font:inherit;font-weight:800;color:var(--forest-dark)!important;}
+@media(max-width:600px){.pb-ch{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;}.pb-ch span{text-align:center;}}
+.pb-ch span{white-space:nowrap;}
+@media(max-width:400px){.pb-ch{grid-template-columns:repeat(2,auto)!important;}}
 </style>
 <style>
   :root{
@@ -1868,7 +1876,7 @@ function renderHome(){
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
   add(h('section',{class:'pb',id:'pb'},`<div class="pb-ch"><span>🚗 Accidents</span><span>🩺 Maladies</span><span>⚔️ Guerres</span><span>🏭 Pollution</span><span>👊 Violences</span><span>📉 Crises économiques</span></div>
     <p class="pb-l">Et si tout venait de <b>notre organisation</b>&nbsp;? Bien organisés, on <b>limite les problèmes</b>… et on trouve <b>facilement les solutions</b>.</p>
-    <p class="pb-v">Condamner la violence ne fait qu'<b>aggraver la situation</b>&nbsp;: c'est autant d'énergie en moins pour <b>s'occuper de son origine</b>&nbsp;: le bien-être psychique de chacun et l'épanouissement économique et démocratique de tous.<br>Un problème ne se résout pas en le dénonçant, mais avec une <b>solution technique</b>… garantie par une <b>solution structurelle</b>.</p>
+    <p class="pb-v">Condamner la violence ne fait qu'<b>aggraver la situation</b>, car c'est autant d'énergie en moins pour <b>s'occuper de son origine</b>&nbsp;: le bien-être psychique de chacun et l'épanouissement économique et démocratique de tous.<br>Un problème ne se résout pas en le dénonçant, mais avec une <b>solution technique</b>… garantie par une <b>solution structurelle</b>.</p>
     <ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol>
     <p class="pb-w">⏳ Et en attendant, vous pouvez déjà accéder aux <b>solutions adaptées à votre situation</b>, pour votre <b>épanouissement personnel et professionnel</b>.</p>`));
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
@@ -2414,6 +2422,13 @@ document.querySelectorAll('.rv').forEach(el=>rvIO?rvIO.observe(el):el.classList.
 
 document.addEventListener('click',e=>{ const n=e.target.closest('[data-nav]'); if(n){ e.preventDefault(); navGo(n.dataset.nav); return; } });
 document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
+
+/* anti-orphelins : lie le dernier mot au précédent */
+(function(){ const SEL='p,li,h1,h2,h3,h4,small,figcaption,.qs-q span,.dir-ds,.px-h,.porte b,.md-c b';
+  const fix=el=>{ if(el.textContent.length<28) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let t,last=null; while((t=w.nextNode())) if(t.nodeValue.trim()) last=t; if(!last) return;
+    const v=last.nodeValue, m=v.match(/ (\S{1,12})\s*$/); if(m && !/\u00a0\S{1,12}\s*$/.test(v.slice(0,m.index+1+m[1].length))) last.nodeValue=v.slice(0,m.index)+'\u00a0'+v.slice(m.index+1); };
+  let q=false; const run=()=>{ q=false; document.querySelectorAll(SEL).forEach(fix); };
+  new MutationObserver(()=>{ if(!q){ q=true; requestAnimationFrame(run); } }).observe(document.body,{childList:true,subtree:true}); run(); })();
 </script>
 
 </body>

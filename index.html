@@ -155,6 +155,9 @@ p,li,small,.qs-q span,.dir-ds,.md-c small,.porte-fiche small,figcaption{text-wra
 @media(max-width:600px){.pb-ch{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;}.pb-ch span{text-align:center;}}
 .pb-ch span{white-space:nowrap;}
 @media(max-width:400px){.pb-ch{grid-template-columns:repeat(2,auto)!important;}}
+.of-ct .evb b{background:none!important;padding:0!important;color:inherit!important;font-weight:800;}
+.of-ct .evb{text-align:center;line-height:1.35;}
+.evb span,.btn span{text-wrap:balance;}
 </style>
 <style>
   :root{
@@ -1559,8 +1562,8 @@ function offresNode(){ const w=h('div',{class:'offres'}); const O=OF();
   w.appendChild(h('p',{class:'of-st'},"<i>3</i> <span>Votre objectif ou votre question <small>(facultatif)</small></span>"));
   const ta=h('textarea',{class:'of-ta',rows:'3',placeholder:'Ex. : mieux organiser notre équipe, lancer un projet dans mon quartier…','aria-label':'Votre objectif ou votre question'}); ta.value=O.msg||''; ta.oninput=()=>{ O.msg=ta.value; upd(); };
   w.appendChild(ta);
-  w.appendChild(h('p',{class:'of-dv'},'🎁 <b>Un devis gratuit</b>, pour mieux vous organiser, seul ou ensemble, avec les bons acteurs autour de vous.'));
-  const ct=h('div',{class:'of-ct'}); const a=h('a',{class:'evb g'},'📄 Demander mon devis gratuit'); const fi=h('button',{class:'evb o',type:'button'},'📇 Garder dans ma fiche');
+  w.appendChild(h('p',{class:'of-st'},"<i>4</i> <span>Et maintenant&nbsp;?</span>"));
+  const ct=h('div',{class:'of-ct'}); const a=h('a',{class:'evb g'},'<span>📄 J\'envoie ma fiche pour un <b>devis&nbsp;gratuit</b></span>'); const fi=h('button',{class:'evb o',type:'button'},'<span>🧭 J\'avance d\'abord seul, avec <b>l\'analyse de ma situation</b></span>');
   fi.onclick=()=>{ save(); go('recap'); };
   const upd=()=>{ const l=O.sel; a.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Demande de devis gratuit'+(O.cible?' pour '+O.cible:''))+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite recevoir un devis gratuit'+(O.cible?' pour '+O.cible:'')+'.'+(l.length?'\n\nCe qui m\'intéresse :\n'+l.map(x=>'- '+x).join('\n'):'')+'\n\nMon objectif ou ma question :\n'+((O.msg||'').trim()||'…')+'\n\nMerci !'); };
   ct.append(a,fi); w.appendChild(ct);
@@ -2425,7 +2428,7 @@ document.addEventListener('click',e=>{ const n=e.target.closest('[data-nav]'); i
 document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
 
 /* anti-orphelins : lie le dernier mot au précédent */
-(function(){ const SEL='p,li,h1,h2,h3,h4,small,figcaption,.qs-q span,.dir-ds,.px-h,.porte b,.md-c b';
+(function(){ const SEL='p,li,h1,h2,h3,h4,small,figcaption,.qs-q span,.dir-ds,.px-h,.porte b,.md-c b,.evb span';
   const fix=el=>{ if(el.textContent.length<28) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let t,last=null; while((t=w.nextNode())) if(t.nodeValue.trim()) last=t; if(!last) return;
     const v=last.nodeValue, m=v.match(/ (\S{1,12})\s*$/); if(m && !/\u00a0\S{1,12}\s*$/.test(v.slice(0,m.index+1+m[1].length))) last.nodeValue=v.slice(0,m.index)+'\u00a0'+v.slice(m.index+1); };
   let q=false; const run=()=>{ q=false; document.querySelectorAll(SEL).forEach(fix); };

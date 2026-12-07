@@ -196,6 +196,19 @@ html{scroll-behavior:smooth;}
 .pbx-o{grid-column:1/-1;text-align:center;font:600 14px var(--body);color:var(--forest-dark);background:#FFF8E3;border:1.5px dashed var(--gold);border-radius:12px;padding:8px 10px;margin-top:4px;}
 .card .pbx-o b{background:none!important;padding:0!important;color:var(--forest)!important;}
 @media(max-width:400px){.pbx{grid-template-columns:1fr 34px 1fr;gap:7px 4px;}.px-p,.px-s{font-size:12.5px;padding:8px 6px;}.px-a{width:26px;height:26px;}.pbx-h{font-size:11.5px;}}
+.pb-v{font-style:normal!important;color:var(--forest-dark)!important;}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:2px;border-radius:6px;}
+.thw-n:focus-visible circle{stroke:var(--gold);stroke-width:6;}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+.pb-k{text-align:center;font:800 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--clay);margin:22px 0 10px;}
+.pb .pb-k:first-child{margin-top:8px;}
+:root{--clay:#A04F35!important;--muted:#6B634C!important;--c-agir:#A9521F!important;--c-res:#336B42!important;}
+.dir-tag,.dir-org,.ag-c:not(.on),.thm-l a,.thm-h b,.card .qs-q b,.md-lk,.dir-lk a{color:color-mix(in srgb,var(--gc,currentColor) 78%,#000)!important;}
+.dir-tag{font-size:12.5px!important;}
+.ag-c.on{background:color-mix(in srgb,var(--gc) 85%,#000)!important;border-color:color-mix(in srgb,var(--gc) 85%,#000)!important;}
+.pbx-h.c{background:var(--forest-dark,#1F3329);}
+.rp-sol b{color:#F3D77A!important;}
+.qs-q em{color:color-mix(in srgb,var(--qc) 78%,#000)!important;}
 </style>
 <style>
   :root{
@@ -1933,12 +1946,13 @@ function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.inne
 function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
-  add(h('section',{class:'pb',id:'pb'},`<div class="pbx" role="img" aria-label="Grâce à une bonne organisation, les problèmes se transforment en solutions"><span class="pbx-h p">😟 Les problèmes</span><span class="pbx-h c">🧭</span><span class="pbx-h s">😊 Les solutions</span><span class="px-p">🚗 Accidents</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🛡️ Sécurité</span><span class="px-p">🩺 Maladies</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💚 Santé</span><span class="px-p">⚔️ Guerres</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🕊️ Paix</span><span class="px-p">🏭 Pollution</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🌿 Environnement sain</span><span class="px-p">👊 Violences</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🤝 Respect</span><span class="px-p">📉 Crises économiques</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💶 Prospérité</span><span class="pbx-o">Une <b>bonne organisation</b> transforme les problèmes… en <b>solutions</b></span></div>
-    <p class="pb-l">Et si tout venait de <b>notre organisation</b>&nbsp;? Bien organisés, on <b>limite les problèmes</b>… et on trouve <b>facilement les solutions</b>.</p>
+  add(h('section',{class:'pb',id:'pb'},`<p class="pb-k">① Le constat</p><div class="pbx" role="img" aria-label="Bien organisés, on limite les problèmes et on trouve les solutions : accidents et sécurité, maladies et santé, guerres et paix, pollution et environnement sain, violences et respect, crises économiques et prospérité"><span class="pbx-h p">😟 Les problèmes</span><span class="pbx-h c">🧭</span><span class="pbx-h s">😊 Les solutions</span><span class="px-p">🚗 Accidents</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🛡️ Sécurité</span><span class="px-p">🩺 Maladies</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💚 Santé</span><span class="px-p">⚔️ Guerres</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🕊️ Paix</span><span class="px-p">🏭 Pollution</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🌿 Environnement sain</span><span class="px-p">👊 Violences</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🤝 Respect</span><span class="px-p">📉 Crises économiques</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💶 Prospérité</span><span class="pbx-o">Bien organisés, on <b>limite les problèmes</b>… et on trouve <b>facilement les solutions</b></span></div>
+    
+    <p class="pb-k">② La clé</p>
     <p class="pb-v">Condamner la violence ne fait qu'<b>aggraver la situation</b>, car c'est autant d'énergie en moins pour <b>s'occuper de son origine</b>&nbsp;: le bien-être psychique de chacun et l'épanouissement économique et démocratique de tous.</p>
     <p class="pb-v">Un problème ne se résout pas en le dénonçant,<br>mais avec une <b>solution&nbsp;technique</b>…<br>…garantie par une <b>solution&nbsp;structurelle</b>.</p>
-    <ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol>
-    <p class="pb-w">⏳ Et en attendant, vous pouvez déjà accéder aux <b>solutions adaptées à votre situation</b>, pour votre <b>épanouissement personnel et professionnel</b>.</p>`));
+    <p class="pb-k">③ Le chemin</p><ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol>
+    <p class="pb-k">④ Dès aujourd'hui</p><p class="pb-w">⏳ Et en attendant, vous pouvez déjà accéder aux <b>solutions adaptées à votre situation</b>, pour votre <b>épanouissement personnel et professionnel</b>.</p>`));
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
     const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><p class="portes-s">🧭 Une plateforme pour <b>accéder aux ressources de nos territoires</b>… et les <b>rendre plus visibles</b>.</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
     <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis trouver les acteurs qui répondent à vos besoins</small></span><i>→</i></button>`);
@@ -1971,7 +1985,7 @@ function renderHome(){
       ['🌱',"Comment <b>s'épanouir</b> dans un monde en perdition\u00a0?",'#agir-go'],
       ['💶',"Comment <b>investir intelligemment</b>, dans l'intérêt de nos territoires\u00a0?",'f-enjeux'],
       ['🤝',"Comment <b>structurer les acteurs de la transition</b>, pour une gestion démocratique locale\u00a0?",'f-pros'],
-      ['🔥',"Pourquoi, malgré <b>des solutions partout</b>, les <b>tensions</b> grandissent-elles encore\u00a0?",'f-enjeux'],
+      ['🔥',"Pourquoi, malgré <b>des solutions partout</b>, les <b>problèmes</b> persistent-ils\u00a0?",'f-enjeux'],
       ['⚖️',"Pourquoi <b>aucun acteur</b> n'a-t-il la <b>légitimité</b> d'organiser la coopération\u00a0?",'%legitime'],
       ['🔬',"Pourquoi parle-t-on si peu de la <b>science de la gestion des territoires</b>\u00a0?",'?',`<p>Parce que ses principes sont <b>trop compliqués à mettre en place</b>… sans&nbsp;:</p><ul><li>🧭 une manière d'aborder le sujet, co-construite pendant <b>une quinzaine d'années</b>&nbsp;;</li><li>🤝 un écosystème capable de les appréhender&nbsp;;</li><li>🗺️ un territoire favorable à cette dynamique.</li></ul>`],
       ['🛒',"Pourquoi consommons-nous de moins en moins <b>ce que nous produisons</b>\u00a0?",'%amenagement'],
@@ -2497,6 +2511,7 @@ const rvIO=('IntersectionObserver' in window)? new IntersectionObserver(es=>es.f
 new MutationObserver(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'))).observe(document.getElementById('cardRoot'),{childList:true,subtree:true});
 document.querySelectorAll('.rv').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'));
 
+document.addEventListener('keydown',e=>{ const k=e.target.closest&&e.target.closest('[data-thk]'); if(k&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); k.dispatchEvent(new MouseEvent('click',{bubbles:true})); } });
 document.addEventListener('click',e=>{ const k=e.target.closest('[data-thk]'); if(k){ const c=document.querySelectorAll('#thm-'+k.dataset.thk); let el=[...c].find(x=>x.offsetParent); if(!el){ openPros('th'); setTimeout(()=>{ const e2=[...document.querySelectorAll('#thm-'+k.dataset.thk)].find(x=>x.offsetParent); if(e2){ e2.scrollIntoView({behavior:'smooth',block:'center'}); e2.classList.add('flash'); } },700); return; } if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; } });
 document.addEventListener('click',e=>{ const n=e.target.closest('[data-nav]'); if(n){ e.preventDefault(); navGo(n.dataset.nav); return; } });
 document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });

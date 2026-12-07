@@ -144,6 +144,7 @@ a.md-c:hover{filter:brightness(.97);}
 .qs-q i{width:44px;height:44px;border-radius:14px;background:var(--qc);display:flex;align-items:center;justify-content:center;font-size:22px!important;}
 .card .qs-q b{background:none!important;padding:0!important;color:var(--qc)!important;font-weight:800;}
 .qs-q em{color:var(--qc)!important;font-size:18px;}
+.md-lk{color:var(--c-dec);font-weight:800;text-decoration:none;}
 </style>
 <style>
   :root{
@@ -1236,7 +1237,7 @@ function confetti(){
 
 /* ================= OUTILS ================= */
 const root = document.getElementById('cardRoot');
-const TABS=[['accueil',null],['decouvrir','g-decouvrir'],['agir','g-agir'],['reseau','g-reseau'],['contact','rejoindre']];
+const TABS=[['accueil',null],['decouvrir','g-decouvrir'],['agir','g-agir'],['reseau','g-reseau'],['contact','f-offres']];
 const $ = id => document.getElementById(id);
 function h(tag, attrs, html){
   const e=document.createElement(tag);
@@ -1381,7 +1382,7 @@ const TERR_DOCS = [
         <a class="ex-doc" href="plan-mobilite.html">📄 <span><b>Ouvrir le plan mobilité</b><small>Exemple de plan de développement territorial</small></span><i>→</i></a>`},
 ];
 const DOCS = [
-  {k:'legitime', e:'🤔', t:'Pourquoi personne ne se sent légitime de proposer une meilleure organisation territoriale ?', s:"Une science existe, tout le monde la souhaite… et personne ne s'en saisit", html:()=>`<p><b>Un constat simple.</b> Aucun acteur, aucun outil, aucune filière, aucun territoire ne s'inscrit dans un <b>plan de développement territorial concerté</b>.</p>
+  {k:'legitime', e:'🤔', t:'Pourquoi aucun acteur ne se sent légitime de proposer une meilleure organisation territoriale ?', s:"Une science existe, tout le monde la souhaite… et aucun acteur ne s'en saisit", html:()=>`<p><b>Un constat simple.</b> Aucun acteur, aucun outil, aucune filière, aucun territoire ne s'inscrit dans un <b>plan de développement territorial concerté</b>.</p>
 <p>C'est pourtant la seule méthode pour rendre toute initiative <b>viable et pérenne</b>.</p>
 <p><b>Le paradoxe.</b> Une science met en avant la nécessité d'un tel dispositif, dans l'intérêt de tous. Tout le monde aimerait qu'un <b>système intelligent</b> soit mis en place.</p>
 <p>Mais personne ne se sent légitime de le faire. Alors, faute d'organisation, chacun tire la couverture à soi.</p>
@@ -1491,11 +1492,11 @@ function enjeuxNode(){ const w=h('div',{class:'enj'});
   const ax=h('div',{class:'annexe',id:'f-docs'}); ax.appendChild(h('p',{class:'annexe-h'},'📎 En annexe&nbsp;: <b>les dossiers</b><small>Plans, études et kits pratiques</small>')); ax.appendChild(docsNode()); w.appendChild(ax);
   return w; }
 const FAQ=[["C'est pour qui ?","Pour tout le monde : un <b>individu</b>, une <b>famille</b>, une <b>entreprise</b>, une <b>filière</b>, un <b>territoire</b>. La méthode s'adapte à chaque échelle."],
- ["Combien ça coûte ?","Le site, la fiche et le quiz sont <b>gratuits</b>. Les accompagnements s'adaptent à <b>vos besoins</b> et à <b>vos objectifs</b> : tout commence par un échange."],
+ ["Combien ça coûte ?","Le site et la fiche sont <b>gratuits</b>. Les accompagnements s'adaptent à <b>vos besoins</b> et à <b>vos objectifs</b> : tout commence par un échange."],
  ["Les médiateurs sont-ils indépendants ?","Oui. Ils ne défendent <b>aucun camp</b> : ils réunissent les acteurs, animent les échanges et mettent en lumière les solutions. Et ils assurent la <b>continuité des projets</b>, même quand les équipes changent."],
  ["Médiateur ou professionnel, quelle différence ?","Le <b>médiateur</b> réunit et relie les acteurs. Le <b>professionnel</b> apporte une compétence précise : géographie, gouvernance, numérique, santé…"],
  ["Mes réponses sont-elles protégées ?","Oui : elles restent <b>sur votre appareil</b>. Rien n'est envoyé sans votre accord, et vous pouvez tout effacer à tout moment."],
- ["Comment devenir médiateur ?","Trois gestes : <b>lister</b> les acteurs autour de vous, les <b>sonder</b> sur l'importance d'une bonne organisation, puis les <b>inviter à débattre</b>."]];
+ ["Comment devenir médiateur ?","Rendez-vous dans <b>Réseau › Rejoindre le réseau</b>."]];
 function faqNode(){ const w=h('div',{class:'faq'}); FAQ.forEach(([q,r])=>{ const d=h('details',{class:'faq-i'}); d.innerHTML=`<summary>${q}</summary><p>${r}</p>`; w.appendChild(d); }); return w; }
 const NOMS=['Géomédiation','Géoconnexion','Géorganisation'];
 const VOTE_API='https://api.counterapi.dev/v1/geomediation-nom/';
@@ -1849,14 +1850,13 @@ function dirTeam(){ return `<div class="dir"><div class="dir-list">${COLLAB_GROU
 function prosNode(){
   const nPros=COLLAB_GROUPS.reduce((t,g)=>t+g.m.length,0);
   const w=h('div',{class:'dir'});
-  w.innerHTML=`<p class="dir-lead">Des <b>médiateurs</b> par territoire et par thématique, des <b>professionnels</b> dans tous les domaines.</p>
-  <ol class="dir-steps"><li>Je contacte le médiateur de ma région</li><li>Il m'oriente vers les bons acteurs</li><li>On avance ensemble</li></ol>
+  w.innerHTML=`  <ol class="dir-steps"><li>Je contacte le médiateur de ma région</li><li>Il m'oriente vers les bons acteurs</li><li>On avance ensemble</li></ol>
   <div class="dir-tabs" role="tablist"><button class="dir-tab" role="tab" data-t="med" aria-selected="true">🗺️ Médiateurs<small>${MEDIATEURS.length}</small></button><button class="dir-tab" role="tab" data-t="th" aria-selected="false">🧩 Thématiques<small>${THEMES.length}</small></button><button class="dir-tab" role="tab" data-t="pro" aria-selected="false">🤝 Professionnels<small>${nPros}</small></button></div>
   <div class="dir-pane" data-p="med"><div class="dir-list">${MEDIATEURS.map(dirMed).join('')}</div></div>
   <div class="dir-pane" data-p="th" hidden><p class="dir-lead">Les <b>grandes thématiques du territoire</b>, et dans chacune, les <b>thématiques de la transition</b>, plus précises. Chaque thématique a son <b>médiateur</b>, qui la relie aux autres. Ces rôles sont <b>à pourvoir</b>&nbsp;: cliquez sur une thématique pour vous proposer.</p>${thMap()}</div>
   <div class="dir-pane" data-p="pro" hidden><div class="dir-chips">${['Tous',...COLLAB_GROUPS.map(g=>g.e+' '+g.label)].map((l,i)=>`<button class="dir-chip" data-g="${i-1}" aria-pressed="${i===0}" style="--gc:${i?gcol(i-1):'#1F3329'}">${l}</button>`).join('')}</div>
   <div class="dir-list">${COLLAB_GROUPS.map((g,gi)=>g.m.map(m=>dirPro(m,g,gi)).join('')).join('')}</div></div>
-  <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur dans ma région')}">🗺️ Je deviens médiateur de ma région</a><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique')}">🧩 Je deviens médiateur d'une thématique</a><a class="sec" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Rejoindre les professionnels du réseau')}">🤝 Je rejoins les professionnels</a></div></div>`;
+  <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="#" data-nav="f-med">🤝 Rejoindre le réseau</a></div></div>`;
   w.querySelectorAll('.dir-tab').forEach(t=>t.onclick=()=>{ w.querySelectorAll('.dir-tab').forEach(x=>x.setAttribute('aria-selected',x===t)); w.querySelectorAll('.dir-pane').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t); });
   w.querySelectorAll('.dir-chip').forEach(c=>c.onclick=()=>{ w.querySelectorAll('.dir-chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); const g=c.dataset.g; w.querySelectorAll('.dir-pane[data-p="pro"] .dir-card').forEach(k=>k.hidden=!(g==='-1'||k.dataset.g===g)); });
   return w; }
@@ -1875,8 +1875,7 @@ function renderHome(){
     s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>showTab(b.dataset.tab)); s.querySelector('.porte-fiche').onclick=()=>go('recap'); add(s); }
   add(h('div',{class:'hero-stats home-stats'},`<div class="hs-go" data-t="med" role="button" tabindex="0"><b>${MEDIATEURS.length}</b>médiateurs en région</div><div class="hs-go" data-t="pro" role="button" tabindex="0"><b>${COLLAB_GROUPS.reduce((n,g)=>n+g.m.length,0)}</b>professionnels engagés</div><div class="hs-go" data-t="th" role="button" tabindex="0"><b>${THEMES.length}</b>thématiques à animer</div>`));
   { const me=h('section',{class:'mode rv in',id:'mode'},`<p class="mode-h">📇 Votre fiche acteur</p><p class="mode-p">Remplissez votre <b>fiche acteur</b>, au fil de vos réponses. Elle vous sert à&nbsp;:</p><ul class="mode-l"><li>🧘 <b>faire le point</b> avec vous-même</li><li>💬 la <b>partager avec un médiateur</b>, pour en savoir plus</li><li>🤝 <b>trouver des acteurs</b> qui répondent à vos besoins</li></ul><p class="mode-s">🔒 Vous seul y avez accès · 💾 Enregistrée automatiquement</p><button class="btn btn-gold" type="button">📇 Accéder à votre fiche</button>`); me.querySelector('button').onclick=()=>go('recap'); add(me); }
-  { const rj=h('section',{class:'px rv in',id:'rejoindre'},`<p class="px-h">🤝 Avec notre équipe, vous pouvez…</p><ol class="rj-l"><li><span>1</span><div><b>Poser vos questions</b><small>Un médiateur vous répond, personnellement.</small></div><button data-a="ask">Écrire →</button></li><li><span>2</span><div><b>Un devis gratuit</b><small>Pour mieux vous organiser, seul ou ensemble, avec les bons acteurs autour de vous.</small></div><button data-a="f-offres">Mon devis →</button></li><li><span>3</span><div><b>Valoriser vos compétences</b><small>En rejoignant les équipes de médiateurs et de professionnels.</small></div><button data-a="join">Je rejoins →</button></li></ol>`);
-    rj.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const k=b.dataset.a; if(k==='ask'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma question'); return; } if(k==='join'){ navGo('f-med'); return; } navGo(k); }); add(rj); }
+
   const vw=h('figure',{class:'intro-video'}); vw.innerHTML='<video controls playsinline preload="none" poster="../video-affiche.jpg" aria-label="La Géomédiation en une minute"><source src="../video-geomediation.mp4" type="video/mp4"></video>'; add(vw);
   add(h('div',{class:'rv in'},'<p class="me-q">« La politique, c\'est organiser des <b>débats</b>, <b>co-construire</b> avec les acteurs de nos territoires, <b>voter</b>, <b>évaluer</b>, <b>réajuster</b> et <b>célébrer</b>&nbsp;! »</p>'));
   { const mp=h('section',{class:'mp rv in',id:'principe'},`<p class="mp-h">Comment ça marche&nbsp;?</p>
@@ -1940,12 +1939,11 @@ function renderHome(){
   add(fold('f-offres','💼 Nos accompagnements','Pour un individu, une famille, une entreprise, une filière, un territoire',[offresNode()]));
   if(0) add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
   if(0) add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
-  add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Des médiateurs par territoire et par thématique, et des professionnels engagés</small></span>`));
-  add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Notre réponse&nbsp;: des médiateurs, par territoire et par thématique</p>
-    <p class="px-l">Leur rôle&nbsp;? Réunir les acteurs, animer les échanges et relier les initiatives entre elles.</p>
+  add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Trouver les bons acteurs, ou nous rejoindre</small></span>`));
+  add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Des médiateurs, par territoire et par thématique</p>
+    <p class="px-l">Ils <b>réunissent les acteurs</b>, <b>animent les échanges</b> et <b>relient les initiatives</b>.</p>
     <div class="md2"><div class="md-c t"><span>🗺️</span><b>Les médiateurs territoriaux</b><small>Ils relient tous les acteurs d'un territoire&nbsp;: région, département, bassin de vie, commune. <b>Au moins 10 par région.</b></small></div><div class="md-c m"><span>🧩</span><b>Les médiateurs thématiques</b><small>Ils animent leur thématique&nbsp;: économie, logement, santé, culture, environnement… <b>à chaque échelle.</b></small></div></div>
     <p class="rp-d">🌍 Le but&nbsp;: un espace comme celui-ci pour <b>chaque région</b> et <b>chaque thématique</b>, avec ses sous-thématiques et toutes les échelles du territoire.</p>
-    <p class="rp-d">Partout, le même duo&nbsp;: un <b>savoir-faire technique</b> et la <b>médiation</b> pour coopérer.</p>
     <div class="rp-sol"><p>💡 <b>Vous avez une solution pour votre territoire&nbsp;?</b> Nous avons une méthode pour la rendre <b>accessible au plus grand nombre</b>.</p><a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Ma solution pour le territoire')}">Je la présente →</a></div>`));
 
   add(fold('f-pros','🔎 Trouver un médiateur ou un pro','Par région, par thématique, par compétence',[prosNode()]));
@@ -1958,7 +1956,7 @@ function renderHome(){
         <p class="md-q">Deux façons de rejoindre le réseau&nbsp;:</p>
         <div class="md2"><a class="md-c m" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Je rejoins le réseau : mes compétences')}"><span>🧰</span><b>Rendre accessibles mes compétences</b><small>Vos savoir-faire ou vos connaissances, au service des acteurs qui en ont besoin</small></a><a class="md-c t" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Je rejoins le réseau : animer les échanges')}"><span>🧭</span><b>Animer les échanges</b><small>Avec les acteurs d'une thématique ou d'un territoire qui vous intéresse&nbsp;: vous devenez médiateur</small></a></div>
         <div class="md-note">👀 Vous voulez simplement <b>suivre</b> ou <b>participer</b>&nbsp;? <a href="#" data-nav="f-pros">Contactez les médiateurs</a> de vos territoires et de vos thématiques.</div>
-        <p class="md-q">Les thématiques à animer&nbsp;: les grandes thématiques du territoire, et celles de la transition&nbsp;:</p>${thMap()}
+        <p class="md-q"><a href="#" class="md-lk" onclick="event.preventDefault();openPros('th')">🧩 Voir les thématiques à animer →</a></p>
         <p class="md-q">Pour animer, <b>3 gestes</b> simples&nbsp;:</p>
         <div class="med3"><div><i>1</i><span><b>Lister les acteurs</b> de son territoire ou de sa filière : citoyens, entreprises, collectivités, associations, médias, scientifiques</span></div><div><i>2</i><span>Les <b>sonder</b> sur l'importance d'une <b>bonne organisation</b></span></div><div><i>3</i><span>Les <b>inviter à débattre</b></span></div></div>
     <div class="med-q"><p>💬 <b>Les 2 questions à poser</b></p><p>1. Voyez-vous le lien entre nos problèmes et <b>la façon dont notre société est organisée</b> ?</p><p>2. Êtes-vous d'accord qu'une bonne organisation, c'est <b>analyser les besoins et les ressources</b>, <b>co-créer des projets</b>, puis les faire <b>approuver et évaluer</b> par les citoyens concernés ?</p></div>
@@ -1971,7 +1969,7 @@ function renderHome(){
   add(h('section',{class:'site-sec rv', id:'contact'},`<div class="ct"><h2 class="site-h" style="color:var(--cream);justify-content:center">✉️ Contact</h2><p>Une <b>question</b>, une envie d'<b>agir</b> ou de <b>soutenir le projet</b> ? Écrivez-nous.</p>
     <div class="ct-b"><a class="c1" href="mailto:${CONTACT_MAIL}">✉️ Contacter un médiateur</a><a class="c2" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Soutenir Géomédiation')}">💚 Faire un don</a></div><small>Tout commence par <b>un échange</b>.</small><div id="ct-nom"></div><div class="socials"><p>Suivez Othman et la Géomédiation</p><div class="so-row">${SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div></div>`));  { const slot=$('ct-nom'); if(slot) slot.appendChild(nomNode()); }
 
-  { ['principe','mode'].forEach(i=>{ const e=$(i); if(e) e.remove(); }); const rj=$('rejoindre'), fq=$('f-faq'), of=$('f-offres'); if(fq&&rj) fq.before(rj); if(rj&&of) rj.after(of); }
+  { ['principe','mode'].forEach(i=>{ const e=$(i); if(e) e.remove(); }); const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
   add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
 }
 
@@ -2365,7 +2363,7 @@ var MENU={
   decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
   agir:[],
   reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['f-med','🤝 Rejoindre le réseau','Compétences ou animation'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
-  contact:[['rejoindre','🤝 Avec notre équipe','Questions, devis, compétences'],['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
+  contact:[['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
 /* Mode « une rubrique à la fois » : depuis le menu, on n'affiche que la rubrique choisie */
 const KEEP_CLS=['bon-endroit','legal-links'];
 function segStart(el){ let c=el; while(c && c.parentElement!==root) c=c.parentElement; if(!c) return null;

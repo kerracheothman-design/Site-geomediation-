@@ -105,6 +105,7 @@ a.md-c:hover{filter:brightness(.97);}
 .thm-l a:hover{background:var(--gc);color:#fff;}
 .thm-x{background:#F6F1E7;border-radius:14px;padding:11px 14px;margin:2px 0 12px;}
 .thm-x p{margin:4px 0;font:500 14.5px/1.5 var(--body);color:var(--forest-dark);}
+.thm-tr{margin:0 0 10px;border-top-color:var(--gold)!important;background:#FFFBEF;}
 </style>
 <style>
   :root{
@@ -1301,7 +1302,8 @@ const TH_TR={eco:['Économie locale','Finance solidaire','Mobilité','Urbanisme'
 const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F'};
 const thMail=(x,t)=>`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+x+(t?' ('+t+')':''))}`;
 const thMap=()=>`<div class="thm">${THEMES.map(t=>`<div class="thm-c" style="--gc:${TH_COL[t.k]||'#1F3329'}"><a class="thm-h" href="${thMail(t.n)}"><span>${t.e}</span><b>${t.n}</b></a><div class="thm-l">${(TH_TR[t.k]||[]).map(x=>`<a href="${thMail(x,t.n)}">${x}</a>`).join('')}</div></div>`).join('')}</div>
-<div class="thm-x"><p>🔗 <b>Ce qui relie toutes les thématiques</b>&nbsp;: démocratie et concertation, gouvernance, communication.</p><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
+<div class="thm-c thm-tr" style="--gc:#1F3329"><a class="thm-h" href="${thMail('Transversal')}"><span>🔗</span><b>Transversal&nbsp;: pour ceux qui s'intéressent à tout, avec un angle</b></a><div class="thm-l">${['Démocratie & concertation','Gouvernance','Communication & médias','Numérique & données','Financement','Recherche & formation'].map(x=>`<a href="${thMail(x,'Transversal')}">${x}</a>`).join('')}</div></div>
+<div class="thm-x"><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
 const thLinks=()=>THEMES.map(t=>`<a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+t.n)}">${t.e} ${t.n}</a>`).join('');
 const MEDIATEURS = [
   ["Bordeaux & Nouvelle-Aquitaine","Othman Kerrache","Géomédiation","https://geomediation.fr"],

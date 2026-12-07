@@ -167,6 +167,10 @@ p,li,small,.qs-q span,.dir-ds,.md-c small,.porte-fiche small,figcaption{text-wra
 .card .thw-l b{background:none!important;padding:0!important;color:var(--forest-dark)!important;}
 @keyframes thflash{0%{box-shadow:0 0 0 0 var(--gc);}100%{box-shadow:0 0 0 14px transparent;}}
 .thm-c.flash{animation:thflash .9s ease-out 2;}
+html{scroll-behavior:smooth;}
+.totop{position:fixed;left:16px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:var(--forest-dark);font:800 22px var(--display);box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:60;}
+.totop.on{opacity:1;transform:none;pointer-events:auto;}
+.thw-d{margin:8px 0 18px;}
 </style>
 <style>
   :root{
@@ -1628,16 +1632,16 @@ const DREAMS = [
              {k:'mediateur', type:'toggle', label:"Devenir <b>médiateur</b> m'intéresse"}]}
   ]},
   {k:'pensee', e:'🧠', cat:'Personnel', defi:"Choisissez un domaine, puis testez pendant 7 jours l'action suggérée au niveau 2.", pick:"Mon organisation personnelle", sub:"Mon état d'esprit, ma santé, mon temps, mon budget", dream:"mieux comprendre le lien entre <b>tout ce que vous vivez</b> et <b>votre état d'esprit</b>", t:"Mon organisation personnelle", levels:[
-    {intro:"Notre <b>état d'esprit</b> colore tout ce qu'on vit, et la façon dont on <b>s'organise</b>. Premier pas\u00a0: faire le point.",
+    {intro:"Votre <b>corps</b> est le <b>tableau de bord</b> de votre <b>état d'esprit</b>. Et si vous appreniez à le lire\u00a0?",
      fields:[{k:'lien', type:'chips1', label:"Voyez-vous le lien entre votre façon de penser et ce que vous vivez\u00a0?", opts:['✨ Oui, clairement','🌿 En partie','🌱 Je le découvre']},
-             {k:'soi', type:'chips', label:'Les domaines dont vous aimeriez davantage prendre soin', opts:DOM_NAMES}]},
-    {intro:"Quelle attention portez-vous à chaque domaine de votre vie\u00a0?",
-     fields:[{k:'indiv', type:'domainsEval'}, {k:'envie', type:'text', label:'Votre envie du moment', ph:'ex. mieux dormir, tenir mon budget…'}]},
-    {intro:"La vie a son <b>intelligence</b>, en chacun de nous et dans chaque situation. Et notre <b>psychologie</b> se nourrit de notre environnement\u00a0: on prend soin des deux, <b>en même temps</b>.",
-     parts:[{h:"Le féminin et le masculin en soi", p:"Le <b>féminin</b> accueille l'intelligence de la vie en toute chose\u00a0; le <b>masculin</b> pose un cadre pour créer de l'harmonie. L'<b>équilibre affectif</b> naît de leur dialogue."},
-            {h:"🧭 Le coaching global", p:"Et si la <b>manière dont on pense</b> se reflétait dans <b>ce qui se passe dans notre existence</b>, jusque dans notre corps ? Par exemple, une <b>cheville</b> qui flanche peut faire écho à une <b>difficulté à ancrer ses projets dans le réel</b>. Le coaching global aide à faire ces liens, avec douceur, en complément d'un suivi médical."},
-            {h:"Et ensuite ?", p:"Des <b>ateliers d'initiation</b>, des <b>formations</b> ou des <b>accompagnements adaptés à chaque situation</b>. Cliquez plus bas sur «\u00a0Je souhaite un accompagnement avec un professionnel du domaine\u00a0», et un médiateur vous oriente."}],
-     fields:[{k:'ecriture', type:'area', label:"✍️ Écriture intuitive : qui aimeriez-vous être ? Que voulez-vous vivre ? Dans quelle société ? Et pourquoi, à chaque fois ?"}]}
+             {k:'soi', type:'chips', label:'De quoi aimeriez-vous prendre soin\u00a0?', opts:DOM_NAMES}]},
+    {intro:"🚀 Pendant <b>7 jours</b>, notez chaque soir <b>une sensation</b> de votre corps… et <b>la pensée</b> qui l'accompagnait. Surprenant, non\u00a0?",
+     fields:[{k:'indiv', type:'domainsEval'}, {k:'envie', type:'text', label:'Ce que vous avez remarqué', ph:'ex. mal au dos les jours de stress…'}]},
+    {intro:"🌱 Trois clés pour aller plus loin\u00a0:",
+     parts:[{h:"🌿 Le plaisir de prendre soin de soi", p:"Bien dormir, bien manger, bouger, rire\u00a0: chaque petit soin du corps <b>apaise aussi l'esprit</b>."},
+            {h:"⚖️ Le féminin et le masculin en soi", p:"Le féminin, c'est <b>écouter</b> ce que la vie nous dit. Le masculin, c'est <b>s'organiser</b> pour que ça se réalise. Quand les deux s'accordent, on se sent <b>aligné</b>."},
+            {h:"🧭 Le coaching global", p:"Une <b>cheville fragile</b>\u00a0? Elle peut parler d'une <b>difficulté à ancrer ses projets</b> dans le réel. Le coaching global vous aide à faire ces liens, en complément d'un suivi médical."}],
+     fields:[{k:'ecriture', type:'area', label:"✍️ Qui aimeriez-vous être\u00a0? Que voulez-vous vivre\u00a0?"}]}
   ]},
   {k:'maison', e:'🏡', cat:'Famille & proches', defi:"Posez LA question au prochain repas, et notez les idées de chacun.", pick:"Mon organisation familiale", sub:"Mon foyer : famille, couple, colocation", dream:"une <b>vie de famille</b> encore plus <b>harmonieuse</b>", t:"Mon organisation familiale", levels:[
     L1({qui:'à vos proches', intro:"Une famille bien organisée\u00a0: des <b>repas</b>, des <b>tâches</b> et un <b>budget</b> bien répartis, et plus de <b>temps libre</b>. <b>Et si vous posiez la question à vos proches\u00a0: «\u00a0Envie d'une meilleure organisation\u00a0?\u00a0»\u00a0?</b> Ensuite, chacun <b>propose ses idées</b>, et l'on retient <b>ensemble</b> celles qui font l'unanimité.",
@@ -1947,6 +1951,7 @@ function renderHome(){
       b.onclick=()=>{ if(t[0]==='%'){ openDoc(t.slice(1)); return; } const el=$(t.replace('#','')); if(!el) return; if(t[0]!=='#') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); };
       g.appendChild(b); });
     s.appendChild(g); add(s); }
+  add(h('section',{class:'rv in thw-d',id:'thw-d'},`<p class="px-h" style="text-align:center">Tout est relié</p>${thWheel()}`));
   add(fold('f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation\u00a0?',[enjeuxNode()]));
   const me=h('div',{class:'method'});
   me.innerHTML=`<div class="visual">${stairsSVG()}</div><details class="more-box"><summary>${STEPS_DETAIL.sum}</summary>${STEPS_DETAIL.html()}</details>`;
@@ -2007,7 +2012,7 @@ function renderHome(){
 
 /* ================= UNE PORTE D'ENTRÉE ================= */
 function toast(msg){ const t=h('div',{class:'toast'},msg); document.body.appendChild(t); setTimeout(()=>t.classList.add('out'),1800); setTimeout(()=>t.remove(),2300); }
-function openLevel(d, n){ state.cur=state.cur||{}; state.cur[d.k]=n; const lv=state.lvl[d.k]||1; if(n>lv){ state.lvl[d.k]=n; toast(n>=d.levels.length?`🏆 Niveau ${n} débloqué : vous avez tout exploré !`:`🎉 Niveau ${n} débloqué`); if(n>=d.levels.length) confetti(); } render(); setTimeout(()=>{ const el=$('lvl-'+n); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+function openLevel(d, n){ state.cur=state.cur||{}; state.cur[d.k]=n; const lv=state.lvl[d.k]||1; if(n>lv){ state.lvl[d.k]=n; toast(n>=d.levels.length?`🏆 Niveau ${n} débloqué\u00a0: vous avez tout exploré\u00a0!`:`🎉 Niveau ${n} débloqué`); if(n>=d.levels.length) confetti(); } render(); setTimeout(()=>{ const el=$('lvl-'+n); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
 function decisionBar(d, lv, li){ if(li===undefined) li=lv-1;
   state.dec=state.dec||{}; let D=state.dec[d.k]; if(!D||typeof D!=='object'||Array.isArray(D)||D[1]!==undefined||D[2]!==undefined||D[3]!==undefined) D=state.dec[d.k]={};
   const a=A(d.k);
@@ -2442,15 +2447,19 @@ const rvIO=('IntersectionObserver' in window)? new IntersectionObserver(es=>es.f
 new MutationObserver(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'))).observe(document.getElementById('cardRoot'),{childList:true,subtree:true});
 document.querySelectorAll('.rv').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'));
 
-document.addEventListener('click',e=>{ const k=e.target.closest('[data-thk]'); if(k){ const c=document.querySelectorAll('#thm-'+k.dataset.thk); const el=[...c].find(x=>x.offsetParent); if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; } });
+document.addEventListener('click',e=>{ const k=e.target.closest('[data-thk]'); if(k){ const c=document.querySelectorAll('#thm-'+k.dataset.thk); let el=[...c].find(x=>x.offsetParent); if(!el){ openPros('th'); setTimeout(()=>{ const e2=[...document.querySelectorAll('#thm-'+k.dataset.thk)].find(x=>x.offsetParent); if(e2){ e2.scrollIntoView({behavior:'smooth',block:'center'}); e2.classList.add('flash'); } },700); return; } if(el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; } });
 document.addEventListener('click',e=>{ const n=e.target.closest('[data-nav]'); if(n){ e.preventDefault(); navGo(n.dataset.nav); return; } });
 document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
 
+/* bouton retour en haut */
+(function(){ const b=document.createElement('button'); b.className='totop'; b.type='button'; b.setAttribute('aria-label','Revenir en haut'); b.textContent='↑'; document.body.appendChild(b);
+  b.onclick=()=>window.scrollTo({top:0,behavior:'smooth'}); const up=()=>b.classList.toggle('on',window.scrollY>700); window.addEventListener('scroll',up,{passive:true}); up(); })();
 /* anti-orphelins : lie le dernier mot au précédent */
 (function(){ const SEL='p,li,h1,h2,h3,h4,small,figcaption,.qs-q span,.dir-ds,.px-h,.porte b,.md-c b,.evb span';
   const fix=el=>{ if(el.textContent.length<28) return; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let t,last=null; while((t=w.nextNode())) if(t.nodeValue.trim()) last=t; if(!last) return;
     const v=last.nodeValue, m=v.match(/ (\S{1,12})\s*$/); if(m && !/\u00a0\S{1,12}\s*$/.test(v.slice(0,m.index+1+m[1].length))) last.nodeValue=v.slice(0,m.index)+'\u00a0'+v.slice(m.index+1); };
-  let q=false; const run=()=>{ q=false; document.querySelectorAll(SEL).forEach(fix); };
+  const fixF=el=>{ const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())){ if(!t.nodeValue.trim()) continue; const v=t.nodeValue, m=v.match(/^(\s*(?:\S{1,2}\s)?\s*[A-Za-zÀ-ÿ'’]{1,3}) (?=\S)/); if(m) t.nodeValue=m[1]+'\u00a0'+v.slice(m[0].length); break; } };
+  let q=false; const run=()=>{ q=false; document.querySelectorAll(SEL).forEach(fix); document.querySelectorAll('h1,h2,h3,.px-h,.d-t,.lv-h').forEach(fixF); };
   new MutationObserver(()=>{ if(!q){ q=true; requestAnimationFrame(run); } }).observe(document.body,{childList:true,subtree:true}); run(); })();
 </script>
 

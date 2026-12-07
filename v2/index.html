@@ -36,6 +36,49 @@
 <style>
 @font-face{font-family:'Bricolage Grotesque';src:url('../fonts/bricolage.woff') format('woff');font-weight:500 800;font-style:normal;font-display:swap}
 @font-face{font-family:'Figtree';src:url('../fonts/figtree.woff') format('woff');font-weight:300 900;font-style:normal;font-display:swap}
+
+:root{--c-dec:#2E6A8E;--c-agir:#C0612F;--c-res:#3E7D4F;--c-ct:#7A4E8C;}
+.portes{margin:22px 0 8px;}
+.portes-h{font:800 21px var(--display);color:var(--forest-dark);margin:0 0 12px;text-align:center;}
+.portes-g{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.porte{position:relative;text-align:left;border:0;border-radius:20px;padding:18px 16px 16px;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:5px;min-height:158px;box-shadow:0 6px 18px rgba(31,51,41,.14);transition:transform .15s, box-shadow .15s;font-family:var(--body);}
+.porte:hover,.porte:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(31,51,41,.2);}
+.porte .pe{font-size:30px;line-height:1;margin-bottom:6px;background:rgba(255,255,255,.2);width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;}
+.porte b{font:800 19px/1.2 var(--display);}
+.porte small{font:500 14px/1.38 var(--body);opacity:.94;}
+.porte i{font-style:normal;position:absolute;right:15px;top:14px;font-weight:800;font-size:18px;opacity:.85;}
+.c-dec{background:var(--c-dec);}.c-agir{background:var(--c-agir);}.c-res{background:var(--c-res);}.c-ct{background:var(--c-ct);}.c-gold{background:var(--gold);color:var(--forest-dark);}
+.c-gold .pe{background:rgba(255,255,255,.45);}
+.porte-fiche{margin-top:12px;width:100%;display:flex;align-items:center;gap:14px;border:2px dashed var(--gold);background:#FFF8E3;border-radius:18px;padding:14px 18px;cursor:pointer;text-align:left;color:var(--forest-dark);font-family:var(--body);}
+.porte-fiche>span:first-child{font-size:30px;}.porte-fiche b{display:block;font:800 17px var(--display);}.porte-fiche small{display:block;font:500 14px/1.35 var(--body);color:var(--ink-soft);}.porte-fiche i{margin-left:auto;font-style:normal;font-weight:800;font-size:18px;color:var(--clay);}
+.home-stats{margin:16px 0 22px!important;}
+.portes-3{margin:6px 0 18px;}.portes-3 .portes-g{grid-template-columns:repeat(3,1fr);}
+.portes-3 .porte{min-height:0;}
+.portes-3 .pt{display:flex;flex-direction:column;gap:4px;}
+@media(max-width:760px){.portes-g{grid-template-columns:1fr 1fr;gap:10px;}.porte{min-height:138px;padding:15px 13px 13px;}.porte b{font-size:17px;}.porte small{font-size:13px;}.porte .pe{width:46px;height:46px;font-size:26px;}
+ .portes-3 .portes-g{grid-template-columns:1fr;}.portes-3 .porte{flex-direction:row;align-items:center;gap:14px;min-height:0;padding:14px 40px 14px 14px;}.portes-3 .porte .pe{margin:0;}.portes-3 .porte i{top:50%;transform:translateY(-50%);}}
+.md2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+@media(max-width:600px){.md2{grid-template-columns:1fr;}}
+.md-c{display:flex;flex-direction:column;gap:4px;border-radius:16px;padding:14px 15px;text-decoration:none;color:var(--forest-dark);border:2px solid;}
+.md-c.t{background:#EAF3EC;border-color:var(--c-res);}.md-c.m{background:#EAF1F6;border-color:var(--c-dec);}
+a.md-c:hover{filter:brightness(.97);}
+.md-c span{font-size:28px;line-height:1;}.md-c b{font:800 17px var(--display);}.md-c small{font:500 14px/1.45 var(--body);color:var(--ink-soft);}
+.md-q{font:700 15px var(--body);color:var(--forest-dark);margin:14px 0 6px;}
+.md-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;}
+.md-chips a{font:700 14px var(--body);padding:9px 13px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);color:var(--forest-dark);text-decoration:none;}
+.md-chips a:hover{border-color:var(--c-dec);background:#EAF1F6;}
+.sitenav .nv[data-tab="decouvrir"].on{background:var(--c-dec)!important;color:#fff;}
+.sitenav .nv[data-tab="agir"].on{background:var(--c-agir)!important;color:#fff;}
+.sitenav .nv[data-tab="reseau"].on{background:var(--c-res)!important;color:#fff;}
+.sitenav .nv[data-tab="contact"].on{background:var(--c-ct)!important;color:#fff;}
+#g-decouvrir{color:var(--c-dec);}#g-agir{color:var(--c-agir);}#g-reseau{color:var(--c-res);}
+#cardRoot[data-tab="decouvrir"] .tab-chip{border-color:#BFD3E1;color:var(--c-dec);}
+#cardRoot[data-tab="agir"] .tab-chip{border-color:#EBC7B4;color:var(--c-agir);}
+#cardRoot[data-tab="reseau"] .tab-chip{border-color:#BFD9C6;color:var(--c-res);}
+#cardRoot[data-tab="contact"] .tab-chip{border-color:#D6C6DE;color:var(--c-ct);}
+#cardRoot[data-tab="accueil"] .tab-sub{display:none;}
+.card .porte b,.card .porte-fiche b,.card .md-c b,.card .porte .pt b{background:none!important;padding:0!important;color:inherit!important;}
+.card .porte-fiche b,.card .md-c b{color:var(--forest-dark)!important;}
 </style>
 <style>
   :root{
@@ -931,7 +974,7 @@
 <div class="shell">
   <div class="top">
     <button class="brand" id="brandBtn"><span class="brand-name">GÉOMÉDIATION</span><span class="brand-tag">Inspirée de la géographie, science de l'organisation des territoires</span></button>
-    <nav class="sitenav" aria-label="Menu"><button type="button" class="nv" data-tab="accueil">🏠 Accueil</button><button type="button" class="nv" data-tab="decouvrir">💡 Découvrir</button><button type="button" class="nv" data-tab="agir">🚀 Agir</button><button type="button" class="nv" data-tab="reseau">🌐 Réseau</button><button type="button" class="nv" data-tab="contact">✉️ Contact</button><a href="#" data-to="recap" class="nav-fiche">📇 Ma fiche</a></nav><div class="subnav" id="subnav" hidden></div><div class="top-right"><span id="homeSlot" class="slot"></span></div>
+    <nav class="sitenav" aria-label="Menu"><button type="button" class="nv" data-tab="accueil">🏠 Accueil</button><button type="button" class="nv" data-tab="decouvrir">💡 Découvrir</button><button type="button" class="nv" data-tab="agir">🚀 Agir</button><button type="button" class="nv" data-tab="reseau">🤝 Réseau</button><button type="button" class="nv" data-tab="contact">✉️ Contact</button><a href="#" data-to="recap" class="nav-fiche">📇 Ma fiche</a></nav><div class="subnav" id="subnav" hidden></div><div class="top-right"><span id="homeSlot" class="slot"></span></div>
   </div>
   <main class="card" id="cardRoot"></main>
 </div>
@@ -1128,7 +1171,7 @@ function confetti(){
 
 /* ================= OUTILS ================= */
 const root = document.getElementById('cardRoot');
-const TABS=[['accueil',null],['decouvrir','g-decouvrir'],['agir','g-agir'],['reseau','g-reseau'],['contact','f-faq']];
+const TABS=[['accueil',null],['decouvrir','g-decouvrir'],['agir','g-agir'],['reseau','g-reseau'],['contact','rejoindre']];
 const $ = id => document.getElementById(id);
 function h(tag, attrs, html){
   const e=document.createElement(tag);
@@ -1228,6 +1271,7 @@ const COLLAB_GROUPS = [
   {label:"Santé & bien-être", e:"💛", m:[
     ["Stéphanie Wünsche","Équilibre psycho-corporel et pratiques d'harmonisation",{org:"Psychothérapeute, professeure de yoga", d:"Retrouver l'équilibre du corps et de l'esprit, seul ou en groupe.", pour:"Particuliers, groupes", l:[LK('in LinkedIn','https://fr.linkedin.com/in/st%C3%A9phanie-st%C3%A9phanie-w%C3%BCnsche-b0415040'),LK('▶ YouTube','https://www.youtube.com/channel/UCNAYZ6O8Y2STh0bhWjCMhow')]}],
     ["Fanny Walter","Bien-être et qualité de vie, réseau BNB (Bonheur National Brut)",{org:"Ambassadrice du Bonheur National Brut", d:"Mesurer la richesse par le bonheur : conférences, formations, et accompagnement de communes.", pour:"Communes, entrepreneurs, particuliers", l:[LK('🌐 Site','https://fannywalter.com/'),LK('▶ Conférence','https://www.youtube.com/watch?v=gUGC_iMrcXk')]}]]}];
+const thLinks=()=>THEMES.map(t=>`<a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+t.n)}">${t.e} ${t.n}</a>`).join('');
 const MEDIATEURS = [
   ["Bordeaux & Nouvelle-Aquitaine","Othman Kerrache","Géomédiation","https://geomediation.fr"],
   ["Bordeaux & Gironde","Ora","kinTRIBE · Colibris 33","https://www.kintribe.org/"],
@@ -1712,13 +1756,14 @@ function dirTeam(){ return `<div class="dir"><div class="dir-list">${COLLAB_GROU
 function prosNode(){
   const nPros=COLLAB_GROUPS.reduce((t,g)=>t+g.m.length,0);
   const w=h('div',{class:'dir'});
-  w.innerHTML=`<p class="dir-lead">Des <b>médiateurs</b> dans chaque région, des <b>professionnels</b> dans tous les domaines.</p>
+  w.innerHTML=`<p class="dir-lead">Des <b>médiateurs</b> par territoire et par thématique, des <b>professionnels</b> dans tous les domaines.</p>
   <ol class="dir-steps"><li>Je contacte le médiateur de ma région</li><li>Il m'oriente vers les bons acteurs</li><li>On avance ensemble</li></ol>
-  <div class="dir-tabs" role="tablist"><button class="dir-tab" role="tab" data-t="med" aria-selected="true">🧭 Médiateurs<small>${MEDIATEURS.length}</small></button><button class="dir-tab" role="tab" data-t="pro" aria-selected="false">🤝 Professionnels<small>${nPros}</small></button></div>
+  <div class="dir-tabs" role="tablist"><button class="dir-tab" role="tab" data-t="med" aria-selected="true">🗺️ Médiateurs<small>${MEDIATEURS.length}</small></button><button class="dir-tab" role="tab" data-t="th" aria-selected="false">🧩 Thématiques<small>${THEMES.length}</small></button><button class="dir-tab" role="tab" data-t="pro" aria-selected="false">🤝 Professionnels<small>${nPros}</small></button></div>
   <div class="dir-pane" data-p="med"><div class="dir-list">${MEDIATEURS.map(dirMed).join('')}</div></div>
+  <div class="dir-pane" data-p="th" hidden><p class="dir-lead">Dans chaque thématique, un <b>médiateur</b> anime sa filière, à chaque échelle, et la relie aux autres. Ces rôles sont <b>à pourvoir</b>&nbsp;: choisissez une thématique pour vous proposer.</p><div class="md-chips">${thLinks()}</div></div>
   <div class="dir-pane" data-p="pro" hidden><div class="dir-chips">${['Tous',...COLLAB_GROUPS.map(g=>g.e+' '+g.label)].map((l,i)=>`<button class="dir-chip" data-g="${i-1}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>
   <div class="dir-list">${COLLAB_GROUPS.map((g,gi)=>g.m.map(m=>dirPro(m,g,gi)).join('')).join('')}</div></div>
-  <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur dans ma région')}">🧭 Je deviens médiateur de ma région</a><a class="sec" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Rejoindre les professionnels du réseau')}">🤝 Je rejoins les professionnels</a></div></div>`;
+  <div class="dir-cta"><p>Votre région n'a pas encore de médiateur&nbsp;? Vous avez des <b>compétences</b> à partager&nbsp;?</p><div class="row"><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur dans ma région')}">🗺️ Je deviens médiateur de ma région</a><a class="pri" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique')}">🧩 Je deviens médiateur d'une thématique</a><a class="sec" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Rejoindre les professionnels du réseau')}">🤝 Je rejoins les professionnels</a></div></div>`;
   w.querySelectorAll('.dir-tab').forEach(t=>t.onclick=()=>{ w.querySelectorAll('.dir-tab').forEach(x=>x.setAttribute('aria-selected',x===t)); w.querySelectorAll('.dir-pane').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t); });
   w.querySelectorAll('.dir-chip').forEach(c=>c.onclick=()=>{ w.querySelectorAll('.dir-chip').forEach(x=>x.setAttribute('aria-pressed',x===c)); const g=c.dataset.g; w.querySelectorAll('.dir-pane[data-p="pro"] .dir-card').forEach(k=>k.hidden=!(g==='-1'||k.dataset.g===g)); });
   return w; }
@@ -1728,8 +1773,12 @@ function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
   add(h('p',{class:'hero-lead'},"Les problèmes individuels et collectifs proviennent de <b>l'organisation de notre société</b>."));
-  { const m=h('a',{href:'#',class:'hero-more'},'En savoir plus →'); m.onclick=e=>{ e.preventDefault(); inlineShow(m,'f-enjeux'); }; add(m); }
   add(h('p',{class:'hero-plat'},"🧭 Une plateforme pour <b>accéder aux ressources de nos territoires</b>… et les <b>rendre plus visibles</b>."));
+  { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Pour moi, mon foyer, mon travail, mon territoire",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
+    const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
+    <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis trouver les acteurs qui répondent à vos besoins</small></span><i>→</i></button>`);
+    s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>showTab(b.dataset.tab)); s.querySelector('.porte-fiche').onclick=()=>go('recap'); add(s); }
+  add(h('div',{class:'hero-stats home-stats'},`<div class="hs-go" data-t="med" role="button" tabindex="0"><b>${MEDIATEURS.length}</b>médiateurs en région</div><div class="hs-go" data-t="pro" role="button" tabindex="0"><b>${COLLAB_GROUPS.reduce((n,g)=>n+g.m.length,0)}</b>professionnels engagés</div><div class="hs-go" data-t="th" role="button" tabindex="0"><b>${THEMES.length}</b>thématiques à animer</div>`));
   { const me=h('section',{class:'mode rv in',id:'mode'},`<p class="mode-h">📇 Le mode d'emploi</p><p class="mode-p">Remplissez votre <b>fiche acteur</b>, au fil de vos réponses. Elle vous sert à&nbsp;:</p><ul class="mode-l"><li>🧘 <b>faire le point</b> avec vous-même</li><li>💬 la <b>partager avec un médiateur</b>, pour en savoir plus</li><li>🤝 <b>trouver des acteurs</b> qui répondent à vos besoins</li></ul><p class="mode-s">🔒 Vous seul y avez accès · 💾 Enregistrée automatiquement</p><button class="btn btn-gold" type="button">📇 Accéder à votre fiche</button>`); me.querySelector('button').onclick=()=>go('recap'); add(me); }
   { const rj=h('section',{class:'px rv in',id:'rejoindre'},`<p class="px-h">🤝 Avec notre équipe, vous pouvez…</p><ol class="rj-l"><li><span>1</span><div><b>Poser vos questions</b><small>Un médiateur vous répond, personnellement.</small></div><button data-a="ask">Écrire →</button></li><li><span>2</span><div><b>Un devis gratuit</b><small>Pour mieux vous organiser, seul ou ensemble, avec les bons acteurs autour de vous.</small></div><button data-a="f-offres">Mon devis →</button></li><li><span>3</span><div><b>Valoriser vos compétences</b><small>En rejoignant les équipes de médiateurs et de professionnels.</small></div><button data-a="join">Je rejoins →</button></li></ol>`);
     rj.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const k=b.dataset.a; if(k==='ask'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma question'); return; } if(k==='join'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Je rejoins les équipes'); return; } navGo(k); }); add(rj); }
@@ -1745,7 +1794,7 @@ function renderHome(){
     <div class="mp-r"><span class="gn">2</span><div><p class="mp-t">Avancez à votre façon</p>
       <div class="mp-2"><button data-t="f-method"><b>🧭 En autonomie</b><small>Une méthode adaptée à toutes les situations</small></button><button data-t="f-offres"><b>🤝 Accompagné</b><small>Ateliers et accompagnement personnalisé</small></button></div>
       <p class="mp-s">Et aussi&nbsp;: <a href="#" data-t="ask">vos questions</a> · <a href="#" data-t="f-quiz">le quiz</a> · <a href="#" data-t="f-soon">la formation</a></p></div></div>
-    <div class="mp-n"><p class="mp-t">🤝 Le réseau, près de chez vous</p><div class="hero-stats"><div class="hs-go" data-t="med" role="button" tabindex="0"><b>${MEDIATEURS.length}</b>médiateurs en région</div><div class="hs-go" data-t="pro" role="button" tabindex="0"><b>${COLLAB_GROUPS.reduce((n,g)=>n+g.m.length,0)}</b>professionnels engagés</div><div class="hs-go" data-t="pro" role="button" tabindex="0"><b>${COLLAB_GROUPS.length}</b>pôles de compétences</div></div></div>`);
+`);
     mp.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go('dream',b.dataset.d));
     mp.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.t;
       if(k==='ask'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma question'); return; }
@@ -1801,14 +1850,17 @@ function renderHome(){
   add(fold('f-offres','💼 Nos accompagnements','Pour un individu, une famille, une entreprise, une filière, un territoire',[offresNode()]));
   add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
   add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
-  add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🌐 Intégrer le réseau<small>Suivre, participer ou animer, avec des médiateurs près de chez vous</small></span>`));
+  add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Des médiateurs par territoire et par thématique, et des professionnels engagés</small></span>`));
+  { const P=[['f-pros','🔎','Trouver un médiateur ou un pro',"Par région, par thématique, par compétence",'c-res'],['etiquette','🙋','Rejoindre le réseau',"Suivre, participer ou animer, à votre rythme",'c-gold'],['f-med','🌟','Devenir médiateur',"Pour votre territoire ou votre thématique",'c-agir']];
+    const s=h('section',{class:'portes portes-3',id:'rs-portes'},`<div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-go="${t}"><span class="pe">${e}</span><span class="pt"><b>${n}</b><small>${d}</small></span><i>→</i></button>`).join('')}</div>`);
+    s.querySelectorAll('.porte').forEach(b=>b.onclick=()=>navGo(b.dataset.go)); add(s); }
   add(h('section',{class:'px rv',id:'paradoxe'},`<p class="px-h">Pourquoi la transition patine-t-elle&nbsp;?</p>
     <p class="px-l">Démocratie, écologie, solidarité&nbsp;: des milliers de citoyens s'engagent… mais chacun dans son coin.</p>
     <div class="px-g"><div class="px-c v"><p class="px-k">😕 Aujourd'hui</p><ol><li>🧩 Chacun agit de son côté</li><li>🤔 Difficile de s'y retrouver… et de faire confiance</li><li>📉 Beaucoup d'énergie, peu de résultats durables</li></ol></div>
     <div class="px-c o"><p class="px-k">🌱 Et si on s'unissait&nbsp;?</p><ol><li>🤝 Une initiative commune</li><li>✅ La confiance revient</li><li>🧭 Un plan régional, construit ensemble</li><li>🎉 Des efforts qui portent enfin leurs fruits</li></ol></div></div>`));
-  add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Notre réponse&nbsp;: des médiateurs dans chaque région</p>
-    <p class="px-l">Leur rôle&nbsp;? Réunir les acteurs d'un territoire, animer les échanges et relier les initiatives entre elles. Un peu comme un syndicat qui rassemble tous les acteurs, tous les thèmes, toutes les échelles.</p>
-    <ul class="rp-l"><li>🧭 <b>Au moins 10 par région</b>, qui se partagent les filières</li><li>🕸️ Puis un réseau <b>à chaque échelle</b>&nbsp;: département, bassin de vie, commune</li><li>🧩 Dans <b>chaque thématique</b>&nbsp;: alimentation, énergie, logement, mobilité, santé…</li></ul>
+  add(h('section',{class:'px rv',id:'reponse'},`<p class="px-h">Notre réponse&nbsp;: des médiateurs, par territoire et par thématique</p>
+    <p class="px-l">Leur rôle&nbsp;? Réunir les acteurs, animer les échanges et relier les initiatives entre elles.</p>
+    <div class="md2"><div class="md-c t"><span>🗺️</span><b>Les médiateurs territoriaux</b><small>Ils relient tous les acteurs d'un territoire&nbsp;: région, département, bassin de vie, commune. <b>Au moins 10 par région.</b></small></div><div class="md-c m"><span>🧩</span><b>Les médiateurs thématiques</b><small>Ils animent leur thématique&nbsp;: économie, logement, santé, culture, environnement… <b>à chaque échelle.</b></small></div></div>
     <p class="rp-d">Partout, le même duo&nbsp;: un <b>savoir-faire technique</b> et la <b>médiation</b> pour coopérer.</p>
     <div class="rp-sol"><p>💡 <b>Vous avez une solution pour votre territoire&nbsp;?</b> Nous avons une méthode pour la rendre <b>accessible au plus grand nombre</b>.</p><a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Ma solution pour le territoire')}">Je la présente →</a></div>`));
   { const et=h('div',{class:'hw-tag rv',id:'etiquette'}); const paintEt=()=>{ const A=state.a.idees=state.a.idees||{}; const R=state.a.reseau||{}; const role=A.role||''; const th=[...new Set((A.domaine||[]).concat(R.domaine||[]))]; const ec=[...new Set((A.echelle||[]).concat(R.echelle||[]))].map(e=>{ const l=(A.lieux||{})[e]||(R.lieux||{})[e]; return l?e+' · '+l:e; });
@@ -1819,13 +1871,17 @@ function renderHome(){
       et.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ A.role=DEGRES[+b.dataset.r].t; save(); toast('✅ '+A.role.replace(/^\S+\s/,'')+' : choisissez maintenant votre territoire et vos thèmes'); goChoix(); });
       et.querySelector('.et-go').onclick=goChoix; };
     paintEt(); add(et); }
-  add(fold('f-pros','🤝 Médiateurs & pros','Le réseau qui vous accompagne, près de chez vous',[prosNode()]));
+  add(fold('f-pros','🔎 Trouver un médiateur ou un pro','Par région, par thématique, par compétence',[prosNode()]));
   if(Date.now() < Date.parse('2026-11-08T19:00:00+01:00')) add(h('section',{class:'site-sec rv', id:'events'},`<h2 class="site-h">📅 Prochain rendez-vous</h2>
     <div class="ev"><img src="../social/biganos-8-novembre-v2-4x5.jpg" alt="Affiche : À Biganos, une rencontre au service de nos territoires, dimanche 8 novembre">
     <div><h3>À Biganos, une rencontre au service de nos territoires</h3><p style="margin:0;color:var(--ink-soft)"><b>Dimanche 8 novembre</b> · Le Tour de France de <b>La Marche à suivre</b> fait étape chez nous.</p>
     <div class="when"><span><b>13h30</b>Départ de la marche, 27 rue Henri Fabre</span><span><b>16h30 – 19h</b>Rencontre à la Serre Ô Délices, 71 chemin de Pardies</span><span>🥗 <b>Auberge espagnole</b> : un plat ou une boisson à partager</span></div>
     <div class="ev-l"><a class="evb g" href="https://facebook.com/events/s/la-marche-a-suivre/1438003731372309/" target="_blank" rel="noopener">Je participe</a><a class="evb o" href="https://lamarcheasuivre.net" target="_blank" rel="noopener">La Marche à suivre</a></div></div></div>`));
-  add(fold('f-med','🌟 Et si vous deveniez médiateur ?','3 gestes pour faire bouger votre territoire',[h('div',null,`
+  add(fold('f-med','🌟 Devenir médiateur','Pour votre territoire ou votre thématique',[h('div',null,`
+        <p class="md-q">Et si vous deveniez médiateur&nbsp;? Deux façons de vous lancer&nbsp;:</p>
+        <div class="md2"><a class="md-c t" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur territorial')}"><span>🗺️</span><b>Pour mon territoire</b><small>Ma commune, mon département, ma région</small></a><a class="md-c m" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique')}"><span>🧩</span><b>Pour ma thématique</b><small>Ma filière, mon métier, mon engagement</small></a></div>
+        <p class="md-q">Les thématiques à animer&nbsp;:</p><div class="md-chips">${thLinks()}</div>
+        <p class="md-q">Ensuite, <b>3 gestes</b> pour faire bouger votre territoire ou votre filière&nbsp;:</p>
         <div class="med3"><div><i>1</i><span><b>Lister les acteurs</b> de son territoire ou de sa filière : citoyens, entreprises, collectivités, associations, médias, scientifiques</span></div><div><i>2</i><span>Les <b>sonder</b> sur l'importance d'une <b>bonne organisation</b></span></div><div><i>3</i><span>Les <b>inviter à débattre</b></span></div></div>
     <div class="med-q"><p>💬 <b>Les 2 questions à poser</b></p><p>1. Voyez-vous le lien entre nos problèmes et <b>la façon dont notre société est organisée</b> ?</p><p>2. Êtes-vous d'accord qu'une bonne organisation, c'est <b>analyser les besoins et les ressources</b>, <b>co-créer des projets</b>, puis les faire <b>approuver et évaluer</b> par les citoyens concernés ?</p></div>
     <p class="med-ex">🔧 Pas besoin d'être mécanicien pour réunir celui qui a une <b>panne</b> et celui qui sait <b>réparer</b>. Le médiateur crée la <b>rencontre</b> : c'est là que tout commence.</p>
@@ -1837,6 +1893,7 @@ function renderHome(){
   add(h('section',{class:'site-sec rv', id:'contact'},`<div class="ct"><h2 class="site-h" style="color:var(--cream);justify-content:center">✉️ Contact</h2><p>Une <b>question</b>, une envie d'<b>agir</b> ou de <b>soutenir le projet</b> ? Écrivez-nous.</p>
     <div class="ct-b"><a class="c1" href="mailto:${CONTACT_MAIL}">✉️ Contacter un médiateur</a><a class="c2" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Soutenir Géomédiation')}">💚 Faire un don</a></div><small>Un médiateur vous répond <b>personnellement</b> : tout commence par <b>un échange</b>.</small><div id="ct-nom"></div><div class="socials"><p>Suivez Othman et la Géomédiation</p><div class="so-row">${SOCIALS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div></div></div>`));  { const slot=$('ct-nom'); if(slot) slot.appendChild(nomNode()); }
 
+  { const ga=$('g-agir'), pr=$('principe'), mo=$('mode'), rj=$('rejoindre'), fq=$('f-faq'); if(ga&&pr){ ga.after(pr); if(mo) pr.after(mo); } if(fq&&rj) fq.before(rj); }
   add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
 }
 
@@ -2227,9 +2284,10 @@ function airy(){ document.querySelectorAll('#cardRoot .doc-art p, #cardRoot .lvl
 new MutationObserver(()=>airy()).observe(document.getElementById('cardRoot'),{childList:true,subtree:true}); airy();
 
 var MENU={
-  decouvrir:[['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…']],
-  agir:[['vous','🧭 Vous êtes…','Citoyen, entreprise, association, élu, scientifique, média'],['f-offres','💼 Nos accompagnements','Diagnostic, atelier personnalisé, devis gratuit'],['f-accomp','📊 Mon auto-évaluation','En 1 minute'],['f-quiz','💭 Le quiz','5 questions pour donner votre avis']],
-  reseau:[['f-pros','🤝 Médiateurs & pros','Le réseau près de chez vous'],['reseau','🌐 Rejoindre le réseau','Chacun a sa place'],['f-med','🌟 Devenir médiateur','3 gestes pour faire bouger votre territoire'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']]};
+  decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
+  agir:[['principe','🧭 Comment ça marche','Choisir un domaine, avancer à sa façon'],['vous','🙋 Vous êtes…','Citoyen, entreprise, association, élu…'],['f-offres','💼 Nos accompagnements','Diagnostic, atelier, devis gratuit'],['f-accomp','📊 Mon auto-évaluation','En 1 minute'],['f-quiz','💭 Le quiz','5 questions']],
+  reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['etiquette','🙋 Rejoindre le réseau','Suivre, participer, animer'],['f-med','🌟 Devenir médiateur','Territoire ou thématique'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
+  contact:[['rejoindre','🤝 Avec notre équipe','Questions, devis, compétences'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
 /* Mode « une rubrique à la fois » : depuis le menu, on n'affiche que la rubrique choisie */
 const KEEP_CLS=['bon-endroit','legal-links'];
 function segStart(el){ let c=el; while(c && c.parentElement!==root) c=c.parentElement; if(!c) return null;
@@ -2276,7 +2334,7 @@ const rvIO=('IntersectionObserver' in window)? new IntersectionObserver(es=>es.f
 new MutationObserver(()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'))).observe(document.getElementById('cardRoot'),{childList:true,subtree:true});
 document.querySelectorAll('.rv').forEach(el=>rvIO?rvIO.observe(el):el.classList.add('in'));
 
-document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(g.closest('#principe')){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
+document.addEventListener('click',e=>{ const g=e.target.closest('.hs-go'); if(g){ e.preventDefault(); if(false){ const cur=document.querySelector('.inl'); if(!(cur&&cur.dataset.k==='f-pros')) inlineShow(g.closest('.hero-stats'),'f-pros'); const t=document.querySelector(`#f-pros .dir-tab[data-t="${g.dataset.t}"]`); if(t) t.click(); return; } openPros(g.dataset.t); } });
 </script>
 
 </body>

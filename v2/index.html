@@ -292,6 +292,20 @@ html{scroll-behavior:smooth;}
   .tv-s{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;} .tv-s li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;font-size:14.5px;border-left:4px solid #B5654A;}
   .tv-s i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#B5654A;color:#fff;display:grid;place-items:center;font:800 13px var(--display);}
   .tv-r{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;} .tv-r a.btn{text-decoration:none;background:#B5654A;}
+
+  .kx{margin:8px 0 22px;}
+  .kx-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:kx;} @media(max-width:640px){.kx-g{grid-template-columns:1fr;}}
+  .kx-c{position:relative;border-radius:22px;padding:18px 18px 18px;color:#fff;overflow:hidden;box-shadow:0 8px 22px rgba(31,51,41,.14);}
+  .kx-c::after{counter-increment:kx;content:counter(kx);position:absolute;right:14px;top:6px;font:800 54px/1 var(--display);opacity:.16;}
+  .kx-c.k1{background:linear-gradient(140deg,#F4D46A,#E3A92C);color:#2A2112;} .kx-c.k2{background:linear-gradient(140deg,#3D6150,#1F3329);} .kx-c.k3{background:linear-gradient(140deg,#4F82A6,#2E5470);} .kx-c.k4{background:linear-gradient(140deg,#C97A5C,#94492F);}
+  .kx-e{font-size:30px;line-height:1;display:block;margin-bottom:6px;}
+  .card .kx-q{margin:0;font:700 15px var(--body);opacity:.85;color:inherit;}
+  .card .kx-a{margin:0 0 8px;font:800 24px/1.15 var(--display);color:inherit;}
+  .card .kx-t{margin:0;font-size:15px;line-height:1.5;color:inherit;}
+  .card .kx-c b{background:none!important;padding:0!important;color:inherit!important;font-weight:800;box-shadow:inset 0 -.45em 0 rgba(255,255,255,.22);}
+  .card .kx-c.k1 b{box-shadow:inset 0 -.45em 0 rgba(255,255,255,.55);}
+  .kx-b{margin-top:12px;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#94492F;font:800 14px var(--body);cursor:pointer;}
+  .kx-b:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
 </style>
 <style>
   :root{
@@ -2035,10 +2049,12 @@ function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.inne
 function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région… pour inspirer le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
-  add(h('section',{class:'pb',id:'pb'},`<p class="pb-k">① Le constat</p><p class="pb-l">Tous les problèmes individuels et collectifs viennent de l'<b>organisation de notre société</b>.</p><p class="pb-m">Les problématiques sont <b>multifactorielles</b>… les solutions aussi.</p><div class="pbx" role="img" aria-label="La solution à tous les problèmes : une bonne organisation. Elle transforme accidents et prévention, maladies et santé, guerres et paix, pollution et environnement sain, violences et respect, crises économiques et équilibre économique"><span class="pbx-h p">😟 Les problèmes</span><span class="pbx-h c">🔑</span><span class="pbx-h s">😊 Les solutions</span><span class="px-p">🚗 Accidents</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">🦺 Prévention</span><span class="px-p">🩺 Maladies</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">💚 Santé</span><span class="px-p">⚔️ Guerres</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">🕊️ Paix</span><span class="px-p">🏭 Pollution</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">🌿 Environnement sain</span><span class="px-p">👊 Violences</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">🤝 Respect</span><span class="px-p">📉 Crises économiques</span><span class="px-a" aria-hidden="true">🧭</span><span class="px-s">⚖️ Équilibre économique</span><span class="pbx-o">🧭 Ce qui change tout ? <b>Une bonne organisation</b>.<br>Elle permet d'<b>anticiper</b> tous ces problèmes… et facilite l'<b>accès aux solutions</b> et leur <b>développement</b>.</span></div>
-    
-    <p class="pb-k">② La solution</p>
-    <p class="pb-l">Seule une <b>région industrielle</b> peut mettre en place, dès maintenant, une <b>organisation territoriale optimale</b>… et instaurer des <b>relations plus équitables</b> avec ses partenaires nationaux et internationaux.</p>`));
+  { const s=h('section',{class:'kx',id:'pb'},`<div class="kx-g">
+    <div class="kx-c k1"><span class="kx-e">🔑</span><p class="kx-q">Le secret&nbsp;?</p><p class="kx-a">L'organisation&nbsp;!</p><p class="kx-t">Santé, sécurité, environnement, économie… Et si la réponse se trouvait dans notre <b>façon de nous organiser</b>&nbsp;? Bien organisés, on <b>anticipe</b> les difficultés et on <b>fait grandir</b> les solutions.</p></div>
+    <div class="kx-c k2"><span class="kx-e">🏭</span><p class="kx-q">Où commencer&nbsp;?</p><p class="kx-a">Une région industrielle&nbsp;!</p><p class="kx-t">Assez <b>petite</b> pour se réunir, assez <b>grande</b> pour se nourrir, se loger, produire… Le terrain idéal pour <b>expérimenter</b> une nouvelle organisation, et nouer des <b>relations plus équitables</b> avec nos partenaires nationaux et internationaux.</p></div>
+    <div class="kx-c k3"><span class="kx-e">📊</span><p class="kx-q">Les acteurs&nbsp;?</p><p class="kx-a">Unanimes&nbsp;!</p><p class="kx-t">Un sondage le confirme&nbsp;: tous veulent <b>avancer dans ce sens</b>.</p></div>
+    <div class="kx-c k4"><span class="kx-e">🤝</span><p class="kx-q">Ce qui manque&nbsp;?</p><p class="kx-a">Votre soutien&nbsp;!</p><p class="kx-t">Encore faut-il <b>soutenir les médiateurs</b> et le <b>réseau</b> qui animeront cette organisation.</p><button type="button" class="kx-b">🎥 Je soutiens →</button></div>
+    </div>`); s.querySelector('.kx-b').onclick=()=>navGo('temoignage'); add(s); }
   { const P=[['decouvrir','💡','Découvrir',"Comprendre les enjeux, la méthode, les dossiers",'c-dec'],['agir','🚀','Agir',"Mon territoire, ma thématique… c'est parti",'c-agir'],['reseau','🤝','Le réseau',"Trouver un médiateur, un pro… ou nous rejoindre",'c-res'],['contact','✉️','Nous écrire',"Une question, un devis gratuit",'c-ct']];
     const s=h('section',{class:'portes',id:'portes'},`<p class="portes-h">Par où commencer&nbsp;?</p><p class="portes-s">🧭 Une plateforme pour <b>accéder aux ressources locales</b>… et les <b>rendre plus visibles</b>.</p><div class="portes-g">${P.map(([t,e,n,d,c])=>`<button type="button" class="porte ${c}" data-tab="${t}"><span class="pe">${e}</span><b>${n}</b><small>${d}</small><i>→</i></button>`).join('')}</div>
     <button type="button" class="porte-fiche"><span>📇</span><span><b>Ma fiche acteur</b><small>Faire le point, puis être bien orienté</small></span><i>→</i></button>`);

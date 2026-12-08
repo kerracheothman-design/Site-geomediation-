@@ -211,6 +211,13 @@ html{scroll-behavior:smooth;}
 .qs-q em{color:color-mix(in srgb,var(--qc) 78%,#000)!important;}
 .ae-h{font:600 15px var(--body);color:var(--forest-dark);margin:14px 0 6px;padding:8px 12px;background:#F6F1E7;border-radius:10px;}
 .card .ae-h b{background:none!important;padding:0!important;color:var(--clay)!important;}
+.ag-pros{margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+.ag-pros p{margin:0;font:600 14.5px var(--body);color:var(--forest-dark);}
+.card .ag-pros p b{background:none!important;padding:0!important;color:var(--forest-dark)!important;}
+.ag-pg{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-left:5px solid var(--gc);background:color-mix(in srgb,var(--gc) 8%,#fff);border-radius:12px;padding:10px 12px;cursor:pointer;font-family:var(--body);}
+.card .ag-pg b{background:none!important;padding:0!important;font:800 14.5px var(--body);color:color-mix(in srgb,var(--gc) 78%,#000)!important;}
+.ag-pg small{font:500 13px var(--body);color:var(--ink-soft);}
+.ag-pg:hover{background:color-mix(in srgb,var(--gc) 15%,#fff);}
 </style>
 <style>
   :root{
@@ -1529,6 +1536,8 @@ const AUD=[
  ['🔬','Un scientifique',"Analyser, évaluer et <b>éclairer les décisions</b> par la connaissance.",[['📊 Le comparatif des méthodes','%comparatif'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]],
  ['📣','Un média',"Informer, raconter et <b>faire connaître les solutions</b> qui marchent.",[['🎙️ Interviews et reportages','#f-soon'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]]];
 const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Guadeloupe',null,'om'],['Martinique',null,'om'],['Mayotte',null,'om'],['La Réunion',null,'om'],['Belgique',null,'ex'],['Suisse',null,'ex'],['Autre pays',null,'ex']];
+const TH_PRO={eco:[0,4],vie:[5,1],culture:[6,2],sante:[7,5],envt:[4]};
+function proGo(gi){ openPros('pro'); setTimeout(()=>{ const c=document.querySelector('#f-pros .dir-chip[data-g="'+gi+'"]'); if(c) c.click(); },800); }
 const ROLES=[['suivre','👀','Suivre','Les infos'],['participer','🙋','Participer','Aux échanges'],['animer','🧭','Animer','Les échanges']];
 function agirNode(){
   const w=h('section',{class:'ag rv in',id:'agir-go'});
@@ -1537,7 +1546,7 @@ function agirNode(){
     const th=THEMES.find(t=>t.k===A.th); const ro=ROLES.find(r=>r[0]===A.role);
     const ok=A.reg&&th&&ro; const lieu=A.reg==='Autre pays'?(A.pays||'Autre pays'):A.reg; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${lieu}`:'';
     w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${[['France',undefined],['Outre-mer','om'],['Ailleurs','ex']].map(([g,c])=>`<optgroup label="${g}">${REGS.filter(x=>x[2]===c).map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select>${A.reg==='Autre pays'?`<input class="ag-sel ag-pays" type="text" placeholder="Précisez le pays" value="${(A.pays||'').replace(/"/g,'&quot;')}">`:''}</div>
-    <div class="ag-s"><p class="ag-q"><i>2</i>Ma thématique</p><div class="ag-ch">${THEMES.map(t=>`<button type="button" class="ag-c${A.th===t.k?' on':''}" data-th="${t.k}" style="--gc:${TH_COL[t.k]}">${t.e} ${t.n}</button>`).join('')}</div>${th?`<div class="ag-ch ag-sub">${(TH_TR[th.k]||[]).map(x=>`<button type="button" class="ag-c sm${A.sub===x?' on':''}" data-sub="${x}" style="--gc:${TH_COL[th.k]}">${x}</button>`).join('')}</div>`:''}</div>
+    <div class="ag-s"><p class="ag-q"><i>2</i>Ma thématique</p><div class="ag-ch">${THEMES.map(t=>`<button type="button" class="ag-c${A.th===t.k?' on':''}" data-th="${t.k}" style="--gc:${TH_COL[t.k]}">${t.e} ${t.n}</button>`).join('')}</div>${th?`<div class="ag-ch ag-sub">${(TH_TR[th.k]||[]).map(x=>`<button type="button" class="ag-c sm${A.sub===x?' on':''}" data-sub="${x}" style="--gc:${TH_COL[th.k]}">${x}</button>`).join('')}</div><div class="ag-pros"><p>👥 <b>Les pros de cette thématique</b>&nbsp;:</p>${(TH_PRO[th.k]||[]).map(gi=>{ const g=COLLAB_GROUPS[gi]; return g?`<button type="button" class="ag-pg" data-pg="${gi}" style="--gc:${gcol(gi)}"><b>${g.e} ${g.label}</b><small>${g.m.map(m=>m[0]).join(', ')}</small></button>`:''; }).join('')}</div>`:''}</div>
     <div class="ag-s"><p class="ag-q"><i>3</i>Je souhaite</p><div class="ag-r">${ROLES.map(([k,e,n,d])=>`<button type="button" class="ag-ro${A.role===k?' on':''}" data-ro="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
     ${ok?`<div class="ag-ok"><p>${meds.length?`Votre médiateur&nbsp;: <b>${meds.map(m=>m[1]).join(', ')}</b>`:A.role==='animer'?`Et si vous étiez le premier médiateur de votre région&nbsp;?`:`Un médiateur vous répond personnellement.`}</p><a class="ag-go" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(subj)}">✉️ C'est parti</a></div>`:''}`;
     const set=(k,v)=>{ A[k]=A[k]===v?null:v; if(k==='th') A.sub=null; save(); paint(); };
@@ -1545,7 +1554,8 @@ function agirNode(){
     const ps=w.querySelector('.ag-pays'); if(ps) ps.oninput=e=>{ A.pays=e.target.value; save(); const g=w.querySelector('.ag-go'); if(g&&ok) g.href=`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${A.pays||'Autre pays'}`)}`; };
     w.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>set('th',b.dataset.th));
     w.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>set('sub',b.dataset.sub));
-    w.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>set('role',b.dataset.ro)); };
+    w.querySelectorAll('[data-ro]').forEach(b=>b.onclick=()=>set('role',b.dataset.ro));
+    w.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>proGo(+b.dataset.pg)); };
   paint(); return w; }
 function audGo(t){ const c=t[0], v=t.slice(1); if(c==='@'){ location.href=v; return; } if(c==='%'){ openDoc(v); return; } if(c==='!'){ go('dream',v); return; }
   navGo(v); }
@@ -1946,7 +1956,7 @@ function prosNode(){
 function openPros(tab){ const go2=()=>{ const el=document.getElementById('f-pros'); if(el){ el.open=true; if(tab){ const t=el.querySelector(`.dir-tab[data-t="${tab}"]`); if(t) t.click(); } el.scrollIntoView({behavior:'smooth',block:'start'}); } }; if(state.view!=='home'){ go('home'); setTimeout(go2,350); } else go2(); }
 function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.innerHTML=`<summary><span class="fd-t">${t}</span><span class="fd-s">${sub}</span></summary>`; const b=h('div',{class:'fd-b'}); nodes.forEach(n=>b.appendChild(n)); d.appendChild(b); return d; }
 function renderHome(){
-  add(h('p',{class:'hero-k'},'🌍 Sauver sa région pour sauver le monde'));
+  add(h('p',{class:'hero-k'},'🌍 Sauver sa région… pour inspirer le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
   add(h('section',{class:'pb',id:'pb'},`<p class="pb-k">① Le constat</p><div class="pbx" role="img" aria-label="Bien organisés, on limite les problèmes et on trouve les solutions : accidents et sécurité, maladies et santé, guerres et paix, pollution et environnement sain, violences et respect, crises économiques et prospérité"><span class="pbx-h p">😟 Les problèmes</span><span class="pbx-h c">🧭</span><span class="pbx-h s">😊 Les solutions</span><span class="px-p">🚗 Accidents</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🛡️ Sécurité</span><span class="px-p">🩺 Maladies</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💚 Santé</span><span class="px-p">⚔️ Guerres</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🕊️ Paix</span><span class="px-p">🏭 Pollution</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🌿 Environnement sain</span><span class="px-p">👊 Violences</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">🤝 Respect</span><span class="px-p">📉 Crises économiques</span><span class="px-a" aria-hidden="true">→</span><span class="px-s">💶 Prospérité</span><span class="pbx-o">Bien organisés, on <b>limite les problèmes</b>… et on trouve <b>facilement les solutions</b></span></div>
     

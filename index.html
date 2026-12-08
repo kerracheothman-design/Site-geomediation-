@@ -126,7 +126,7 @@ a.md-c:hover{filter:brightness(.97);}
 .ag-ok{background:#EAF3EC;border-radius:16px;padding:16px;text-align:center;}
 .ag-ok p{margin:0 0 12px;font:500 16px var(--body);color:var(--forest-dark);}
 .ag-go{display:inline-block;background:var(--c-agir);color:#fff!important;text-decoration:none;font:800 17px var(--display);padding:14px 30px;border-radius:999px;box-shadow:0 4px 12px rgba(192,97,47,.3);}
-#cardRoot[data-tab="agir"] .tab-sub{display:none;}
+
 .pb{margin:14px 0 6px;}
 .pb-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:12px;}
 .pb-ch span{font:700 14px var(--body);padding:7px 12px;border-radius:999px;background:#FBEDE6;color:#9A4524;}
@@ -210,6 +210,8 @@ html{scroll-behavior:smooth;}
 .pbx-h.c{background:var(--forest-dark,#1F3329);}
 .rp-sol b{color:#F3D77A!important;}
 .qs-q em{color:color-mix(in srgb,var(--qc) 78%,#000)!important;}
+.ae-h{font:600 15px var(--body);color:var(--forest-dark);margin:14px 0 6px;padding:8px 12px;background:#F6F1E7;border-radius:10px;}
+.card .ae-h b{background:none!important;padding:0!important;color:var(--clay)!important;}
 </style>
 <style>
   :root{
@@ -2003,7 +2005,7 @@ function renderHome(){
   add(fold('f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation\u00a0?',[enjeuxNode()]));
   const me=h('div',{class:'method'});
   me.innerHTML=`<div class="visual">${stairsSVG()}</div><details class="more-box"><summary>${STEPS_DETAIL.sum}</summary>${STEPS_DETAIL.html()}</details>`;
-  const F2=[h('div',{class:'me-test'},'<p class="mt-h">🧭 Et vous, où en êtes-vous\u00a0?</p>'), testBlock()];
+  const F2=[h('div',{class:'me-test'},'<p class="mt-h">🧭 Et vous, où en êtes-vous\u00a0?</p>'), h('p',{class:'ae-h'},'🙋 <b>Individuelle</b>\u00a0: moi, ma famille, mon travail'), testBlock(), h('p',{class:'ae-h'},'🤝 <b>Collective</b>\u00a0: l\'organisation de mon territoire, étape par étape'), field('idees',{k:'evalCol', type:'stepsEval'})];
   const ac=h('div',{class:'accomp'});
   ac.innerHTML=`<p>Un <b>médiateur</b> vous aide à définir vos objectifs, puis vous oriente <b>selon vos aspirations</b> vers les professionnels et les partenaires adaptés. Vous savez toujours <b>ce que devient votre contribution</b>.</p>`;
   const ar=h('div',{class:'row-inline'});
@@ -2028,7 +2030,7 @@ function renderHome(){
     <p class="soi-r">Pourquoi ne pas associer <b>enjeux individuels et collectifs</b>, pour que chacun avance <b>à son rythme</b>… en faisant avancer la société, tranquillement&nbsp;?</p>`));
   add(audNode());
   add(fold('f-offres','💼 Nos accompagnements','Pour un individu, une famille, une entreprise, une filière, un territoire',[offresNode()]));
-  add(fold('f-accomp','📊 Mon auto-évaluation','En 1 minute, et un médiateur pour vous orienter',F2));
+  add(fold('f-accomp','📊 Mon auto-évaluation','Individuelle et collective, en 2 minutes',F2));
   add(fold('f-quiz','💭 Le quiz','5 questions pour donner votre avis',[quizNode()]));
   add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Trouver les bons acteurs, ou nous rejoindre</small></span>`));
   add(h('section',{class:'px rv',id:'paradoxe'},`<p class="px-h">Pourquoi la transition patine-t-elle&nbsp;?</p>
@@ -2068,9 +2070,9 @@ function renderHome(){
   { const PL=[['paradoxe','🤔 Pourquoi la transition patine-t-elle ?'],['principe','🧭 Comment ça marche ?'],['mode','📇 Votre fiche acteur'],['vous','🙋 Vous êtes…'],['soi','🌱 Prendre soin de soi… et de la société']];
     const body=h('div',{class:'plus-b'}); body.appendChild(h('p',{class:'plus-l'},"Toutes les ressources du site, rangées ici pour ceux qui veulent approfondir."));
     PL.forEach(([id,t])=>{ const e=$(id); if(!e) return; const d=h('details',{class:'plus-i'}); d.innerHTML=`<summary>${t}</summary>`; e.classList.add('in'); const fh=e.querySelector('h2,h3,.px-h,.soi-t'); if(fh){ const ft=fh.textContent.replace(/[?\s\u00a0…]+$/,'').trim(); if(ft && t.includes(ft.slice(0,20))) fh.remove(); } d.appendChild(e); body.appendChild(d); });
-    ['f-accomp','f-quiz'].forEach(id=>{ const e=$(id); if(e){ e.classList.add('in'); body.appendChild(e); } });
+    ['f-quiz'].forEach(id=>{ const e=$(id); if(e){ e.classList.add('in'); body.appendChild(e); } });
     body.appendChild(h('p',{class:'plus-l'},`🎞️ <a href="#" onclick="go('dream','comprendre');return false">Le projet en images</a> · 🌐 <a href="#" onclick="go('dream','reseau');return false">Le réseau en détail</a>`));
-    const fp=fold('f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation, profils, méthode…',[body]); const bn=$('f-method'); if(bn) bn.after(fp); const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
+    const fp=fold('f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation, profils, méthode…',[body]); const bn=$('f-enjeux'); if(bn) bn.after(fp); { const ag=$('agir-go'), fa=$('f-accomp'), fm=$('f-method'); if(ag&&fa){ ag.after(fa); fa.classList.add('in'); if(fm){ fa.after(fm); fm.classList.add('in'); } } } const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
   add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
 }
 
@@ -2461,8 +2463,8 @@ function airy(){ document.querySelectorAll('#cardRoot .doc-art p, #cardRoot .lvl
 new MutationObserver(()=>airy()).observe(document.getElementById('cardRoot'),{childList:true,subtree:true}); airy();
 
 var MENU={
-  decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-method','🔁 La méthode','Les 7 étapes de la coopération'],['f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation…']],
-  agir:[],
+  decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation…']],
+  agir:[['agir-go','🚀 En 3 clics','Territoire, thématique, rôle'],['f-accomp','📊 Mon auto-évaluation','Individuelle et collective'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
   reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['f-med','🤝 Rejoindre le réseau','Compétences ou animation'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
   contact:[['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
 /* Mode « une rubrique à la fois » : depuis le menu, on n'affiche que la rubrique choisie */

@@ -1353,7 +1353,7 @@ const SLIDE_P=[[95,72],[230,72],[130,255],[315,255]];
 function slideBz(t){ const P=SLIDE_P, u=1-t; const a=u*u*u, b=3*u*u*t, c=3*u*t*t, d=t*t*t; return [a*P[0][0]+b*P[1][0]+c*P[2][0]+d*P[3][0], a*P[0][1]+b*P[1][1]+c*P[2][1]+d*P[3][1]]; }
 function stairsSVG(){
   const P=SLIDE_P, path=`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`;
-  let s=`<svg class="slide" viewBox="0 0 340 300" role="img" aria-label="Le toboggan de la coopération : on grimpe l'échelle avec la sensibilisation, puis on glisse par les besoins, les solutions, les projets, le vote, l'évaluation et la célébration, avant de remonter pour un nouveau tour">`;
+  let s=`<svg class="slide" viewBox="0 0 340 300" role="img" aria-label="Le cycle vertueux de la coopération : on grimpe l'échelle avec la sensibilisation, puis on glisse par les besoins, les solutions, les projets, le vote, l'évaluation et la célébration, avant de remonter pour un nouveau tour">`;
   // échelle = étape 1
   s+=`<g stroke="#6E7A42" stroke-width="4" stroke-linecap="round"><line x1="34" y1="274" x2="34" y2="72"/><line x1="62" y1="274" x2="62" y2="72"/>`;
   for(let y=252;y>80;y-=26) s+=`<line x1="34" y1="${y}" x2="62" y2="${y}"/>`;
@@ -1842,7 +1842,7 @@ const DREAMS = [
      fields:[]},
     {intro:"Un <b>cadre commun</b>, du quartier à la planète.",
      parts:[{h:"5 domaines, une même boussole", v:domainsSVG, w:c=>wireUntangle(c), slogan:"Chaque besoin a sa solution. Le réseau vous y mène."},
-            {h:"Le toboggan de la coopération", v:stairsSVG, w:()=>wireSlide(), p:"<b>Autour de vous, voit-on le lien entre nos problèmes et notre façon de nous organiser\u00a0?</b> Les embouteillages, la cantine, le budget de la commune… Puis vient LA question\u00a0: «\u00a0Souhaiteriez-vous qu'une meilleure organisation soit mise en place\u00a0?\u00a0» En famille, dans l'immeuble, au travail, en asso, dans le quartier… Ensuite, <b>tout s'enchaîne naturellement</b>.", slogan:"Il y a un esprit de médiateur en chacun de nous."}],
+            {h:"Le cycle vertueux de la coopération", v:stairsSVG, w:()=>wireSlide(), p:"<b>Autour de vous, voit-on le lien entre nos problèmes et notre façon de nous organiser\u00a0?</b> Les embouteillages, la cantine, le budget de la commune… Puis vient LA question\u00a0: «\u00a0Souhaiteriez-vous qu'une meilleure organisation soit mise en place\u00a0?\u00a0» En famille, dans l'immeuble, au travail, en asso, dans le quartier… Ensuite, <b>tout s'enchaîne naturellement</b>.", slogan:"Il y a un esprit de médiateur en chacun de nous."}],
      fields:[], details:[STEPS_DETAIL]},
     {intro:"Quand on avance <b>ensemble</b>, les <b>solutions deviennent faciles d'accès</b>.",
      parts:[{h:"La géographie, une sagesse ancestrale", p:"Elle reprend des principes très anciens\u00a0: relier les <b>écosystèmes</b>, la capacité d'un territoire à <b>produire</b> et celle de ses acteurs à <b>coopérer</b>.",
@@ -1857,7 +1857,7 @@ const IDEES = [
   {s:"Le vrai pouvoir, c'est la coopération.", d:"Plus on monte en autorité, plus on dépend des autres. Le pouvoir grandit quand on le partage."},
   {s:"On a tout le temps.", d:"Pas de course : on glisse, on célèbre chaque réussite, puis on remonte pour un nouveau tour, encore plus fluide."},
   {s:"L'énergie grandit quand on la transmet.", d:"Transmettre, c'est aussi se nourrir\u00a0: chacun a l'étoffe d'un coach."},
-  {s:"Tout commence par y croire.", d:"Pour grimper dans le toboggan, il suffit de poser LA question autour de soi, et de dire qu'un réseau existe."},
+  {s:"Tout commence par y croire.", d:"Pour entrer dans le cycle vertueux, il suffit de poser LA question autour de soi, et de dire qu'un réseau existe."},
   {s:"Plus on coopère, mieux on vit. C'est prouvé.", d:"Elinor Ostrom, prix Nobel d'économie 2009, l'a démontré : des communautés soudées gèrent durablement leurs ressources communes, souvent mieux que le marché seul ou l'État seul. La coopération n'est pas qu'une belle idée, c'est une méthode qui marche."}
 ];
 const LEVEL_NAMES=["Je découvre","Je fais le point","J'approfondis"];
@@ -2128,7 +2128,7 @@ function renderHome(){
   ar.append(h('a',{class:'mail-btn', href:'mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent("Demande d'accompagnement personnalisé")},'✉️ Contacter un médiateur'), h('button',{class:'btn btn-soft', onclick:()=>go('dream','pensee')},'📖 En savoir plus'), h('button',{class:'btn btn-soft', onclick:()=>go('recap')},'📇 Ma fiche acteur'));
   ac.appendChild(ar); F2.push(ac);
   F2.push(h('button',{class:'btn btn-soft', style:'margin-top:12px', onclick:openPros},'👥 Voir les professionnels du réseau'));
-  add(fold('f-method','🔁 La méthode en 7 étapes','Le toboggan de la coopération',[me])); wireSlide();
+  add(fold('f-method','🔁 La méthode en 7 étapes','Le cycle vertueux de la coopération',[me])); wireSlide();
   const bc=h('div',{class:'bonus-card', role:'button', tabindex:'0'});
   const paintB=()=>{ const on=!!state.bonusOpen; bc.className='bonus-card'+(on?' on':''); bc.setAttribute('aria-expanded',String(on));
     bc.innerHTML= on ? `<div class="bc-back"><div class="bc-links"><button data-go="comprendre">🧭 Le projet en images</button></div><p><b>💪 On a un vrai pouvoir quand on apprend à le partager intelligemment.</b></p><p><b>🧩 Dans une organisation optimale, tout le monde a sa place.</b></p><p>Chacun y contribue selon ses <b>responsabilités</b> et ses <b>connaissances</b>.</p><details class="bc-more"><summary>➕ En savoir plus</summary><p>Pas de règles toutes faites, mais une <b>philosophie commune</b> qui s'adapte à chaque situation.</p><p>C'est l'<b>esprit girondin</b> : souple, pragmatique, serein. On <b>anticipe</b> et on <b>se concerte</b> pour vivre plus librement, près de chez soi comme au loin.</p><p><b>Chaque défi est une chance.</b> Plutôt que chercher des coupables, on cherche des <b>solutions</b> : et chercher ensemble, ça rassemble.</p></details><span class="bc-close">↺ Retourner</span></div>`

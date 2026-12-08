@@ -300,6 +300,13 @@ html{scroll-behavior:smooth;}
   .kx-c.k1{background:linear-gradient(140deg,#F4D46A,#E3A92C);color:#2A2112;} .kx-c.k2{background:linear-gradient(140deg,#3D6150,#1F3329);} .kx-c.k3{background:linear-gradient(140deg,#4F82A6,#2E5470);} .kx-c.k4{background:linear-gradient(140deg,#C97A5C,#94492F);}
   .kx-c.k5{background:linear-gradient(140deg,#8A6699,#5A3D68);}
   .kx-g>.kx-c:last-child:nth-child(odd){grid-column:1/-1;}
+  .ba{display:grid;grid-template-columns:1fr 26px 1fr;gap:7px 4px;align-items:center;max-width:620px;margin:0 auto 14px;padding:14px 12px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(31,51,41,.08);}
+  .ba-h{font:800 14px var(--body);text-align:center;padding:4px 0 6px;} .ba-h.p{color:#8A3F22;} .ba-h.s{color:#2F6B40;}
+  .card .ba-h b{background:none!important;padding:0!important;color:inherit!important;text-decoration:underline;text-underline-offset:3px;}
+  .ba-p,.ba-s{border-radius:12px;padding:8px 10px;font:700 14px var(--body);text-align:center;}
+  .ba-p{background:#F3E6E1;color:#6E3A27;} .ba-s{background:#E2F0E4;color:#24543A;}
+  .ba-a{text-align:center;font:800 18px var(--body);color:var(--gold);}
+  @media(max-width:420px){.ba{grid-template-columns:1fr 18px 1fr;padding:12px 8px;gap:6px 3px;}.ba-p,.ba-s{font-size:12.5px;padding:7px 5px;}.ba-h{font-size:12.5px;}}
   .kx-e{font-size:30px;line-height:1;display:block;margin-bottom:6px;}
   .card .kx-q{margin:0;font:700 15px var(--body);opacity:.85;color:inherit;}
   .card .kx-a{margin:0 0 8px;font:800 24px/1.15 var(--display);color:inherit;}
@@ -2051,7 +2058,8 @@ function fold(id,t,sub,nodes){ const d=h('details',{class:'fold rv',id}); d.inne
 function renderHome(){
   add(h('p',{class:'hero-k'},'🌍 Sauver sa région… pour inspirer le monde'));
   add(h('h1',{class:'dream-h1'},"Et si on améliorait <em>ensemble</em> l'organisation de <em>nos territoires</em>\u00a0?"));
-  { const s=h('section',{class:'kx',id:'pb'},`<div class="kx-g">
+  { const s=h('section',{class:'kx',id:'pb'},`<div class="ba" role="img" aria-label="Une société mal organisée : accidents, maladies, guerres, pollution, violences, crises économiques. Une société bien organisée : prévention, santé, paix, environnement sain, respect, équilibre économique."><span class="ba-h p">😟 Société <b>mal</b> organisée</span><span></span><span class="ba-h s">😊 Société <b>bien</b> organisée</span><span class="ba-p">🚗 Accidents</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">🦺 Prévention</span><span class="ba-p">🩺 Maladies</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">💚 Santé</span><span class="ba-p">⚔️ Guerres</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">🕊️ Paix</span><span class="ba-p">🏭 Pollution</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">🌿 Environnement sain</span><span class="ba-p">👊 Violences</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">🤝 Respect</span><span class="ba-p">📉 Crises économiques</span><span class="ba-a" aria-hidden="true">→</span><span class="ba-s">⚖️ Équilibre économique</span></div>
+    <div class="kx-g">
     <div class="kx-c k1"><span class="kx-e">🔑</span><p class="kx-q">D'où viennent nos soucis&nbsp;?</p><p class="kx-a">De notre organisation&nbsp;!</p><p class="kx-t">Petits tracas ou grandes crises, <b>chez soi</b> comme <b>dans la société</b>&nbsp;: tout part de là. Les causes sont <b>multiples</b>… les remèdes aussi. Bien pensée, elle <b>anticipe</b> les difficultés et met les solutions <b>à portée de main</b>.</p></div>
     <div class="kx-c k3"><span class="kx-e">📊</span><p class="kx-q">Et si tout le monde en rêvait&nbsp;?</p><p class="kx-a">C'est déjà le cas… en secret&nbsp;!</p><p class="kx-t"><b>15 ans</b> d'enquête sur le terrain&nbsp;: <b>100&nbsp;%</b> des acteurs rencontrés le souhaitent. Mais chacun se croit <b>le seul</b>&nbsp;! C'est la <b>dissonance cognitive</b>. Et si on se le disait, enfin&nbsp;?</p></div>
     <div class="kx-c k5"><span class="kx-e">🗳️</span><p class="kx-q">Et si le vote se trompait&nbsp;?</p><p class="kx-a">On réajuste&nbsp;!</p><p class="kx-t">Dans une société qui se cherche, on doute <b>des autres</b>… et parfois <b>de soi</b>. Alors on craint que <b>n'importe qui</b> puisse voter. Mais quel que soit le résultat, une <b>évaluation</b> permet de <b>réajuster</b>. On part du <b>réel</b>… et on avance dans <b>l'intérêt de tous</b>.</p></div>

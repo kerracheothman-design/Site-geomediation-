@@ -283,6 +283,16 @@ html{scroll-behavior:smooth;}
   .iv-w{font:700 16.5px var(--body);color:var(--forest-dark);margin:16px auto 0;max-width:520px;}
   .card .iv .iv-l b{background:none!important;padding:0!important;color:#6B4A7A!important;}
   .card .iv .iv-c>b{background:none!important;padding:0!important;}
+
+  .tv{margin:18px 0;padding:20px 16px;border-radius:22px;background:linear-gradient(160deg,#FFF3E6,#FDF8EE);border:1px solid #EBCB97;}
+  .tv-k{font:800 21px var(--display);color:var(--forest-dark);text-align:center;margin:0 0 10px;}
+  .tv-st{font:800 15px var(--body);color:#B5654A;text-transform:uppercase;letter-spacing:.06em;margin:14px 0 8px;}
+  .tv-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;} @media(max-width:700px){.tv-g{grid-template-columns:1fr;}}
+  .tv-g>div{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);} .tv-g span{font-size:24px;line-height:1;} .tv-g p{margin:0;font-size:14.5px;line-height:1.45;}
+  .tv-m{margin:0 0 8px;font-size:15px;}
+  .tv-s{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px;} .tv-s li{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;font-size:14.5px;border-left:4px solid #B5654A;}
+  .tv-s i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#B5654A;color:#fff;display:grid;place-items:center;font:800 13px var(--display);}
+  .tv-r{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;} .tv-r a.btn{text-decoration:none;background:#B5654A;}
 </style>
 <style>
   :root{
@@ -2057,7 +2067,7 @@ function renderHome(){
     mp.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go('dream',b.dataset.d));
     mp.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.t;
       if(k==='ask'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma question'); return; }
-      if(k==='video'){ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma vidéo de soutien')+'&body='+encodeURIComponent("Bonjour,\n\nVoici ma vidéo (ou son lien) pour soutenir une bonne organisation de notre territoire :\n\n"); return; }
+      if(k==='video'){ navGo('temoignage'); return; }
       if(k==='fiche'){ go('recap'); return; }
       inlineShow(b,k); });
     add(mp); }
@@ -2102,6 +2112,18 @@ function renderHome(){
   paintB(); add(bc);
   add(h('p',{class:'grp-h rv',id:'g-agir'},`<span class="gt">🚀 Agir<small>En 3 clics</small></span>`));
   add(agirNode());
+  { const tv=h('section',{class:'tv rv in',id:'temoignage'},`<p class="tv-k">🎥 Et si vous témoigniez en vidéo&nbsp;?</p>
+    <p class="tv-st">Pourquoi&nbsp;?</p>
+    <div class="tv-g"><div><span>🤝</span><p>Pour <b>soutenir les médiateurs</b> de votre territoire&nbsp;: ils préparent et animent la concertation.</p></div>
+    <div><span>💬</span><p>Pour <b>donner confiance</b>&nbsp;: une voix sincère touche plus qu'un long discours.</p></div>
+    <div><span>🌱</span><p>Pour <b>inspirer</b> vos proches, vos collègues, vos élus.</p></div></div>
+    <p class="tv-st">Comment&nbsp;?</p>
+    <p class="tv-m"><b>Une minute</b>, avec votre téléphone, en <b>trois phrases</b>&nbsp;:</p>
+    <ol class="tv-s"><li><i>1</i><span>Qui je suis, et où je vis.</span></li><li><i>2</i><span>Ce que j'ai compris&nbsp;: <b>tout est lié</b>.</span></li><li><i>3</i><span>Pourquoi je soutiens les <b>médiateurs territoriaux</b>.</span></li></ol>
+    <div class="tv-r"><a class="btn btn-primary tv-send" href="#">📨 J'envoie ma vidéo</a><button type="button" class="btn btn-soft tv-share">📤 Je la partage autour de moi</button></div><div class="msg" hidden></div>`);
+    tv.querySelector('.tv-send').onclick=e=>{ e.currentTarget.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Mon témoignage vidéo')+'&body='+encodeURIComponent("Bonjour,\n\nVoici ma vidéo (ou son lien) pour soutenir les médiateurs de mon territoire :\n\n"); };
+    tv.querySelector('.tv-share').onclick=()=>{ const t="J'ai compris que tout est lié. Je soutiens les médiateurs territoriaux pour une meilleure organisation de nos territoires. Et vous ? 👉 geomediation.fr"; if(navigator.share) navigator.share({title:'Géomédiation', text:t}).catch(()=>{}); else copyText(t, tv.querySelector('.msg')); };
+    add(tv); }
   add(h('section',{class:'soi rv',id:'soi'},`<p class="soi-t">Prendre soin de soi… <b>et de la société&nbsp;?</b></p>
     <div class="soi-g"><div class="soi-c"><span>🙋</span><p>Difficile de se sentir concerné par l'organisation de la société quand on a déjà du mal à <b>s'organiser soi-même</b>…</p></div>
     <div class="soi-x" aria-hidden="true">⇄</div>
@@ -2375,7 +2397,7 @@ function synNode(){ const w=h('div',{class:'fs'}); w.appendChild(h('div',{class:
   const nAv=Object.values(state.sondage||{}).filter(x=>x&&x.r).length;
   row('💭 Mes avis', nAv?`${nAv} réponse${nAv>1?'s':''} au quiz`:'Le quiz, en 5 questions', nAv?null:['Le quiz →',home('f-quiz',1)], nAv>0);
   sec('🌍 Mon soutien au territoire');
-  row('🎥 Ma vidéo', 'Quelques mots pour dire pourquoi vous soutenez une bonne organisation', ['Partager →',()=>{ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma vidéo de soutien'); }], false);
+  row('🎥 Ma vidéo', 'Quelques mots pour dire pourquoi vous soutenez une bonne organisation', ['Voir →',()=>navGo('temoignage')], false);
   const C=state.contact||{}; const hasC=!!((C.nom||'').trim()||(C.mail||'').trim()||(C.tel||'').trim());
   row('👤 Mes coordonnées', hasC?'Renseignées':'Facultatif, pour être recontacté', hasC?null:['Ajouter →',()=>{ const el=$('rc-contact'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); else home('contact')(); }], hasC);
   w.appendChild(tb); return w; }
@@ -2564,7 +2586,7 @@ new MutationObserver(()=>airy()).observe(document.getElementById('cardRoot'),{ch
 
 var MENU={
   decouvrir:[['qs','🤔 Vos questions','Ce que vous vous demandez'],['f-enjeux','🌍 Les enjeux','Comment définir une bonne organisation ?'],['f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation…']],
-  agir:[['agir-go','🚀 En 3 clics','Territoire, thématique, rôle'],['f-accomp','📊 Mon auto-évaluation','Individuelle et collective'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
+  agir:[['agir-go','🚀 En 3 clics','Territoire, thématique, rôle'],['temoignage','🎥 Témoigner','Une minute pour soutenir les médiateurs'],['f-accomp','📊 Mon auto-évaluation','Individuelle et collective'],['f-method','🔁 La méthode','Les 7 étapes de la coopération']],
   reseau:[['f-pros','🔎 Trouver un médiateur ou un pro','Par région, thématique, compétence'],['f-med','🤝 Rejoindre le réseau','Compétences ou animation'],['f-soon','✨ Bientôt','Jeu, film, appli, formation…']],
   contact:[['f-offres','💼 Nos accompagnements','Devis gratuit'],['f-faq','❓ Questions fréquentes','Pour qui, combien, indépendance…'],['contact','✉️ Nous écrire','Un médiateur vous répond']]};
 /* Mode « une rubrique à la fois » : depuis le menu, on n'affiche que la rubrique choisie */

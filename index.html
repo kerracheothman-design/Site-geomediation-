@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.counterapi.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Et si on améliorait ensemble l'organisation de nos territoires ? une même méthode, de soi au territoire, et des médiateurs indépendants pour relier thématiques, acteurs et échelles.">
+<meta name="description" content="Et si on améliorait ensemble l'organisation de nos territoires ? Une même méthode, de soi au territoire, et des médiateurs indépendants pour relier thématiques, acteurs et échelles.">
 <link rel="canonical" href="https://kerracheothman-design.github.io/Site-geomediation-/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Othman Kerrache · Géomédiation">
@@ -2197,7 +2197,7 @@ function renderHome(){
 
   { const PL=[['paradoxe','🤔 Pourquoi la transition patine-t-elle ?'],['principe','🧭 Comment ça marche ?'],['mode','📇 Votre fiche acteur'],['vous','🙋 Vous êtes…'],['soi','🌱 Prendre soin de soi… et de la société']];
     const body=h('div',{class:'plus-b'}); body.appendChild(h('p',{class:'plus-l'},"Toutes les ressources du site, rangées ici pour ceux qui veulent approfondir."));
-    PL.forEach(([id,t])=>{ const e=$(id); if(!e) return; const d=h('details',{class:'plus-i'}); d.innerHTML=`<summary>${t}</summary>`; e.classList.add('in'); const fh=e.querySelector('h2,h3,.px-h,.soi-t'); if(fh){ const ft=fh.textContent.replace(/[?\s\u00a0…]+$/,'').trim(); if(ft && t.includes(ft.slice(0,20))) fh.remove(); } d.appendChild(e); body.appendChild(d); });
+    PL.forEach(([id,t])=>{ const e=$(id); if(!e) return; const d=h('details',{class:'plus-i'}); d.innerHTML=`<summary>${t}</summary>`; e.classList.add('in'); const fh=e.querySelector('h2,h3,.px-h,.soi-t,.mp-h,.mode-h,.how-h'); if(fh){ const ft=fh.textContent.replace(/[?\s\u00a0…]+$/,'').trim(); if(ft && t.includes(ft.slice(0,20))) fh.remove(); } d.appendChild(e); body.appendChild(d); });
     [['🔑 La clé : une solution structurelle',`<div class="pb"><p class="pb-v">Un problème ne se résout pas en le dénonçant,<br>mais avec une <b>solution&nbsp;technique</b>…<br>…garantie par une <b>solution&nbsp;structurelle</b>.</p></div>`],['🛤️ Le chemin, en 3 étapes',`<div class="pb"><ol class="pb-st"><li><span>🤝</span><p>Structurer le <b>réseau des acteurs</b> de la transition</p></li><li><span>🗺️</span><p>Accompagner <b>nos territoires</b></p></li><li><span>🌍</span><p>Une région qui répond intelligemment aux <b>besoins de sa population</b>… et inspire l'économie nationale et mondiale</p></li></ol></div>`]].forEach(([t,html],i)=>{ const d=h('details',{class:'plus-i'}); d.innerHTML=`<summary>${t}</summary>`+html; body.insertBefore(d, body.children[1+i]); });
     ['f-quiz'].forEach(id=>{ const e=$(id); if(e){ e.classList.add('in'); body.appendChild(e); } });
     body.appendChild(h('p',{class:'plus-l'},`🎞️ <a href="#" onclick="go('dream','comprendre');return false">Le projet en images</a> · 🌐 <a href="#" onclick="go('dream','reseau');return false">Le réseau en détail</a>`));

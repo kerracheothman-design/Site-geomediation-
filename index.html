@@ -224,6 +224,53 @@ html{scroll-behavior:smooth;}
 .pbx::before{bottom:auto!important;height:calc(100% - 140px);}
 .pb-m{text-align:center;font:500 15px/1.45 var(--body);color:var(--ink-soft);margin:-6px auto 14px;}
 .card .pb-m b{background:none!important;padding:0!important;color:var(--forest-dark)!important;}
+
+  /* Fiche récap tableau de bord */
+  .fx-hd{background:linear-gradient(135deg,var(--forest),var(--forest-dark)); color:var(--cream); border-radius:22px; padding:20px 18px 14px; margin:4px 0 14px;}
+  .card .fx-hd h2{color:var(--gold-light); margin:0 0 6px;}
+  .card .fx-hd .fx-tag{color:var(--cream); font-size:15.5px; line-height:1.5; margin:0;} .card .fx-hd .fx-tag b{color:var(--gold-light); background:none; padding:0;}
+  .card .fx-hd .fx-priv{color:rgba(255,255,255,.75); font-size:12.5px; margin:10px 0 0;}
+  .fx-s{border:1px solid var(--line); border-top:5px solid var(--fc); border-radius:18px; padding:14px 14px 16px; margin:0 0 14px; background:color-mix(in srgb,var(--fc) 5%,#fff);}
+  .fx-h{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .fx-h i{font-style:normal; width:28px; height:28px; flex:none; border-radius:50%; background:var(--fc); color:#fff; display:grid; place-items:center; font:800 14px var(--display);}
+  .fx-h>span{font-size:24px;} .fx-h b{display:block; font:800 18px var(--display); color:var(--forest-dark);} .fx-h small{display:block; font-size:13px; color:var(--muted,#5b6660);}
+  .fx-tl{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px;}
+  .fx-tl>div{background:#fff; border:1.5px dashed var(--line); border-radius:14px; padding:9px 11px; display:grid; grid-template-columns:auto 1fr; column-gap:8px; align-items:center;}
+  .fx-tl>div.ok{border:1.5px solid color-mix(in srgb,var(--fc) 45%,#fff);}
+  .fx-tl span{grid-row:span 2; font-size:20px;} .fx-tl small{font-size:12px; color:var(--muted,#5b6660);} .fx-tl b{font-size:14px; color:var(--forest-dark);} .fx-tl>div:not(.ok) b{color:#8a8f8b; font-weight:600; font-style:italic;}
+  .fx-cta{margin-top:12px;}
+  .fx-cd{margin-top:12px; background:#fff; border-radius:14px; border:1px solid var(--line); padding:4px 12px;} .fx-cd summary{cursor:pointer; font-weight:800; padding:8px 0; color:var(--forest-dark);} .fx-cd summary small{font-weight:600; color:var(--muted,#5b6660); margin-left:6px;}
+  .fx-g2{display:grid; grid-template-columns:1fr 1fr; gap:10px;} @media (max-width:640px){ .fx-g2{grid-template-columns:1fr;} }
+  .fx-ev{background:#fff; border-radius:14px; padding:10px 12px; border:1px solid var(--line);} .fx-ev p{margin:0 0 8px; font-size:14.5px;} .fx-ev p small{color:var(--muted,#5b6660);}
+  .fx-b{display:grid; grid-template-columns:minmax(0,9.5em) 1fr auto; gap:8px; align-items:center; font-size:13px; margin:5px 0;}
+  .fx-b span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;} .fx-b em{height:9px; border-radius:9px; background:var(--line); overflow:hidden;} .fx-b em i{display:block; height:100%; border-radius:9px; background:linear-gradient(90deg,#E0C15C,#5B6F3B);} .fx-b b{font-size:12.5px; color:var(--forest-dark);} .fx-b.z{opacity:.6;}
+  .fx-sub{margin:12px 0 6px; font-size:14px;}
+  .fx-pc{display:grid; grid-template-columns:repeat(4,1fr); gap:6px;} @media (max-width:540px){ .fx-pc{grid-template-columns:1fr 1fr;} }
+  .fx-p{font:700 13px var(--body); text-align:left; background:#fff; border:1.5px dashed var(--line); border-radius:12px; padding:8px 10px; cursor:pointer; color:var(--forest-dark);} .fx-p small{display:block; font-weight:600; color:var(--muted,#5b6660); font-size:11.5px;} .fx-p.on{border:1.5px solid var(--gold);}
+  .fx-list{display:grid; gap:7px; margin-bottom:12px;}
+  .fx-q{background:#fff; border-left:4px solid var(--fc); border-radius:10px; padding:8px 12px; font-size:14px;} .fx-q small{display:block; font-weight:700; color:var(--fc); font-size:12px;}
+  .fx-o{display:flex; gap:10px; align-items:flex-start; text-align:left; width:100%; font:600 14.5px var(--body); color:var(--forest-dark); background:#fff; border:1.5px solid color-mix(in srgb,var(--fc) 35%,#fff); border-radius:14px; padding:10px 12px;} button.fx-o{cursor:pointer;}
+  .fx-o i{font-style:normal; flex:none; width:24px; height:24px; border-radius:7px; border:2px solid var(--fc); display:grid; place-items:center; color:#fff; font-weight:800;} .fx-o.ok i{background:var(--fc);} .fx-o.ok span{text-decoration:line-through; opacity:.7;} .fx-o small{display:block; font-size:12px; color:var(--muted,#5b6660); font-weight:600;}
+  .fx-empty{font-size:14.5px; margin:0 0 12px;}
+  .fx-s .an{margin:0; padding:0; background:none; border:0;}
+  .fx-ch{background:linear-gradient(135deg,#FFF7E0,#F4E9F7); border-radius:22px; padding:18px 14px; margin:4px 0 14px; border:1px solid var(--line);}
+  .fx-chq{text-align:center; font:700 18px var(--display); margin:0 0 12px; color:var(--forest-dark);}
+  .fx-chg{display:grid; grid-template-columns:1fr 1fr; gap:12px;} @media (max-width:640px){ .fx-chg{grid-template-columns:1fr;} }
+  .fx-c{border-radius:18px; padding:16px 14px; color:var(--cream); display:flex; flex-direction:column; gap:12px;} .fx-c.a{background:linear-gradient(135deg,#2F4A3C,#1F3329);} .fx-c.b{background:linear-gradient(135deg,#B5654A,#8A4733);}
+  .fx-ct span{font-size:30px; display:block;} .fx-ct b{display:block; font:800 18px var(--display); color:#fff;} .card .fx-ct small{display:block; font-size:14px; color:rgba(255,255,255,.88); margin-top:3px;} .card .fx-ct small b{display:inline; font:inherit; font-weight:800; color:var(--gold-light); background:none; padding:0;}
+  .fx-cb{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto;} .fx-cb .btn{padding:9px 14px; font-size:13.5px;} .fx-c .btn-soft{background:rgba(255,255,255,.14); color:#fff; border-color:rgba(255,255,255,.35);}
+  .fx-det{border:1px solid var(--line); border-radius:16px; padding:4px 12px 10px; margin:0 0 14px; background:#fff;} .fx-det>summary{cursor:pointer; font-weight:800; padding:10px 0; color:var(--forest-dark);} .fx-det>summary small{font-weight:600; color:var(--muted,#5b6660); margin-left:6px;}
+  /* Barre « à tout moment » */
+  .qbar{position:fixed; left:50%; transform:translateX(-50%); bottom:calc(10px + env(safe-area-inset-bottom)); z-index:45; display:flex; gap:6px; padding:6px; background:rgba(255,253,247,.97); border:1px solid var(--line); border-radius:999px; box-shadow:0 10px 28px rgba(0,0,0,.22); max-width:calc(100vw - 16px);}
+  .qbar button{display:flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:10px 15px; font:800 14px var(--body); color:#fff; cursor:pointer; white-space:nowrap;}
+  .qbar .qo{background:#B5654A;} .qbar .qq{background:#3E6A8A;} .qbar .qf{background:var(--forest);} .qbar .qf.on{background:var(--gold); color:var(--forest-dark);}
+  .qbar button:focus-visible{outline:3px solid var(--gold); outline-offset:2px;}
+  @media (max-width:420px){ .qbar{gap:4px; padding:5px;} .qbar button{padding:10px 11px; font-size:13px; gap:4px;} }
+  body{padding-bottom:78px;} .totop{bottom:calc(78px + env(safe-area-inset-bottom)) !important;} .fab-home{bottom:calc(78px + env(safe-area-inset-bottom)) !important;}
+  .card .fx-h b,.card .fx-tl b,.card .fx-ct b,.card .fx-b b,.card .fx-ev b,.card .fx-p b{background:none !important; padding:0 !important; box-shadow:none !important;}
+  .fx-s a.btn,.fx-c a.btn{text-decoration:none;}
+  .card .fx-ct>b{color:#fff !important;} .card .fx-tl>div:not(.ok) b{color:#8a8f8b !important;}
+  body.typing .qbar{display:none;} .fab{display:none !important;}
 </style>
 <style>
   :root{
@@ -2255,8 +2302,11 @@ const CONTACT_FIELDS=[['nom','Prénom et nom'],['structure','Structure ou rôle'
 function recapItems(){
   const it=[]; const push=(g,t)=>it.push({id:g+'|'+t,g,t});
   const C=state.contact||{}; CONTACT_FIELDS.forEach(([k,l])=>{ const v=(C[k]||'').trim(); if(v) push('👤 Mes coordonnées', l+' : '+v); });
+  { const AG=state.agir||{}; const th=THEMES.find(t=>t.k===AG.th); const ro=ROLES.find(r=>r[0]===AG.role); const l=AG.reg==='Autre pays'?(AG.pays||'Autre pays'):AG.reg;
+    if(l) push('🗺️ Mon profil','Mon territoire : '+l); if(th) push('🗺️ Mon profil','Ma thématique : '+th.n+(AG.sub?' ('+AG.sub+')':'')); if(ro) push('🗺️ Mon profil','Je souhaite : '+ro[2]); }
   if(state.depart) push('🧭 Mon point de départ', state.depart);
-  (state.objs||[]).forEach(o=>push('🎯 Mes objectifs', o.t+' · '+o.c.replace(/^\S+\s/,'')));
+  (state.qs||[]).forEach(q=>push('💬 Mes questions', q.t));
+  (state.objs||[]).forEach(o=>push('🎯 Mes objectifs', (o.ok?'✓ ':'')+o.t+' · '+o.c.replace(/^\S+\s/,'')));
   Object.values(state.sondage||{}).forEach(x=>{ if(x&&x.r) push('💭 Mes avis', x.q+' : '+x.r); });
   (state.enjeux||[]).forEach(x=>push('🌍 Mes enjeux', x));
   { const N=state.nom||{}; const v=N.choix==='Autre'?(N.autre||'').trim():N.choix; if(v) push('🗳️ Mon avis sur le nom', v); }
@@ -2330,93 +2380,110 @@ function analyseNode(){ const w=h('div',{class:'an'}); w.appendChild(h('div',{cl
   const nx = !progressOf('idees').lv ? ['Découvrir l\'organisation de la société',()=>go('dream','idees')] : !role ? ['Choisir mon rôle',()=>go('dream','idees')] : !nObj ? ['Fixer un objectif',()=>openSheet('obj')] : !((state.offres||{}).sel||[]).length ? ['Découvrir les accompagnements',()=>{ go('home'); setTimeout(()=>{ const el=$('f-offres'); if(el){ el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); } },150); }] : ['Contacter un médiateur',()=>{ location.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma fiche acteur'); }];
   const n=h('div',{class:'an-n'}); n.appendChild(h('span',null,'👉 Ma prochaine étape')); const b=h('button',{class:'btn btn-gold',type:'button'},nx[0]+' →'); b.onclick=nx[1]; n.appendChild(b); w.appendChild(n);
   return w; }
+function fxSec(n,e,t,sub,col){ const s=h('section',{class:'fx-s', style:'--fc:'+col}); s.appendChild(h('div',{class:'fx-h'},`<i>${n}</i><span>${e}</span><div><b>${t}</b>${sub?'<small>'+sub+'</small>':''}</div>`)); return s; }
+function fxBar(lab,v,max){ const p=Math.round(100*(v||0)/max); return `<div class="fx-b${v?'':' z'}"><span>${lab}</span><em><i style="width:${p}%"></i></em><b>${v||0}/${max}</b></div>`; }
 function renderRecap(){
   confetti();
   state.sendTo = state.sendTo||'med';
-  add(h('h2',null,'📇 Ma fiche acteur'));
-  add(h('p',{class:'rc-intro'},'Votre situation en un coup d\'œil… et l\'impact que vous voulez avoir autour de vous.'));
-  add(h('p',{class:'rc-priv2'},'🔒 Vous seul y avez accès · ✏️ Modifiable · 💾 Enregistrée automatiquement · 📤 À partager'));
-  add(analyseNode());
-  add(synNode());
-  const items=recapItems();
-  if(!items.length){ add(h('p',{class:'lead'},"Votre fiche se remplit au fil de vos réponses. Choisissez d'abord ce que vous souhaitez améliorer\u00a0!")); add(h('button',{class:'btn btn-primary', onclick:()=>{ go('home'); setTimeout(()=>{ const el=$('agir-go'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},'🚀 Je passe à l\'action →')); }
-  else {
-  const own=items.filter(x=>!['👤 Mes coordonnées','💼 Mon accompagnement','🌍 Mes enjeux','🗳️ Mon avis sur le nom'].includes(x.g));
-  const started=DREAMS.filter(d=>items.some(x=>x.dk===d.k));
-  const nObj=items.filter(x=>/objectifs/i.test(x.g)||/^Mes objectifs/.test(x.t)).length;
-  const hero=h('div',{class:'rc-hero'}); hero.appendChild(h('div',{class:'rc-hero-t'},'Vous êtes en marche 🚀'));
-  hero.appendChild(h('p',null,'Chaque réponse vous rapproche d\'une vie <b>mieux organisée</b> et d\'un territoire <b>qui vous ressemble</b>.'));
-  const sum=h('div',{class:'rc-sum'});
-  [[started.length,started.length>1?'parcours lancés':'parcours lancé'],[nObj,nObj>1?'objectifs fixés':'objectif fixé'],[own.length,own.length>1?'idées partagées':'idée partagée']].forEach(([n,t])=>sum.appendChild(h('div',null,'<b>'+n+'</b>'+t)));
-  const C=state.contact||{}; const hasC=!!((C.nom||'').trim()||(C.mail||'').trim()||(C.tel||'').trim());
-  const T=state.test||{}; const crit=[
-    {ok:hasC, t:'👤 Ajouter mes coordonnées', go:()=>{ const el=$('rc-contact'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }},
-    {ok:nObj>0, t:'🎯 Fixer un objectif', go:()=>openSheet('obj')},
-    {ok:started.length>0, t:'🧭 Lancer un parcours', go:()=>{ go('home'); setTimeout(()=>{ const el=$('agir-go'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },120); }},
-    {ok:!!((state.offres||{}).cible||((state.offres||{}).sel||[]).length), t:'💼 Choisir mon accompagnement', go:()=>{ go('home'); setTimeout(()=>{ const el=$('f-offres'); if(el){ el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); } },150); }},
-    {ok:SPHERES.some(x=>T[x.k]), t:'📊 Faire mon auto-évaluation', go:()=>{ state.optOpen=true; go('home'); setTimeout(()=>{ const d=$('agir-go'); const el=document.querySelector('.test')||d; if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },150); }}];
-  const unnamed=DREAMS.find(d=>{ const a=state.a[d.k]||{}; return (a.echelle||[]).some(e=>e!=='Monde' && !((a.lieux||{})[e]||'').trim()); });
-  if(unnamed) crit.push({ok:false, t:'📍 Préciser mon ou mes territoires', go:()=>{ go('dream',unnamed.k); setTimeout(()=>openLevel(unnamed,1),80); }});
+  const AG=state.agir||{}; const th=THEMES.find(t=>t.k===AG.th); const ro=ROLES.find(r=>r[0]===AG.role);
+  const rg=REGS.find(x=>x[0]===AG.reg); const meds=rg&&rg[1]?MEDIATEURS.filter(m=>rg[1].test(m[0])):[];
+  const lieu=AG.reg==='Autre pays'?(AG.pays||'Autre pays'):AG.reg;
+  const T=state.test||{}, EC=(state.a.idees||{}).evalCol||{};
+  const hasInd=SPHERES.some(x=>T[x.k]), hasCol=CYCLE.some(c=>EC[c.k]);
+  const objs=state.objs||[]; const dObjs=DREAMS.filter(d=>(state.a[d.k]||{}).obj);
+  const C=state.contact||{}; const hasC=()=>{ const c=state.contact||{}; return !!((c.nom||'').trim()||(c.mail||'').trim()||(c.tel||'').trim()); };
+  const started=DREAMS.filter(d=>progressOf(d.k).lv>0);
+  /* En-tête + jauge */
+  const hd=h('div',{class:'fx-hd'}); hd.appendChild(h('h2',null,'📇 Ma fiche acteur'));
+  hd.appendChild(h('p',{class:'fx-tag'},'Vous avancez <b>à votre rythme</b>, en <b>autonomie</b>.<br>Et si vous le souhaitez, un médiateur vous accompagne <b>sur mesure</b>.'));
+  const crit=[
+    {ok:!!(AG.reg&&th&&ro), t:'Mon profil', go:()=>navGo('agir-go')},
+    {ok:hasInd||hasCol, t:'Mon auto-évaluation', go:()=>navGo('f-accomp')},
+    {ok:objs.length+dObjs.length>0, t:'Un objectif', go:()=>openSheet('obj','📇 Ma fiche acteur')},
+    {ok:started.length>0, t:'Un parcours', go:()=>navGo('agir-go')},
+    {ok:hasC(), t:'Mes coordonnées', go:()=>{ const d=$('rc-cd'); if(d){ d.open=true; d.scrollIntoView({behavior:'smooth',block:'center'}); } }}];
   const meter=h('div',{class:'rc-meter'});
-  const paintMeter=()=>{ const C2=state.contact||{}; crit[0].ok=!!((C2.nom||'').trim()||(C2.mail||'').trim()||(C2.tel||'').trim());
-    const pct=Math.round(100*crit.filter(c=>c.ok).length/crit.length); meter.innerHTML='';
-    meter.appendChild(h('div',{class:'rc-meter-t'},pct===100?'🌟 Fiche complète à 100 % : bravo !':'Fiche complète à <b>'+pct+' %</b>'));
+  const paintMeter=()=>{ crit[4].ok=hasC(); const pct=Math.round(100*crit.filter(c=>c.ok).length/crit.length); meter.innerHTML='';
+    meter.appendChild(h('div',{class:'rc-meter-t'},pct===100?'🌟 Fiche complète : <b>bravo !</b>':'Ma fiche est complète à <b>'+pct+' %</b>'));
     meter.appendChild(h('div',{class:'rc-bar'},'<i style="width:'+pct+'%"></i>'));
-    const miss=crit.filter(c=>!c.ok); if(miss.length){ const r=h('div',{class:'chip-row'}); miss.forEach(c=>r.appendChild(h('button',{class:'chip sm', onclick:c.go},'➕ '+c.t.replace(/^\S+\s/,'')))); meter.appendChild(r); } };
-  paintMeter();
-  hero.appendChild(sum); hero.appendChild(meter); add(hero);
-  const cc=h('div',{class:'rc-card', id:'rc-contact'}); cc.appendChild(h('div',{class:'rc-h'},'👤 Mes coordonnées <small>facultatif</small>'));
-  cc.appendChild(h('p',{class:'small'},'Pour qu\'un médiateur ou un professionnel puisse <b>vous recontacter</b>. Rien n\'est envoyé sans votre accord.'));
+    const miss=crit.filter(c=>!c.ok); if(miss.length){ const r=h('div',{class:'chip-row'}); miss.forEach(c=>r.appendChild(h('button',{class:'chip sm', onclick:c.go},'➕ '+c.t))); meter.appendChild(r); } };
+  paintMeter(); hd.appendChild(meter);
+  hd.appendChild(h('p',{class:'fx-priv'},'🔒 Rien que pour vous · 💾 Enregistrée automatiquement'));
+  add(hd);
+  /* 1 · Mon profil */
+  const s1=fxSec(1,'🗺️','Mon profil','Qui je suis, où j\'agis','#2F4A3C');
+  const tiles=[['📍','Mon territoire',lieu],['🧩','Ma thématique',th?th.e+' '+th.n+(AG.sub?' · '+AG.sub:''):''],['🙋','Je souhaite',ro?ro[1]+' '+ro[2]:''],['🤝','Mon médiateur',meds.length?meds.map(m=>m[1]).join(', '):(AG.reg?'Il vous répond personnellement':'')],['🛠️','Ma compétence',(C.structure||'').trim()]];
+  const tg=h('div',{class:'fx-tl'}); tiles.forEach(([e,l,v])=>tg.appendChild(h('div',{class:v?'ok':''},`<span>${e}</span><small>${l}</small><b>${v?esc(v):'à choisir'}</b>`))); s1.appendChild(tg);
+  if(!(AG.reg&&th&&ro)) s1.appendChild(h('button',{class:'btn btn-primary fx-cta', onclick:()=>navGo('agir-go')},'🚀 Je complète en 3 clics →'));
+  const cd=h('details',{class:'fx-cd', id:'rc-cd'}); cd.appendChild(h('summary',null,'👤 Mes coordonnées <small>'+(hasC()?'✓ renseignées':'facultatif')+'</small>'));
+  const cc=h('div',{id:'rc-contact'}); cc.appendChild(h('p',{class:'small'},'Pour qu\'un médiateur puisse <b>vous recontacter</b>. Rien n\'est envoyé sans votre accord.'));
   const cg=h('div',{class:'rc-grid'});
   CONTACT_FIELDS.forEach(([k,l])=>{ const fw=h('div',{class:'fld'+(k==='info'?' rc-wide':'')}); fw.appendChild(h('label',{class:'fld-label',for:'ct-'+k},l));
     const inp=k==='info'?h('textarea',{id:'ct-'+k, rows:'3', placeholder:'Vos disponibilités, vos compétences, ce que vous aimeriez apporter…'}):h('input',{id:'ct-'+k, type:k==='mail'?'email':k==='tel'?'tel':'text', autocomplete:{nom:'name',mail:'email',tel:'tel',structure:'organization',lieu:'address-level2'}[k]||'off'});
     inp.value=(state.contact||{})[k]||''; inp.oninput=e=>{ state.contact=state.contact||{}; state.contact[k]=e.target.value; save(); paintMeter(); };
     fw.appendChild(inp); cg.appendChild(fw); });
-  cc.appendChild(cg); add(cc);
-  add(h('p',{class:'small', style:'margin-top:10px'},'✔️ <b>Cochez</b> ce que vous voulez garder ou partager.'));
-  const groups=[]; items.forEach(x=>{ let G=groups.find(y=>y.g===x.g); if(!G){ G={g:x.g, dk:x.dk, list:[]}; groups.push(G); } G.list.push(x); });
-  groups.forEach(G=>{ if(G.g==='👤 Mes coordonnées') return; const c=h('div',{class:'rc-card'+(!G.dk&&/objectifs/i.test(G.g)?' rc-obj':'')}); const n=G.dk?nextStep(G.dk):null;
-    c.appendChild(h('div',{class:'rc-h'},esc(G.g)+(n?'<small>'+(n.done?'🏆 Terminé':'Niveau '+n.lv+' / '+n.max)+'</small>':'')));
-    if(n) c.appendChild(h('div',{class:'rc-bar'},'<i style="width:'+Math.round(100*n.lv/n.max)+'%"></i>'));
-    G.list.forEach(x=>{ const lab=h('label',{class:'send-item'}); const cb=h('input',{type:'checkbox'}); cb.checked=state.sendSel[x.id]!==false; cb.onchange=()=>{ state.sendSel[x.id]=cb.checked; save(); }; lab.append(cb, h('span',null,esc(x.t))); c.appendChild(lab); });
-    if(n){ const nx=h('div',{class:'rc-next'}); nx.appendChild(h('span',null,n.done?'🏆 Parcours terminé, bravo !':'🚀 Et la suite ?'));
-      nx.appendChild(h('div',null, n.done?'Vous avez tout exploré. <b>Inspirez votre entourage</b> : partagez votre expérience !':'Débloquez le <b>niveau '+(n.lv+1)+' · '+esc(n.nextName)+'</b> en 2 minutes.'));
-      if(n.defi) nx.appendChild(h('div',{class:'rc-defi'},'🎯 <b>Le défi de la semaine</b> : '+esc(n.defi)));
-      if(!n.done) nx.appendChild(h('button',{class:'btn btn-primary', style:'padding:7px 14px;font-size:13px;margin-top:8px', onclick:()=>{ const d=n.d; go('dream',d.k); setTimeout(()=>openLevel(d,n.lv+1),80); }},'J\'y vais →'));
-      c.appendChild(nx); }
-    add(c); });
-  const todo=DREAMS.filter(d=>d.pick && !d.hidden && !started.includes(d));
-  if(todo.length){ const t=h('div',{class:'rc-card'}); t.appendChild(h('div',{class:'rc-h'},'✨ Envie d\'élargir vos horizons ?')); t.appendChild(h('p',{class:'small'},'D\'autres parcours vous attendent, à votre rythme.')); const r=h('div',{class:'chip-row'}); todo.forEach(d=>r.appendChild(h('button',{class:'chip sm', onclick:()=>go('dream',d.k)},d.e+' '+esc(d.pick)))); t.appendChild(r); add(t); }
-  const box=h('div',{class:'send-box'}); box.appendChild(h('h3',null,'📣 Faites-la vivre !')); box.appendChild(h('p',{class:'small'},'Téléchargez-la, partagez-la, ou confiez-la à un médiateur&nbsp;: il vous ouvre les portes du réseau.'));
-  const sel=()=>recapItems().filter(x=>x.g==='👤 Mes coordonnées'||state.sendSel[x.id]!==false);
-  const body=()=>{ let g=null; const L=['Voici ma fiche Géomédiation :']; sel().forEach(x=>{ if(x.g!==g){ L.push('', x.g); g=x.g; } L.push('- '+x.t); }); L.push('','geomediation.fr'); return L.join('\n'); };
-  const msg=h('div',{class:'msg'}); msg.hidden=true; const sm='padding:8px 14px;font-size:13px';
-  const btns=h('div',{class:'row-inline', style:'margin-top:14px'});
-  btns.append(h('button',{class:'btn btn-gold', style:sm, onclick:()=>printBilan(sel(),'file')},'📥 Télécharger ma fiche'), h('button',{class:'btn btn-soft', style:sm, onclick:()=>printBilan(sel())},'🖨️ Voir / PDF'));
-  if(navigator.share) btns.appendChild(h('button',{class:'btn btn-soft', style:sm, onclick:()=>navigator.share({title:'Ma fiche Géomédiation', text:body()}).catch(()=>{})},'📤 Partager'));
-  btns.appendChild(h('button',{class:'btn btn-soft', style:sm, onclick:()=>copyText(body(),msg)},'📋 Copier'));
-  btns.appendChild(h('button',{class:'btn btn-soft', style:sm, onclick:()=>{ copyText(resumeLink(),msg); setTimeout(()=>{ if(!msg.hidden && /copié/.test(msg.textContent)) msg.innerHTML="<b>Lien de reprise copié&nbsp;!</b> Envoyez-le-vous par mail ou gardez-le en favori&nbsp;: il recharge votre fiche sur <b>n'importe quel appareil</b>."; },300); }},'🔗 Mon lien de reprise'));
-  box.append(btns,msg);
-  box.appendChild(h('div',{class:'eg', style:'margin-top:16px'},'✉️ L\'envoyer en un clic'));
-  box.appendChild(h('p',{class:'small'},'Au médiateur général, à un professionnel précis, ou à qui vous voulez. Vous pouvez aussi la <b>copier</b> et la coller dans n\'importe quel message.'));
-  const row=h('div',{class:'chip-row'});
-  [{k:'med',n:'🧭 Au médiateur général'},{k:'autre',n:'👤 À un professionnel (adresse)'},{k:'libre',n:'✉️ Je choisis dans ma messagerie'}].forEach(r=>row.appendChild(h('button',{class:'chip sm'+(state.sendTo===r.k?' active':''), onclick:()=>{ state.sendTo=r.k; render(); }}, r.n)));
-  box.appendChild(row);
-  if(state.sendTo==='autre'){ const f=h('div',{class:'fld'}); f.appendChild(h('label',{class:'fld-label',for:'sendAddr'},'Adresse e-mail')); const i=h('input',{id:'sendAddr',type:'text',placeholder:'ex. prenom@exemple.fr'}); i.value=state.sendAddr||''; i.oninput=e=>state.sendAddr=e.target.value; f.appendChild(i); box.appendChild(f); }
-  const mail=h('a',{class:'mail-btn', href:'#', style:'margin-top:10px'},'📬 Envoyer ma fiche par e-mail');
-  mail.onclick=()=>{ const to=state.sendTo==='autre'?(state.sendAddr||'').trim():state.sendTo==='med'?CONTACT_MAIL:''; mail.href='mailto:'+to+'?subject='+encodeURIComponent('Ma fiche Géomédiation')+'&body='+encodeURIComponent('Bonjour,\n\n'+body()); };
-  box.appendChild(mail);
-  add(box);
-  }
+  cc.appendChild(cg); cd.appendChild(cc); s1.appendChild(cd); add(s1);
+  /* 2 · Où j'en suis */
+  const s2=fxSec(2,'📊','Où j\'en suis','Mon auto-évaluation, de 0 à 5','#C9A227');
+  const g2=h('div',{class:'fx-g2'});
+  g2.appendChild(h('div',{class:'fx-ev'},'<p>🙋 <b>Individuelle</b></p>'+SPHERES.map(x=>fxBar(x.e+' '+x.n,T[x.k],5)).join('')));
+  g2.appendChild(h('div',{class:'fx-ev'},'<p>🤝 <b>Collective</b> <small>mon territoire</small></p>'+CYCLE.map(c=>fxBar(c.n,EC[c.k],5)).join('')));
+  s2.appendChild(g2);
+  const pc=h('div',{class:'fx-pc'}); [['pensee','🧠 Moi'],['maison','🏡 Mon foyer'],['entreprise','💼 Mon travail'],['idees','🗺️ La société']].forEach(([k,l])=>{ const p=progressOf(k); const b=h('button',{class:'fx-p'+(p.lv?' on':''),type:'button'},`${l}<small>${p.lv?'Niveau '+p.lv+'/'+p.max:'À découvrir'}</small>`); b.onclick=()=>go('dream',k); pc.appendChild(b); });
+  s2.appendChild(h('p',{class:'fx-sub'},'🧭 <b>Mes parcours</b>')); s2.appendChild(pc);
+  s2.appendChild(h('button',{class:'btn btn-soft fx-cta', onclick:()=>navGo('f-accomp')}, hasInd||hasCol?'✏️ Mettre à jour mon auto-évaluation':'📊 Je fais le point, en 2 minutes →'));
+  add(s2);
+  /* 3 · Mes questions */
+  const s3=fxSec(3,'💬','Mes questions','Le médiateur vous répond','#3E6A8A');
   const qs0=(state.qs||[]).map(x=>({d:{e:'💬', cat:x.c.replace(/^\S+\s/,'')}, t:x.t}));
   const qs=qs0.concat(DREAMS.map(d=>{ const D=(state.dec||{})[d.k]||{}, a=state.a[d.k]||{}; const t=[D.pro?'Je serais intéressé par un accompagnement personnalisé sur ce sujet.':'', D.q?(a.remarque||'').trim():''].filter(Boolean).join(' '); return {d,t}; }).filter(x=>x.t));
-  const mb=h('section',{class:'medi'}); mb.appendChild(h('h3',null,'💬 Mes demandes au médiateur'));
-  if(qs.length){ qs.forEach(x=>mb.appendChild(h('p',null,`<b>${x.d.e} ${x.d.cat}</b> · ${esc(x.t)}`)));
-    const m=h('a',{class:'mail-btn', href:'#'},'📨 Envoyer au médiateur');
-    m.onclick=()=>{ m.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Géomédiation : mes demandes')+'&body='+encodeURIComponent('Bonjour,\n\n'+qs.map(x=>x.d.cat+' : '+x.t).join('\n\n')+'\n\nMerci !'); };
-    mb.appendChild(m); }
-  else mb.appendChild(h('p',null,`Une question, ou envie d'un accompagnement personnalisé\u00a0? Dites-le dans n'importe quelle rubrique, ou écrivez à <b>${CONTACT_MAIL}</b>.`));
-  add(mb);
+  if(qs.length){ const ul=h('div',{class:'fx-list'}); qs.forEach(x=>ul.appendChild(h('div',{class:'fx-q'},`<small>${x.d.e} ${esc(x.d.cat)}</small>${esc(x.t)}`))); s3.appendChild(ul); }
+  else s3.appendChild(h('p',{class:'fx-empty'},'Une idée, un doute, une envie&nbsp;? <b>Aucune question n\'est de trop.</b>'));
+  const r3=h('div',{class:'row-inline'}); r3.appendChild(h('button',{class:'btn btn-primary', style:'background:#3E6A8A', onclick:()=>openSheet('q','📇 Ma fiche acteur')},'💬 Poser une question'));
+  if(qs.length){ const m=h('a',{class:'btn btn-soft', href:'#'},'📨 Tout renvoyer au médiateur'); m.onclick=()=>{ m.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Géomédiation : mes questions')+'&body='+encodeURIComponent('Bonjour,\n\n'+qs.map(x=>x.d.cat+' : '+x.t).join('\n\n')+'\n\nMerci !'); }; r3.appendChild(m); }
+  s3.appendChild(r3); add(s3);
+  /* 4 · Mes objectifs */
+  const s4=fxSec(4,'🎯','Mes objectifs','Simples, concrets, à mon rythme','#B5654A');
+  if(objs.length||dObjs.length){ const ul=h('div',{class:'fx-list'});
+    objs.forEach(o=>{ const b=h('button',{class:'fx-o'+(o.ok?' ok':''),type:'button','aria-pressed':!!o.ok},`<i>${o.ok?'✓':''}</i><span>${esc(o.t)}<small>${esc(o.c.replace(/^\S+\s/,''))}</small></span>`); b.onclick=()=>{ o.ok=!o.ok; save(); if(o.ok) confetti(); render(); }; ul.appendChild(b); });
+    dObjs.forEach(d=>ul.appendChild(h('div',{class:'fx-o'},`<i></i><span>${esc(state.a[d.k].obj)}<small>${d.e} ${esc(d.cat||d.t)}</small></span>`)));
+    const nd=objs.filter(o=>o.ok).length; if(nd) s4.appendChild(h('p',{class:'fx-sub'},`🏆 <b>${nd} objectif${nd>1?'s':''} atteint${nd>1?'s':''}</b>, bravo&nbsp;!`));
+    s4.appendChild(ul); }
+  else s4.appendChild(h('p',{class:'fx-empty'},'Et si vous commenciez par <b>un premier pas</b>, tout simple&nbsp;?'));
+  s4.appendChild(h('button',{class:'btn btn-primary', style:'background:#B5654A', onclick:()=>openSheet('obj','📇 Ma fiche acteur')},'🎯 Ajouter un objectif'));
+  add(s4);
+  /* 5 · Mes prochaines étapes */
+  const s5=fxSec(5,'👉','Mes prochaines étapes','Mes forces, mes pistes','#6B4A7A');
+  const an=analyseNode(); an.querySelectorAll('.an-h,.an-tag').forEach(x=>x.remove()); s5.appendChild(an); add(s5);
+  /* Le choix */
+  const items=recapItems();
+  const sel=()=>recapItems().filter(x=>x.g==='👤 Mes coordonnées'||state.sendSel[x.id]!==false);
+  const body=()=>{ let g=null; const L=['Voici ma fiche Géomédiation :']; sel().forEach(x=>{ if(x.g!==g){ L.push('', x.g); g=x.g; } L.push('- '+x.t); }); L.push('','geomediation.fr'); return L.join('\n'); };
+  const msg=h('div',{class:'msg'}); msg.hidden=true;
+  const ch=h('div',{class:'fx-ch'}); ch.appendChild(h('p',{class:'fx-chq'},'Et maintenant, <b>comment voulez-vous avancer&nbsp;?</b>'));
+  const g=h('div',{class:'fx-chg'});
+  const a1=h('div',{class:'fx-c a'}); a1.appendChild(h('div',{class:'fx-ct'},'<span>🧭</span><b>J\'avance en autonomie</b><small>Ma fiche, mes pistes, à mon rythme.</small>'));
+  const b1=h('div',{class:'fx-cb'}); b1.append(h('button',{class:'btn btn-gold', onclick:()=>printBilan(sel(),'file')},'📥 Télécharger ma fiche'), h('button',{class:'btn btn-soft', onclick:()=>printBilan(sel())},'🖨️ En PDF'), h('button',{class:'btn btn-soft', onclick:()=>{ copyText(resumeLink(),msg); setTimeout(()=>{ if(!msg.hidden && /copié/.test(msg.textContent)) msg.innerHTML="<b>Lien copié&nbsp;!</b> Gardez-le en favori&nbsp;: il recharge votre fiche sur <b>n'importe quel appareil</b>."; },300); }},'🔗 Mon lien de reprise'));
+  a1.appendChild(b1);
+  const a2=h('div',{class:'fx-c b'}); a2.appendChild(h('div',{class:'fx-ct'},'<span>🤝</span><b>Je veux un accompagnement sur mesure</b><small>Un médiateur étudie ma fiche et me propose un <b>devis gratuit</b>.</small>'));
+  const m2=h('a',{class:'btn btn-gold', href:'#'},'📨 J\'envoie ma fiche'); m2.onclick=()=>{ m2.href='mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Ma fiche acteur · devis gratuit')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite un accompagnement sur mesure. '+body()); };
+  const b2=h('div',{class:'fx-cb'}); b2.appendChild(m2); a2.appendChild(b2);
+  g.append(a1,a2); ch.append(g,msg); add(ch);
+  /* Le détail */
+  if(items.length){ const det=h('details',{class:'fx-det'}); det.appendChild(h('summary',null,'📋 Le détail de mes réponses <small>à cocher, à partager</small>'));
+    det.appendChild(h('p',{class:'small'},'✔️ <b>Cochez</b> ce que vous voulez garder ou partager.'));
+    const groups=[]; items.forEach(x=>{ let G=groups.find(y=>y.g===x.g); if(!G){ G={g:x.g, dk:x.dk, list:[]}; groups.push(G); } G.list.push(x); });
+    groups.forEach(G=>{ if(G.g==='👤 Mes coordonnées') return; const c=h('div',{class:'rc-card'}); const n=G.dk?nextStep(G.dk):null;
+      c.appendChild(h('div',{class:'rc-h'},esc(G.g)+(n?'<small>'+(n.done?'🏆 Terminé':'Niveau '+n.lv+' / '+n.max)+'</small>':'')));
+      if(n) c.appendChild(h('div',{class:'rc-bar'},'<i style="width:'+Math.round(100*n.lv/n.max)+'%"></i>'));
+      G.list.forEach(x=>{ const lab=h('label',{class:'send-item'}); const cb=h('input',{type:'checkbox'}); cb.checked=state.sendSel[x.id]!==false; cb.onchange=()=>{ state.sendSel[x.id]=cb.checked; save(); }; lab.append(cb, h('span',null,esc(x.t))); c.appendChild(lab); });
+      if(n&&!n.done){ const nx=h('div',{class:'rc-next'}); nx.appendChild(h('div',null,'🚀 Débloquez le <b>niveau '+(n.lv+1)+' · '+esc(n.nextName)+'</b> en 2 minutes.')); if(n.defi) nx.appendChild(h('div',{class:'rc-defi'},'🎯 <b>Le défi de la semaine</b> : '+esc(n.defi))); nx.appendChild(h('button',{class:'btn btn-primary', style:'padding:7px 14px;font-size:13px;margin-top:8px', onclick:()=>{ const d=n.d; go('dream',d.k); setTimeout(()=>openLevel(d,n.lv+1),80); }},'J\'y vais →')); c.appendChild(nx); }
+      det.appendChild(c); });
+    const sb=h('div',{class:'row-inline', style:'margin-top:10px'}); const msg2=h('div',{class:'msg'}); msg2.hidden=true;
+    if(navigator.share) sb.appendChild(h('button',{class:'btn btn-soft', onclick:()=>navigator.share({title:'Ma fiche Géomédiation', text:body()}).catch(()=>{})},'📤 Partager'));
+    sb.appendChild(h('button',{class:'btn btn-soft', onclick:()=>copyText(body(),msg2)},'📋 Copier'));
+    const mf=h('a',{class:'btn btn-soft', href:'#'},'✉️ L\'envoyer à qui je veux'); mf.onclick=()=>{ mf.href='mailto:?subject='+encodeURIComponent('Ma fiche Géomédiation')+'&body='+encodeURIComponent(body()); }; sb.appendChild(mf);
+    det.append(sb,msg2); add(det); }
   const n=h('div',{class:'nav'});
   n.append(h('button',{class:'btn btn-ghost', onclick:goBack},'← Retour'), h('button',{class:'btn btn-soft', onclick:()=>go('home')},'🏠 Menu principal'));
   add(n);
@@ -2463,9 +2530,9 @@ $('brandBtn').onclick=()=>{ state.tab='accueil'; go('home'); };
 { const fh=h('button',{class:'fab-home', id:'fabHome', 'aria-label':'Retour au menu principal', onclick:()=>go('home')},'🏠 Menu'); fh.style.display=state.view==='home'?'none':'flex'; document.body.appendChild(fh); }
 document.addEventListener('focusin',e=>{ if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&!['range','checkbox'].includes(e.target.type)) document.body.classList.add('typing'); });
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
-{ const f=h('button',{class:'fab', 'aria-label':'Noter un objectif ou poser une question', onclick:()=>openSheet()},'<span>🎯</span><span class="fab-t">Objectif ·</span><span>💬</span><span class="fab-t">Question</span>'); document.body.appendChild(f);
-  const top=()=>state.view==='home' && scrollY<520; window.fabTop=()=>f.classList.toggle('fab-away', top()); fabTop();
-  let st; addEventListener('scroll',()=>{ f.classList.add('fab-away'); clearTimeout(st); st=setTimeout(()=>{ if(!top()) f.classList.remove('fab-away'); },900); },{passive:true}); }
+{ const q=h('nav',{class:'qbar', 'aria-label':'À tout moment'});
+  q.append(h('button',{class:'qo', type:'button', onclick:()=>openSheet('obj')},'🎯 Objectif'), h('button',{class:'qq', type:'button', onclick:()=>openSheet('q')},'💬 Question'), h('button',{class:'qf', id:'qbF', type:'button', onclick:()=>navGo('recap')},'📇 Ma fiche'));
+  document.body.appendChild(q); window.fabTop=()=>{ const f=$('qbF'); if(f) f.classList.toggle('on', state.view==='recap'); }; fabTop(); }
 { const t=location.hash.slice(1); state.tab=TABS.some(x=>x[0]===t)?t:'accueil'; }
 if(location.hash==='#recap') state.view='recap';
 render();

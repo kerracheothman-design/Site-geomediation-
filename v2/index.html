@@ -1228,18 +1228,18 @@ const CYCLE = [
   {k:"evaluation", n:"Évaluation", d:"Les effets <b>humains</b>, <b>économiques</b> et <b>environnementaux</b>, pour ajuster en continu."},
   {k:"celebration", n:"Célébration", d:"On <b>fête les réussites</b>, on remercie chacun… et on repart pour un <b>nouveau tour</b>."}
 ];
-const CYCLE_TIPS = {"sensibilisation": "Posez LA question au prochain repas, à la prochaine réunion ou à l'apéro du quartier.", "besoins": "Faites un tour de table : chacun cite un besoin, sans débat.", "ressources": "Listez qui sait faire quoi, et ce qui existe déjà autour de vous.", "participation": "Choisissez une idée simple, avec un responsable et une date.", "vote": "Votez à main levée ou avec un sondage en ligne : chacun donne sa voix.", "evaluation": "Fixez une date pour faire le point : qu'est-ce qui a changé ?", "celebration": "Fêtez chaque réussite, même petite : un repas, un mot, un merci."};
+const CYCLE_TIPS = {"sensibilisation": "Posez LA question au prochain repas, à la prochaine réunion ou à la prochaine fête de quartier.", "besoins": "Faites un tour de table : chacun cite un besoin, sans débat.", "ressources": "Listez qui sait faire quoi, et ce qui existe déjà autour de vous.", "participation": "Choisissez une idée simple, avec un responsable et une date.", "vote": "Votez à main levée ou avec un sondage en ligne : chacun donne sa voix.", "evaluation": "Fixez une date pour faire le point : qu'est-ce qui a changé ?", "celebration": "Fêtez chaque réussite, même petite : un repas, un mot, un merci."};
 const CYCLE_COLS = ['#E0C15C','#CBB253','#A89A45','#7E8045','#5B6F3B','#3E5A38','#1F3329'];
 
 const INDIV_DOMAINS = [
-  {k:"respiration", n:"Respiration", e:"🌬️", tip:"Respiration Ujjayi, le soir et au réveil, pour bien se détendre."},
-  {k:"sommeil", n:"Sommeil", e:"😴", tip:"Des heures de coucher stables pour un sommeil qui recharge."},
-  {k:"agenda", n:"Agenda", e:"🗓️", tip:"Un agenda tenu, et vos projets personnels et professionnels avancent sereinement."},
-  {k:"budget", n:"Budget", e:"💰", tip:"Un œil sur ses dépenses, et l'esprit plus léger pour ses projets."},
-  {k:"physique", n:"Activité physique", e:"🏃", tip:"Marche, sport, yoga, arts martiaux, massage : ce qui vous fait du bien."},
-  {k:"nutrition", n:"Nutrition", e:"🥕", tip:"Produits locaux, bien mâcher, fruits et légumes crus ou vapeur. Le secret : manger détendu."},
-  {k:"affectif", n:"Équilibre affectif", e:"💞", tip:"Le yin et le yang en soi : délicatesse et accueil d'un côté, autorité bienveillante de l'autre."},
-  {k:"artistique", n:"Expression & régénération", e:"🎨", tip:"Sieste, balade, jardinage, bricolage, création, fêtes."}
+  {k:"respiration", n:"Respiration", e:"🌬️", tip:"Une respiration profonde et consciente, comme la respiration Ujjayi dans les moments de tension."},
+  {k:"sommeil", n:"Sommeil", e:"😴", tip:"Un sommeil régulier et récupérateur."},
+  {k:"agenda", n:"Agenda", e:"🗓️", tip:"Un agenda, numérique ou papier, pour suivre vos projets personnels et professionnels."},
+  {k:"budget", n:"Budget", e:"💰", tip:"Suivre ses recettes et ses dépenses\u00a0: l'esprit plus léger pour ses projets."},
+  {k:"physique", n:"Activité physique", e:"🏃", tip:"Une activité adaptée\u00a0: marche, sport, étirements, yoga, arts martiaux."},
+  {k:"nutrition", n:"Nutrition", e:"🥕", tip:"Bien mâcher, boire de l'eau régulièrement, privilégier les fruits et légumes crus ou légèrement cuits."},
+  {k:"affectif", n:"Équilibre affectif", e:"💞", tip:"Le féminin et le masculin en soi\u00a0: accueillir ce qui est, et agir pour l'améliorer."},
+  {k:"artistique", n:"Expression & régénération", e:"🎨", tip:"Sieste, balade, massage, jardinage, bricolage, sourires, fêtes, création artistique."}
 ];
 
 const THEMES = [
@@ -1453,7 +1453,7 @@ const ACTEURS=[
 const DEGRES=[{t:'👀 Suivre',d:"Rester informé : newsletters et réseaux sociaux."},{t:'🙋 Participer',d:"Donner son avis, contribuer aux projets."},{t:'🎤 Animer',d:"Sonder, inviter, faire vivre des échanges, physiques et numériques."},{t:'🧭 Devenir médiateur',d:"Redonner le pouvoir à chacun, sur une thématique ou un territoire."}];
 const MISSIONS=[
   {t:'Repérer', d:"<b>Qui agit autour de vous ?</b> Voisins, assos, entreprises, élus : chacun est une <b>pièce du puzzle</b>."},
-  {t:'Écouter', d:"<b>Sonder</b> : voit-on que nos problèmes viennent de l'<b>organisation de notre société</b> ? Les embouteillages, la cantine, le budget de la commune… Puis poser <b>LA question</b> : envie d'une meilleure organisation ? La réponse est souvent un <b>grand oui</b>."},
+  {t:'Écouter', d:"<b>Sonder</b> : voit-on que nos problèmes viennent de l'<b>organisation de notre société</b> ? Les embouteillages, la cantine, le budget de la commune… Puis poser <b>LA question</b> : « Souhaiteriez-vous qu'une meilleure organisation soit mise en place ? » La réponse est souvent un <b>grand oui</b>."},
   {t:'Inviter', d:"Dire simplement qu'<b>un réseau existe</b> (<b>geomediation.fr</b>) : on y met ses <b>talents en lumière</b> et on trouve vite des <b>réponses à ses besoins</b>."},
   {t:'Co-créer & relier', d:"Chacun construit sa <b>feuille de route</b>, et on les relie au fil des <b>va-et-vient</b> : chaque avancée nourrit les autres."}];
 
@@ -1792,7 +1792,7 @@ const DREAMS = [
      fields:[{k:'preparer', type:'toggle', label:"J'aimerais <b>participer à l'organisation d'échanges</b> avec les acteurs de mon territoire"},
              {k:'mediateur', type:'toggle', label:"Devenir <b>médiateur</b> m'intéresse"}]}
   ]},
-  {k:'pensee', e:'🧠', cat:'Personnel', defi:"Choisissez un domaine, puis testez pendant 7 jours l'action suggérée au niveau 2.", pick:"Mon organisation personnelle", sub:"Mon état d'esprit, ma santé, mon temps, mon budget", dream:"mieux comprendre le lien entre <b>tout ce que vous vivez</b> et <b>votre état d'esprit</b>", t:"Mon organisation personnelle", levels:[
+  {k:'pensee', e:'🧠', cat:'Personnel', defi:"Choisissez un domaine, et testez la piste suggérée au niveau 2, à votre rythme.", pick:"Mon organisation personnelle", sub:"Mon état d'esprit, ma santé, mon temps, mon budget", dream:"mieux comprendre le lien entre <b>tout ce que vous vivez</b> et <b>votre état d'esprit</b>", t:"Mon organisation personnelle", levels:[
     {intro:"Et si vous appreniez à <b>lire les signaux</b> de votre corps\u00a0? Ils en disent long sur votre <b>état d'esprit</b>.",
      fields:[{k:'lien', type:'chips1', label:"Voyez-vous le lien entre votre façon de penser et ce que vous vivez\u00a0?", opts:['✨ Oui, clairement','🌿 En partie','🌱 Je le découvre']},
              {k:'soi', type:'chips', label:'De quoi aimeriez-vous prendre soin\u00a0?', opts:DOM_NAMES}]},
@@ -1807,13 +1807,13 @@ const DREAMS = [
      fields:[{k:'ecriture', type:'area', label:"✍️ Écrivez librement\u00a0: ce que vous voulez vivre, et pourquoi\u00a0? La société dont vous rêvez, et pourquoi\u00a0?", ph:"Sans chercher la perfection : écrivez, puis demandez-vous pourquoi…"}]}
   ]},
   {k:'maison', e:'🏡', cat:'Famille & proches', defi:"Posez LA question au prochain repas, et notez les idées de chacun.", pick:"Mon organisation familiale", sub:"Mon foyer : famille, couple, colocation", dream:"une <b>vie de famille</b> encore plus <b>harmonieuse</b>", t:"Mon organisation familiale", levels:[
-    L1({qui:'à vos proches', intro:"Des <b>repas</b>, des <b>tâches</b> et un <b>budget</b> bien partagés… et plus de <b>temps ensemble</b>. Et si vous posiez <b>LA question</b> au prochain repas\u00a0: «\u00a0Souhaiteriez-vous qu'une meilleure organisation soit mise en place\u00a0?\u00a0» Ensuite, chacun <b>propose ses idées</b>, et l'on retient celles qui font l'<b>unanimité</b>.",
+    L1({qui:'à vos proches', intro:"Des <b>repas</b>, des <b>tâches</b> et un <b>budget</b> bien partagés… et plus de <b>temps ensemble</b>. Et si vous posiez <b>LA question</b> au prochain repas\u00a0: «\u00a0Souhaiteriez-vous qu'une meilleure organisation soit mise en place\u00a0?\u00a0» Ensuite, chacun <b>propose ses idées</b>… et on les <b>vote</b> ensemble.",
         extra:[{k:'cercle', type:'chips', label:'Avec qui\u00a0?', opts:['En couple','En famille','En colocation']},
                {k:'sujets', type:'chips', label:'Sur quels sujets\u00a0?', opts:['Repas','Tâches du quotidien','Budget','Agenda','Loisirs','Vacances']}],
         labA:'Les idées à proposer', labR:'Ce que chacun peut apporter'}),
     L2('en famille', 'Une idée à mettre en place ensemble'),
     {intro:"🌱 Deux clés pour aller plus loin\u00a0:",
-     parts:[{h:"💬 Le cercle de parole", p:"Un souci, un projet\u00a0? On se réunit, chacun parle à son tour… et <b>tout le monde est écouté</b>."},
+     parts:[{h:"💬 Le cercle de parole", p:"Une difficulté, un projet\u00a0? On se réunit, chacun parle à son tour… et <b>tout le monde est écouté</b>."},
             {h:"🍎 Des règles qui ont du sens", p:"Sans conséquence, une règle tient mal. Une bêtise\u00a0? Au repas suivant\u00a0: <b>fruits et légumes</b>. Pas pour punir, mais pour <b>nourrir le corps et l'esprit</b>, retrouver sa <b>concentration</b> et apaiser sa <b>nervosité</b>."},
             {h:"🎉 On célèbre", p:"Quand <b>chacun va bien</b>, toute la famille <b>rayonne</b>. Et à chaque idée mise en place, on <b>célèbre</b> ensemble\u00a0!"},
             {link:['pensee',"🧠 Mon organisation personnelle →"]}],

@@ -2570,13 +2570,13 @@ function qa(ctx, dark){ const w=h('span',{class:'qa'+(dark?' dark':'')});
   return w; }
 function openSheet(tab, ctxOver){
   const old=$('sheetBg'); if(old) old.remove();
-  let t=tab||'obj'; const bg=h('div',{class:'sheet-bg', id:'sheetBg'}); const sh=h('div',{class:'sheet', role:'dialog', 'aria-modal':'true', 'aria-label':'Objectif ou question'});
+  let t=tab||'q'; const bg=h('div',{class:'sheet-bg', id:'sheetBg'}); const sh=h('div',{class:'sheet', role:'dialog', 'aria-modal':'true', 'aria-label':'Question ou objectif'});
   bg.onclick=e=>{ if(e.target===bg) bg.remove(); };
   const paint=()=>{ sh.innerHTML=''; const ctx=ctxOver||ctxLabel();
-    sh.appendChild(h('h3',null,'Un objectif, une question ?'));
+    sh.appendChild(h('h3',null,'Une question, un objectif ?'));
     sh.appendChild(h('p',null,`À propos de : <b>${ctx}</b>`));
     const tabs=h('div',{class:'tabs2'});
-    tabs.append(h('button',{class:t==='obj'?'on':'', onclick:()=>{ t='obj'; paint(); }},'🎯 Je note un objectif'), h('button',{class:t==='q'?'on':'', onclick:()=>{ t='q'; paint(); }},'💬 Je pose une question'));
+    tabs.append(h('button',{class:t==='q'?'on':'', onclick:()=>{ t='q'; paint(); }},'💬 Je pose une question'), h('button',{class:t==='obj'?'on':'', onclick:()=>{ t='obj'; paint(); }},'🎯 Je note un objectif'));
     sh.appendChild(tabs);
     sh.appendChild(h('p',null, t==='obj' ? "Il s'ajoute à <b>votre fiche</b>, rien que pour vous." : "Elle part au <b>médiateur</b>, qui vous répond."));
     const ta=h('textarea',{'aria-label': t==='obj'?'Mon objectif':'Ma question', placeholder: t==='obj'?'En une phrase, ce que je veux faire…':'Votre question ou votre remarque…'});
@@ -2604,7 +2604,7 @@ $('brandBtn').onclick=()=>{ state.tab='accueil'; go('home'); };
 document.addEventListener('focusin',e=>{ if(/^(TEXTAREA|INPUT)$/.test(e.target.tagName)&&!['range','checkbox'].includes(e.target.type)) document.body.classList.add('typing'); });
 document.addEventListener('focusout',()=>document.body.classList.remove('typing'));
 { const q=h('nav',{class:'qbar', 'aria-label':'À tout moment'});
-  q.append(h('button',{class:'qo', type:'button', onclick:()=>openSheet('obj')},'🎯 Objectif'), h('button',{class:'qq', type:'button', onclick:()=>openSheet('q')},'💬 Question'), h('button',{class:'qf', id:'qbF', type:'button', onclick:()=>navGo('recap')},'📇 Ma fiche'));
+  q.append(h('button',{class:'qq', type:'button', onclick:()=>openSheet('q')},'💬 Question'), h('button',{class:'qo', type:'button', onclick:()=>openSheet('obj')},'🎯 Objectif'), h('button',{class:'qf', id:'qbF', type:'button', onclick:()=>navGo('recap')},'📇 Ma fiche'));
   document.body.appendChild(q); window.fabTop=()=>{ const f=$('qbF'); if(f) f.classList.toggle('on', state.view==='recap'); }; fabTop(); }
 { const t=location.hash.slice(1); state.tab=TABS.some(x=>x[0]===t)?t:'accueil'; }
 if(location.hash==='#recap') state.view='recap';

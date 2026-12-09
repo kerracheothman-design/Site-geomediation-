@@ -1801,7 +1801,7 @@ const DREAMS = [
     {intro:"🌱 Trois clés pour aller plus loin\u00a0:",
      parts:[{h:"🌿 Le plaisir de prendre soin de soi", p:"Bien dormir, bien manger, bouger, rire\u00a0: chaque petit soin du corps <b>apaise aussi l'esprit</b>. Et notre psychologie se nourrit de notre <b>environnement</b>\u00a0: on prend soin des deux, en même temps."},
             {h:"⚖️ Le féminin et le masculin en soi", p:"Le féminin <b>accepte</b>\u00a0: tout est parfait, dans l'absolu. Le masculin <b>agit</b>\u00a0: tout est imparfait, dans le relatif. L'équilibre affectif naît de leur <b>dialogue</b>."},
-            {h:"🧭 Le coaching global", p:"Une <b>cheville fragile</b>\u00a0? Elle peut parler d'une <b>difficulté à ancrer ses projets</b> dans le réel. Le coaching global vous aide à faire ces liens, en complément d'un suivi médical."},
+            {h:"🧭 Le coaching global", p:"Une <b>cheville fragile</b>\u00a0? Elle peut parler d'une <b>difficulté à ancrer ses projets</b> dans le réel. Un <b>genou douloureux</b>\u00a0? D'une <b>difficulté à exprimer ses sentiments</b>. Le coaching global vous aide à faire ces liens, en complément d'un suivi médical."},
             {h:"🎓 Et ensuite\u00a0?", p:"Des <b>ateliers</b>, des <b>formations</b> ou un <b>accompagnement adapté</b> à votre situation\u00a0: un médiateur vous oriente."}],
      fields:[{k:'ecriture', type:'area', label:"✍️ Qui aimeriez-vous être\u00a0? Que voulez-vous vivre\u00a0? Dans quelle société\u00a0?"}]}
   ]},
@@ -2104,18 +2104,19 @@ function renderHome(){
     add(mp); }
   add(h('p',{class:'grp-h rv',id:'g-decouvrir'},`<span class="gt">💡 Découvrir<small>L'organisation de la société&nbsp;: enjeux et méthode</small></span>`));
   { const QS=[
-      ['🌱',"Comment <b>s'épanouir</b> dans un monde qui se cherche\u00a0?",'#agir-go'],
+      ['🌀',"Et si notre organisation façonnait notre <b>façon de penser</b>\u00a0?",'?',`<p>Une société mal organisée <b>façonne notre façon de penser</b>… et génère des <b>tensions</b>.</p><p>Ces tensions créent en chacun de nous un <b>déséquilibre affectif</b>, entre yin et yang… qui <b>entretient à son tour</b> celui de la société.</p><p>Pour sortir du cercle&nbsp;? Agir <b>sur les deux à la fois</b>&nbsp;: sur soi, et sur l'organisation.</p>`,["🧭 Découvrir l'auto-coaching →",()=>go('dream','pensee')]],
+      ['🦶',"Et si votre corps vous <b>parlait</b>\u00a0?",'?',`<p>Le corps est le <b>tableau de bord</b> de notre état d'esprit.</p><ul><li>🦶 Une douleur à la <b>cheville</b>&nbsp;? Elle peut traduire une difficulté à <b>ancrer ses projets dans le réel</b>.</li><li>🦵 Au <b>genou</b>&nbsp;? Une difficulté à <b>exprimer ses sentiments</b>, notamment affectifs.</li></ul><p>Le froid, une crème ou l'argile soulagent la douleur. Et si on cherchait aussi <b>ce qu'elle nous dit</b>&nbsp;?</p><p>C'est l'<b>auto-coaching</b>&nbsp;: une méthode <b>en autonomie</b>, et un <b>accompagnement</b> si vous le souhaitez, pour relier votre façon de penser à ce que vous vivez. <i>En complément d'un suivi médical.</i></p>`,["🧠 Commencer l'auto-coaching →",()=>go('dream','pensee')]],
       ['💶',"Comment <b>investir intelligemment</b>, dans l'intérêt de nos territoires\u00a0?",'f-enjeux'],
       ['🤝',"Comment <b>structurer les acteurs de la transition</b>, pour une gestion démocratique locale\u00a0?",'f-pros'],
       ['🔥',"Pourquoi, malgré <b>des solutions partout</b>, les <b>problèmes</b> persistent-ils\u00a0?",'f-enjeux'],
-      ['⚖️',"Pourquoi <b>aucun acteur</b> n'a-t-il la <b>légitimité</b> d'organiser la coopération\u00a0?",'%legitime'],
+      ['⚖️',"Pourquoi <b>aucun acteur</b> n'a-t-il la <b>légitimité</b> d'organiser la coopération\u00a0?",'?',`<p>Sur le terrain, chacun détient <b>une moitié de la réponse</b>&nbsp;:</p><ul><li>🧘 ceux qui prennent soin de <b>l'intérieur</b> (psychologie, bien-être) mesurent rarement l'impact de <b>l'organisation de la société</b>, et du déséquilibre affectif qu'elle suscite&nbsp;;</li><li>🏛️ ceux qui veulent <b>réorganiser la société</b> mesurent rarement les <b>responsabilités</b> qu'implique une telle ambition.</li></ul><p>Et si on réunissait les deux&nbsp;?</p>`],
       ['🔬',"Pourquoi parle-t-on si peu de la <b>science de la gestion des territoires</b>\u00a0?",'?',`<p>Parce que ses principes sont <b>trop compliqués à mettre en place</b>… sans&nbsp;:</p><ul><li>🧭 une manière d'aborder le sujet, co-construite pendant <b>une quinzaine d'années</b>&nbsp;;</li><li>🤝 un écosystème capable de les appréhender&nbsp;;</li><li>🗺️ un territoire favorable à cette dynamique.</li></ul>`],
       ['🛒',"Pourquoi consommons-nous de moins en moins <b>ce que nous produisons</b>\u00a0?",'%amenagement'],
       ['🗳️',"Comment avoir <b>son mot à dire</b> sur l'avenir de son territoire\u00a0?",'f-method']];
     const s=h('section',{class:'qs rv',id:'qs'}); s.appendChild(h('p',{class:'qs-t'},'Vous aussi, <b>vous vous posez ces questions&nbsp;?</b>'));
     const g=h('div',{class:'qs-g'});
-    QS.forEach(([e,q,t,ans],qi)=>{ const b=h('button',{class:'qs-q',type:'button',style:'--qc:'+GC[qi%GC.length]},`<i>${e}</i><span>${q}</span><em>${ans?'＋':'→'}</em>`);
-      if(ans){ const w=h('div',{class:'qs-w'}); const a=h('div',{class:'qs-a',hidden:''},ans); const l=h('a',{href:'#',class:'hl-more'},'📖 Lire le dossier →'); l.onclick=ev=>{ ev.preventDefault(); openDoc('legitime'); }; a.appendChild(l);
+    QS.forEach(([e,q,t,ans,more],qi)=>{ const b=h('button',{class:'qs-q',type:'button',style:'--qc:'+GC[qi%GC.length]},`<i>${e}</i><span>${q}</span><em>${ans?'＋':'→'}</em>`);
+      if(ans){ const w=h('div',{class:'qs-w'}); const a=h('div',{class:'qs-a',hidden:''},ans); const l=h('a',{href:'#',class:'hl-more'},more?more[0]:'📖 Lire le dossier →'); l.onclick=ev=>{ ev.preventDefault(); more?more[1]():openDoc('legitime'); }; a.appendChild(l);
         b.setAttribute('aria-expanded','false'); b.onclick=()=>{ const o=a.hidden; a.hidden=!o; b.setAttribute('aria-expanded',String(o)); b.querySelector('em').textContent=o?'－':'＋'; };
         w.append(b,a); g.appendChild(w); return; }
       b.onclick=()=>{ if(t[0]==='%'){ openDoc(t.slice(1)); return; } const el=$(t.replace('#','')); if(!el) return; if(t[0]!=='#') el.open=true; el.scrollIntoView({behavior:'smooth',block:'start'}); };

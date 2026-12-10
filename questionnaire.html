@@ -24,7 +24,7 @@ legend b{color:var(--clay)}
 .sc input{position:absolute;opacity:0;pointer-events:none}
 .sc label:has(input:checked){background:var(--forest);border-color:var(--forest);color:#fff}
 .sc label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-.why{margin-top:10px;clear:both}
+.why{margin-top:4px;clear:both}
 .why p{margin:0 0 4px;color:var(--clay);font-weight:800;font-size:14px}
 .why label{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;font-size:15px;cursor:pointer}
 .why input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--forest);flex:none}
@@ -46,6 +46,12 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold)}
 <input type="hidden" name="_next" id="nx" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div id="qs"></div>
+<h2>Votre profil</h2>
+<fieldset><legend>Votre région et votre thématique</legend><input type="text" name="Région" placeholder="Ex. Nouvelle-Aquitaine"><input type="text" name="Thématique" placeholder="Ex. santé, low-tech, finance éthique…"></fieldset>
+<fieldset><legend>Vos activités</legend><div class="why"><label><input type="checkbox" data-k="A1" value="Ateliers">Ateliers</label><label><input type="checkbox" data-k="A1" value="Accompagnement personnalisé">Accompagnement personnalisé</label><label><input type="checkbox" data-k="A1" value="Formations">Formations</label><label><input type="checkbox" data-k="A1" value="Conférences, événements">Conférences, événements</label></div><input type="hidden" name="Activités" id="hA1"><input type="text" name="Activités · précisions" placeholder="Autre, ou précisez vos activités…"></fieldset>
+<fieldset><legend>Vos publics</legend><div class="why"><label><input type="checkbox" data-k="A2" value="Particuliers, familles">Particuliers, familles</label><label><input type="checkbox" data-k="A2" value="Entreprises, associations">Entreprises, associations</label><label><input type="checkbox" data-k="A2" value="Filières, territoires">Filières, territoires</label><label><input type="checkbox" data-k="A2" value="Élus, collectivités">Élus, collectivités</label></div><input type="hidden" name="Publics" id="hA2"><input type="text" name="Publics · précisions" placeholder="Autre, précisez…"></fieldset>
+<fieldset><legend>Vous intervenez…</legend><div class="sc"><label><input type="radio" name="Format" value="En présentiel">En présentiel</label><label><input type="radio" name="Format" value="À distance">À distance</label><label><input type="radio" name="Format" value="Les deux">Les deux</label></div></fieldset>
+<fieldset><legend>Souhaitez-vous animer des échanges…</legend><div class="why"><label><input type="checkbox" data-k="A4" value="avec les acteurs de votre région ?">avec les acteurs de votre région ?</label><label><input type="checkbox" data-k="A4" value="avec les acteurs de la transition de votre région ?">avec les acteurs de la transition de votre région ?</label><label><input type="checkbox" data-k="A4" value="avec les acteurs de votre thématique ?">avec les acteurs de votre thématique ?</label><label><input type="checkbox" data-k="A4" value="Pas pour l'instant">Pas pour l'instant</label></div><input type="hidden" name="Animer des échanges" id="hA4"></fieldset>
 <fieldset><legend>Votre prénom <span style="font-weight:400">(facultatif)</span></legend><input type="text" name="Prénom" autocomplete="given-name"></fieldset>
 <button class="send" type="submit">📨 J'envoie mes réponses</button>
 <p class="note">🔒 Vos réponses sont envoyées uniquement à Othman Kerrache, pour la Géomédiation.</p>
@@ -70,6 +76,6 @@ S.forEach(([t,qs])=>{const h=document.createElement('h2');h.textContent=t;root.a
   x+=`<textarea name="${k} · en quelques mots" rows="3" placeholder="${ph||(why?'Autre, précisez… (facultatif)':'Écrivez librement…')}"></textarea>`;
   f.innerHTML=x;root.appendChild(f);});});
 document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
-document.getElementById('f').addEventListener('submit',()=>{document.querySelectorAll('input[id^=hQ]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});});
+document.getElementById('f').addEventListener('submit',()=>{document.querySelectorAll('input[type=hidden][id^=h]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});});
 if(location.hash==='#merci'){document.getElementById('f').style.display='none';document.querySelector('.intro').style.display='none';}
 </script></body></html>

@@ -160,7 +160,7 @@ p,li,small,.qs-q span,.dir-ds,.md-c small,.porte-fiche small,figcaption{text-wra
 .evb span,.btn span{text-wrap:balance;}
 .thw{display:block;width:100%;max-width:420px;margin:4px auto 0;}
 .thw-c{font:800 15.5px var(--display);fill:#F6F1E7;}
-.thw-t{font:800 12.5px var(--body);fill:#fff;}
+.thw-t{font:800 11px var(--body);fill:#fff;}
 .thw-n{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center;}
 .thw-n:hover,.thw-n:focus{transform:scale(1.07);outline:none;}
 .thw-l{text-align:center;font:500 14px/1.45 var(--body);color:var(--ink-soft);margin:2px auto 12px;max-width:440px;}
@@ -1243,12 +1243,16 @@ const INDIV_DOMAINS = [
 ];
 
 const THEMES = [
-  {k:"eco", e:"🏗️", n:"Économie & aménagement", d:"Activités, finance, mobilité, urbanisme.", lieu:"Métropole", ld:"Coordination de l'économie, de l'aménagement et des initiatives locales."},
-  {k:"vie", e:"🏠", n:"Logement, emploi & services", d:"Un logement proche de son activité, un emploi qui a du sens, un accompagnement pour chacun.", lieu:"Cité municipale", ld:"Guichet unique : orientation et accompagnement global de chaque citoyen."},
-  {k:"culture", e:"🎭", n:"Culture, sport & éducation", d:"Art, sport, éducation, projets multi-acteurs.", lieu:"Hôtel de Région", ld:"Culture, sport, art, tiers-lieux et événements qui rassemblent les acteurs."},
-  {k:"sante", e:"🩺", n:"Santé & cohésion sociale", d:"Santé, prévention, justice, médiation, réinsertion.", lieu:"Hôtel du Département", ld:"Santé, justice, prévention, médiation, réinsertion."},
-  {k:"envt", e:"🌿", n:"Environnement & alimentation", d:"Écologie, low-tech, tiers-lieux, agriculture, circuits courts, résilience.", lieu:"Préfecture", ld:"Écologie, agriculture, circuits courts, agroforesterie, résilience."},
-  {k:"num", e:"💻", n:"Numérique & IA", d:"Outils numériques, intelligence artificielle, données : au service de la coopération."}
+  {k:"sante", e:"🩺", n:"Santé & bien-être", d:"Santé, prévention, bien-être, médiation.", lieu:"Hôtel du Département", ld:"Santé, justice, prévention, médiation, réinsertion."},
+  {k:"educ", e:"🎓", n:"Éducation, sciences & pédagogie", d:"Apprendre, transmettre, chercher ensemble."},
+  {k:"culture", e:"🎭", n:"Culture & tiers-lieux", d:"Art, sport, lieux partagés, événements.", lieu:"Hôtel de Région", ld:"Culture, sport, art, tiers-lieux et événements qui rassemblent les acteurs."},
+  {k:"social", e:"🤝", n:"Social & entraide", d:"Logement, emploi, solidarité, accompagnement.", lieu:"Cité municipale", ld:"Guichet unique : orientation et accompagnement global de chaque citoyen."},
+  {k:"gouv", e:"🗳️", n:"Intelligence collective & gouvernance", d:"Démocratie, décisions partagées, coopération."},
+  {k:"eco", e:"💶", n:"Finance, économie & industrie", d:"Économie locale, finance éthique, industrie, aménagement.", lieu:"Métropole", ld:"Coordination de l'économie, de l'aménagement et des initiatives locales."},
+  {k:"circ", e:"🧺", n:"Circuits courts, artisanat & agriculture", d:"Produire et consommer local."},
+  {k:"envt", e:"🌿", n:"Écosystèmes, énergies & déchets", d:"Biodiversité, énergie, eau, déchets.", lieu:"Préfecture", ld:"Écologie, agriculture, circuits courts, agroforesterie, résilience."},
+  {k:"lowtech", e:"🔧", n:"Low-tech & habitat écolo", d:"Des solutions simples, durables et réparables."},
+  {k:"num", e:"💻", n:"IA & numérique", d:"Outils numériques, intelligence artificielle, données."}
 ];
 
 function ringsSVG(){
@@ -1513,20 +1517,20 @@ const COLLAB_GROUPS = [
     ["Othman Kerrache","Coaching global : psycho-physique, relationnel et affectif",{org:"Géomédiation", d:"Comprendre le lien entre la manière dont on pense et ce qui se passe dans notre existence : le corps, les relations, la vie affective.", pour:"Particuliers, couples, familles", l:[LK('✉️ Écrire','mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Coaching global')),LK('▶️ YouTube','https://www.youtube.com/channel/UClxKbqqtclI_XgT6mPbiZLA')]}],
     ["Stéphanie Wünsche","Équilibre psycho-corporel et pratiques d'harmonisation",{org:"Psychothérapeute, professeure de yoga", d:"Retrouver l'équilibre du corps et de l'esprit, seul ou en groupe.", pour:"Particuliers, groupes", l:[LK('in LinkedIn','https://fr.linkedin.com/in/st%C3%A9phanie-st%C3%A9phanie-w%C3%BCnsche-b0415040'),LK('▶ YouTube','https://www.youtube.com/channel/UCNAYZ6O8Y2STh0bhWjCMhow')]}],
     ["Fanny Walter","Bien-être et qualité de vie, réseau BNB (Bonheur National Brut)",{org:"Ambassadrice du Bonheur National Brut", d:"Mesurer la richesse par le bonheur : conférences, formations, et accompagnement de communes.", pour:"Communes, entrepreneurs, particuliers", l:[LK('🌐 Site','https://fannywalter.com/'),LK('▶ Conférence','https://www.youtube.com/watch?v=gUGC_iMrcXk')]}]]}];
-const TH_TR={eco:['Économie locale','Finance éthique & subventions','Communication','Mobilité','Urbanisme'],vie:['Logement','Emploi & formation','Services publics','Accompagnement social','Gouvernance & démocratie'],culture:['Culture','Sport','Éducation'],sante:['Santé & prévention','Médiation & justice','Solidarité','Bien-être'],envt:['Écologie','Low-tech','Tiers-lieux','Alimentation','Agriculture','Énergie','Eau','Biodiversité','Déchets'],num:['Outils numériques','Intelligence artificielle','Données & plateformes','Open source']};
-const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F',num:'#2A7A80'};
+const TH_TR={sante:['Santé & prévention','Bien-être','Médiation & justice'],educ:['Éducation','Sciences','Pédagogie'],culture:['Culture','Sport','Tiers-lieux'],social:['Logement','Emploi & formation','Solidarité','Accompagnement social'],gouv:['Démocratie','Gouvernance','Services publics'],eco:['Économie locale','Finance éthique','Industrie','Mobilité','Urbanisme'],circ:['Circuits courts','Artisanat','Agriculture','Alimentation'],envt:['Biodiversité','Énergie','Eau','Déchets'],lowtech:['Low-tech','Habitat écologique'],num:['Intelligence artificielle','Outils numériques','Données & open source']};
+const TH_COL={sante:'#B5485D',educ:'#B04A78',culture:'#7A4E8C',social:'#C0612F',gouv:'#2F5E8E',eco:'#8F6312',circ:'#5F7F22',envt:'#3E7D4F',lowtech:'#4F7465',num:'#2A7A80'};
 const thMail=(x,t)=>`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+x+(t?' ('+t+')':''))}`;
-const TH_LB={eco:['Économie &','aménagement'],vie:['Logement, emploi','& services'],culture:['Culture, sport','& éducation'],sante:['Santé &','cohésion sociale'],envt:['Environnement','& alimentation'],num:['Numérique','& IA']};
-const thWheel=()=>{ const C=200,R=136,n=THEMES.length; const P=THEMES.map((t,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [t,C+R*Math.cos(a),C+R*Math.sin(a)]; });
-  return `<svg class="thw" viewBox="0 0 400 400" role="img" aria-label="L'organisation de la société au centre, reliée aux 6 grandes thématiques">
+const TH_LB={sante:['Santé &','bien-être'],educ:['Éducation','& sciences'],culture:['Culture &','tiers-lieux'],social:['Social &','entraide'],gouv:['Intelligence','collective'],eco:['Finance','& économie'],circ:['Circuits','courts'],envt:['Écosystèmes','& énergies'],lowtech:['Low-tech','& habitat'],num:['IA &','numérique']};
+const thWheel=()=>{ const C=230,R=168,n=THEMES.length; const P=THEMES.map((t,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [t,C+R*Math.cos(a),C+R*Math.sin(a)]; });
+  return `<svg class="thw" viewBox="0 0 460 460" role="img" aria-label="L'organisation de la société au centre, reliée aux 10 thématiques">
   <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#D4A82A" stroke-width="2" stroke-dasharray="5 6"/>
   ${P.map(([t,x,y])=>`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${TH_COL[t.k]}" stroke-width="3" opacity=".55"/>`).join('')}
   <circle cx="${C}" cy="${C}" r="66" fill="#2F4A3B"/><circle cx="${C}" cy="${C}" r="58" fill="none" stroke="#D4A82A" stroke-width="2"/>
   <text x="${C}" y="${C-16}" text-anchor="middle" font-size="22">🧭</text><text x="${C}" y="${C+8}" text-anchor="middle" class="thw-c">L'organisation</text><text x="${C}" y="${C+26}" text-anchor="middle" class="thw-c">de la société</text>
-  ${P.map(([t,x,y])=>`<g class="thw-n" data-thk="${t.k}" tabindex="0" role="button" aria-label="${t.n}"><circle cx="${x}" cy="${y}" r="60" fill="${TH_COL[t.k]}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y-16}" text-anchor="middle" font-size="22">${t.e}</text><text x="${x}" y="${y+8}" text-anchor="middle" class="thw-t">${TH_LB[t.k][0]}</text><text x="${x}" y="${y+24}" text-anchor="middle" class="thw-t">${TH_LB[t.k][1]}</text></g>`).join('')}
+  ${P.map(([t,x,y])=>`<g class="thw-n" data-thk="${t.k}" tabindex="0" role="button" aria-label="${t.n}"><circle cx="${x}" cy="${y}" r="47" fill="${TH_COL[t.k]}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y-12}" text-anchor="middle" font-size="18">${t.e}</text><text x="${x}" y="${y+7}" text-anchor="middle" class="thw-t">${TH_LB[t.k][0]}</text><text x="${x}" y="${y+20}" text-anchor="middle" class="thw-t">${TH_LB[t.k][1]}</text></g>`).join('')}
   </svg><p class="thw-l">Au centre, <b>l'organisation de la société</b>&nbsp;: elle relie toutes les thématiques. Touchez une thématique pour la découvrir.</p>`; };
 const thMap=()=>`${thWheel()}<div class="thm">${THEMES.map(t=>`<div class="thm-c" id="thm-${t.k}" style="--gc:${TH_COL[t.k]||'#1F3329'}"><a class="thm-h" href="${thMail(t.n)}"><span>${t.e}</span><b>${t.n}</b></a><div class="thm-l">${(TH_TR[t.k]||[]).map(x=>`<a href="${thMail(x,t.n)}">${x}</a>`).join('')}</div></div>`).join('')}</div>
-<div class="thm-x"><p>🌐 <b>Chaque acteur a une vision globale, transversale.</b> Ici, on entre simplement par une thématique.</p><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
+<div class="thm-x"><p>🧰 <b>Des compétences transversales</b>, au service de toutes les thématiques&nbsp;: communication, juridique, appels d'offres, subventions…</p><p>🌐 <b>Chaque acteur a une vision globale, transversale.</b> Ici, on entre simplement par une thématique.</p><p>📍 <b>Dans chaque territoire</b> (commune, intercommunalité, département, région), chaque thématique a son médiateur… et les médiateurs se coordonnent entre eux.</p></div>`;
 const thLinks=()=>THEMES.map(t=>`<a href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+t.n)}">${t.e} ${t.n}</a>`).join('');
 const MEDIATEURS = [
   ["Bordeaux & Nouvelle-Aquitaine","Othman Kerrache","Géomédiation","https://geomediation.fr"],
@@ -1640,8 +1644,9 @@ const AUD=[
  ['🏛️','Un élu, une collectivité',"Associer habitants et acteurs <b>dès le départ</b> : moins de blocages, et un <b>plan de développement territorial</b> approuvé et évalué par les citoyens.",[['🧭 Le plan régional','%region'],['💼 Nos accompagnements','#f-offres'],['🗣️ Le kit débat','%debat']]],
  ['🔬','Un scientifique',"Analyser, évaluer et <b>éclairer les décisions</b> par la connaissance.",[['📊 Le comparatif des méthodes','%comparatif'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]],
  ['📣','Un média',"Informer, raconter et <b>faire connaître les solutions</b> qui marchent.",[['🎙️ Interviews et reportages','#f-soon'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]]];
-const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Guadeloupe',null,'om'],['Martinique',null,'om'],['Mayotte',null,'om'],['La Réunion',/Réunion/,'om'],['Belgique',/Belgique/,'ex'],['Suisse',/Suisse/,'ex'],['Autre pays',null,'ex']];
-const TH_PRO={eco:[0,4],vie:[5,1],culture:[6,2],sante:[7,5],envt:[4],num:[3]};
+const OTHER=r=>/^(Autre pays|Autre territoire francophone|Hors territoire francophone)$/.test(r||'');
+const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Guadeloupe',null,'om'],['Martinique',null,'om'],['Mayotte',null,'om'],['La Réunion',/Réunion/,'om'],['Belgique',/Belgique/,'ex'],['Suisse',/Suisse/,'ex'],['Québec',/Québec/,'ex'],['Autre territoire francophone',null,'ex'],['Hors territoire francophone',null,'ex']];
+const TH_PRO={sante:[7,5],educ:[0,2],culture:[6,2],social:[5,1],gouv:[2,1],eco:[4],circ:[4],envt:[4],lowtech:[4],num:[3]};
 function proGo(gi){ openPros('pro'); setTimeout(()=>{ const c=document.querySelector('#f-pros .dir-chip[data-g="'+gi+'"]'); if(c) c.click(); },800); }
 const ROLES=[['suivre','👀','Suivre','Les infos'],['participer','🙋','Participer','Aux échanges'],['animer','🧭','Animer','Les échanges']];
 function agirNode(){
@@ -1649,8 +1654,8 @@ function agirNode(){
   const paint=()=>{ const A=state.agir||(state.agir={});
     const rg=REGS.find(x=>x[0]===A.reg); const meds=rg&&rg[1]?MEDIATEURS.filter(m=>rg[1].test(m[0])):[];
     const th=THEMES.find(t=>t.k===A.th); const ro=ROLES.find(r=>r[0]===A.role);
-    const ok=A.reg&&th&&ro; const lieu=A.reg==='Autre pays'?(A.pays||'Autre pays'):A.reg; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${lieu}`:'';
-    w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${[['France',undefined],['Outre-mer','om'],['Ailleurs','ex']].map(([g,c])=>`<optgroup label="${g}">${REGS.filter(x=>x[2]===c).map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select>${A.reg==='Autre pays'?`<input class="ag-sel ag-pays" type="text" placeholder="Précisez le pays" value="${(A.pays||'').replace(/"/g,'&quot;')}">`:''}</div>
+    const ok=A.reg&&th&&ro; const lieu=OTHER(A.reg)?(A.pays||A.reg):A.reg; const subj=ok?`${ro[2]} · ${th.n}${A.sub?' ('+A.sub+')':''} · ${lieu}`:'';
+    w.innerHTML=`<div class="ag-s"><p class="ag-q"><i>1</i>Mon territoire</p><select class="ag-sel" aria-label="Ma région"><option value="">Ma région…</option>${[['France',undefined],['Outre-mer','om'],['Francophonie et ailleurs','ex']].map(([g,c])=>`<optgroup label="${g}">${REGS.filter(x=>x[2]===c).map(([r])=>`<option${A.reg===r?' selected':''}>${r}</option>`).join('')}</optgroup>`).join('')}</select>${OTHER(A.reg)?`<input class="ag-sel ag-pays" type="text" placeholder="Précisez le pays ou le territoire" value="${(A.pays||'').replace(/"/g,'&quot;')}">`:''}</div>
     <div class="ag-s"><p class="ag-q"><i>2</i>Ma thématique</p><div class="ag-ch">${THEMES.map(t=>`<button type="button" class="ag-c${A.th===t.k?' on':''}" data-th="${t.k}" style="--gc:${TH_COL[t.k]}">${t.e} ${t.n}</button>`).join('')}</div>${th?`<div class="ag-ch ag-sub">${(TH_TR[th.k]||[]).map(x=>`<button type="button" class="ag-c sm${A.sub===x?' on':''}" data-sub="${x}" style="--gc:${TH_COL[th.k]}">${x}</button>`).join('')}</div><div class="ag-pros"><p>👥 <b>Les pros de cette thématique</b>&nbsp;:</p>${(TH_PRO[th.k]||[]).map(gi=>{ const g=COLLAB_GROUPS[gi]; return g?`<button type="button" class="ag-pg" data-pg="${gi}" style="--gc:${gcol(gi)}"><b>${g.e} ${g.label}</b><small>${g.m.map(m=>m[0]).join(', ')}</small></button>`:''; }).join('')}</div>`:''}</div>
     <div class="ag-s"><p class="ag-q"><i>3</i>Je souhaite</p><div class="ag-r">${ROLES.map(([k,e,n,d])=>`<button type="button" class="ag-ro${A.role===k?' on':''}" data-ro="${k}"><span>${e}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>
     ${ok?`<div class="ag-ok"><p>${meds.length?`Votre médiateur&nbsp;: <b>${meds.map(m=>m[1]).join(', ')}</b>`:A.role==='animer'?`Et si vous étiez le premier médiateur de votre région&nbsp;?`:`Un médiateur vous répond personnellement.`}</p><a class="ag-go" href="mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(subj)}">✉️ C'est parti</a></div>`:''}`;
@@ -2376,7 +2381,7 @@ const CONTACT_FIELDS=[['nom','Prénom et nom'],['structure','Structure ou rôle'
 function recapItems(){
   const it=[]; const push=(g,t)=>it.push({id:g+'|'+t,g,t});
   const C=state.contact||{}; CONTACT_FIELDS.forEach(([k,l])=>{ const v=(C[k]||'').trim(); if(v) push('👤 Mes coordonnées', l+' : '+v); });
-  { const AG=state.agir||{}; const th=THEMES.find(t=>t.k===AG.th); const ro=ROLES.find(r=>r[0]===AG.role); const l=AG.reg==='Autre pays'?(AG.pays||'Autre pays'):AG.reg;
+  { const AG=state.agir||{}; const th=THEMES.find(t=>t.k===AG.th); const ro=ROLES.find(r=>r[0]===AG.role); const l=OTHER(AG.reg)?(AG.pays||AG.reg):AG.reg;
     if(l) push('🗺️ Mon profil','Mon territoire : '+l); if(th) push('🗺️ Mon profil','Ma thématique : '+th.n+(AG.sub?' ('+AG.sub+')':'')); if(ro) push('🗺️ Mon profil','Je souhaite : '+ro[2]); }
   if(state.depart) push('🧭 Mon point de départ', state.depart);
   (state.qs||[]).forEach(q=>push('💬 Mes questions', q.t));
@@ -2461,7 +2466,7 @@ function renderRecap(){
   state.sendTo = state.sendTo||'med';
   const AG=state.agir||{}; const th=THEMES.find(t=>t.k===AG.th); const ro=ROLES.find(r=>r[0]===AG.role);
   const rg=REGS.find(x=>x[0]===AG.reg); const meds=rg&&rg[1]?MEDIATEURS.filter(m=>rg[1].test(m[0])):[];
-  const lieu=AG.reg==='Autre pays'?(AG.pays||'Autre pays'):AG.reg;
+  const lieu=OTHER(AG.reg)?(AG.pays||AG.reg):AG.reg;
   const T=state.test||{}, EC=(state.a.idees||{}).evalCol||{};
   const hasInd=SPHERES.some(x=>T[x.k]), hasCol=CYCLE.some(c=>EC[c.k]);
   const objs=state.objs||[]; const dObjs=DREAMS.filter(d=>(state.a[d.k]||{}).obj);

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Où en sommes-nous, ensemble ? · Géomédiation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/bricolage.woff') format('woff');font-weight:500 800;font-display:swap}
+@font-face{font-family:'Figtree';src:url('fonts/figtree.woff') format('woff');font-weight:300 900;font-display:swap}
+:root{--forest:#2F4A3B;--dark:#1F3329;--gold:#D4A82A;--clay:#B5603F;--cream:#F6F1E7;--line:#E3DAC6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font:16px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+header{background:linear-gradient(135deg,var(--forest),var(--dark));color:var(--cream);border-radius:22px;padding:22px 20px}
+header small{display:block;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+h1{font:800 28px/1.15 'Bricolage Grotesque',sans-serif;margin:8px 0 6px;color:#fff}
+header p{margin:0;opacity:.9}
+.intro{margin:16px 4px}
+h2{font:800 20px 'Bricolage Grotesque',sans-serif;color:var(--forest);margin:26px 4px 10px;border-bottom:3px solid var(--gold);padding-bottom:4px}
+fieldset{border:0;border-left:5px solid var(--gold);background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(31,51,41,.06)}
+legend{float:left;width:100%;font-weight:800;margin-bottom:8px;padding:0}
+legend b{color:var(--clay)}
+.sc{display:flex;flex-wrap:wrap;gap:6px;clear:both}
+.sc label{flex:1 1 auto;text-align:center;border:2px solid var(--line);border-radius:999px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
+.sc input{position:absolute;opacity:0;pointer-events:none}
+.sc label:has(input:checked){background:var(--forest);border-color:var(--forest);color:#fff}
+.sc label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.why{margin-top:10px;clear:both}
+.why p{margin:0 0 4px;color:var(--clay);font-weight:800;font-size:14px}
+.why label{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;font-size:15px;cursor:pointer}
+.why input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:15px Figtree,sans-serif;margin-top:6px;background:#FFFDF8}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold)}
+.send{display:block;width:100%;margin:18px 0 8px;border:0;border-radius:999px;padding:15px;background:var(--clay);color:#fff;font:800 17px Figtree,sans-serif;cursor:pointer}
+.note{font-size:13px;color:#5B6660;text-align:center}
+.merci{display:none;background:#fff;border-radius:18px;padding:24px;text-align:center;margin-top:16px;border:2px solid var(--gold)}
+:target.merci{display:block}
+.merci b{font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--forest);display:block;margin-bottom:6px}
+.merci a{color:var(--clay);font-weight:800}
+</style></head><body><div class="wrap">
+<header><small>Questionnaire · Géomédiation</small><h1>Où en sommes-nous, ensemble&nbsp;?</h1><p>Quelques questions pour mieux comprendre ce qui nous relie… et ce qui nous freine.</p></header>
+<div class="merci" id="merci"><b>Merci&nbsp;! 🙏</b>Vos réponses sont bien envoyées. Elles aident à rendre la démarche plus claire… et plus utile à tous.<br><br><a href="./">Retour sur geomediation.fr →</a></div>
+<p class="intro">Une dizaine de minutes. Il n'y a <b>ni bonne ni mauvaise réponse</b>&nbsp;: vos réponses sincères, même critiques, sont ce qui aide le plus. Cochez ce qui vous correspond, et précisez si vous le souhaitez.</p>
+<form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
+<input type="hidden" name="_subject" value="Questionnaire collaborateurs : nouvelle réponse">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" id="nx" value="">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div id="qs"></div>
+<fieldset><legend>Votre prénom <span style="font-weight:400">(facultatif)</span></legend><input type="text" name="Prénom" autocomplete="given-name"></fieldset>
+<button class="send" type="submit">📨 J'envoie mes réponses</button>
+<p class="note">🔒 Vos réponses sont envoyées uniquement à Othman Kerrache, pour la Géomédiation.</p>
+</form>
+</div>
+<script>
+const SC=["Pas du tout","Un peu","Moyennement","Beaucoup","Totalement"], YN=["Oui","Non","Je ne sais pas"];
+const S=[
+["La pensée et l'existence",[
+ ["Selon vous, notre façon de penser influence-t-elle ce qui se passe dans notre existence ?",SC,"Pourquoi ?",["Nos pensées guident nos choix, donc notre vie","Le stress et les émotions se ressentent dans le corps","Ce qu'on croit possible le devient plus facilement","Les circonstances comptent davantage que nos pensées","Je n'y avais jamais vraiment réfléchi"]],
+ ["Avez-vous déjà fait le lien entre une douleur du corps et un état d'esprit ?",["Oui","Non","Je n'y avais jamais pensé"],"Pourquoi ? Un exemple ?",["J'ai déjà observé ce lien sur moi","Je ne crois pas vraiment à ce lien","Je n'y avais jamais prêté attention","Je préfère m'en remettre aux soins médicaux"]],
+ ["Pour vous, qu'est-ce que l'équilibre affectif ? Comment l'atteindre ?",null,"Plusieurs réponses possibles :",["Être en paix avec soi-même","Équilibrer l'accueil et l'action","Vivre des relations apaisées","Savoir exprimer ses sentiments","Je ne sais pas vraiment"]],
+ ["Le féminin, énergie d'acceptation (« tout est parfait, dans l'absolu »), et le masculin, énergie d'action (« tout est imparfait, dans le relatif »)… Cette lecture vous parle-t-elle ?",SC,"Pourquoi ?",["Cela m'aide à mieux me comprendre","Cela éclaire mes relations","C'est intéressant, mais encore abstrait pour moi","Je ne vois pas le lien avec mon quotidien"]]]],
+["L'organisation de la société",[
+ ["Tous nos problèmes, individuels et collectifs, viennent-ils de l'organisation de notre société ?",SC,"Pourquoi ?",["Tout est lié : les mêmes causes reviennent partout","Une bonne organisation limiterait la plupart des problèmes","Certains problèmes viennent surtout des individus","C'est trop global pour que je me prononce"]],
+ ["Une société mal organisée entretient-elle notre déséquilibre affectif… et ce déséquilibre entretient-il, à son tour, celui de la société ?",SC,"Pourquoi ?",["Je le vis au quotidien","Je l'observe autour de moi","Le lien me semble encore flou","Je ne vois pas ce lien"]],
+ ["Souhaiteriez-vous qu'une meilleure organisation soit mise en place ?",YN],
+ ["Et selon vous, les autres le souhaitent-ils aussi ?",["Oui, la plupart","Quelques-uns","Très peu","Je ne sais pas"],"Pourquoi ?",["Ils me l'ont déjà dit","Je n'en ai jamais parlé avec eux","Ils me semblent résignés","Ils me semblent indifférents"]]]],
+["Passer à l'action",[
+ ["Avez-vous déjà posé LA question autour de vous : « Souhaiteriez-vous qu'une meilleure organisation soit mise en place ? »",["Oui","Pas encore"],"Si pas encore, qu'est-ce qui vous retient ?",["Je ne sais pas comment l'amener","Je crains le regard des autres","Je pense qu'on me dira non","Je ne me sens pas légitime","Je n'en ai pas encore eu l'occasion"]],
+ ["Avez-vous déjà posé une question au médiateur sur le lien entre votre façon de penser et ce que vous vivez ?",["Oui","Pas encore"],"Si pas encore, qu'est-ce qui vous retient ?",["Je ne savais pas que c'était possible","Je préfère chercher par moi-même","C'est un sujet trop intime","Je ne vois pas quoi demander","Je manque de temps"]],
+ ["Seriez-vous prêt à enregistrer une vidéo d'une minute pour soutenir une concertation régionale animée par des médiateurs indépendants et neutres ?",["Oui","Oui, avec un peu d'aide","Pas encore"],"Si pas encore, qu'est-ce qui vous retient ?",["Je ne suis pas à l'aise devant une caméra","Je ne sais pas quoi dire","Je crains d'être jugé","Je ne vois pas encore son utilité","Je préférerais un témoignage écrit","Je manque de temps"]],
+ ["Qu'est-ce qui vous aiderait à approfondir ces sujets ?",null,"Plusieurs choix possibles :",["Un atelier","Un accompagnement","Une vidéo","Un document","Un échange avec le médiateur"]],
+ ["Une question, une remarque, une critique ?",null,null,null]]]];
+const root=document.getElementById('qs');let n=0;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+S.forEach(([t,qs])=>{const h=document.createElement('h2');h.textContent=t;root.appendChild(h);
+ qs.forEach(([q,sc,wl,why])=>{n++;const k='Q'+String(n).padStart(2,'0');const f=document.createElement('fieldset');let x=`<legend><b>${n}.</b> ${esc(q)}</legend>`;
+  if(sc) x+=`<div class="sc">`+sc.map(o=>`<label><input type="radio" name="${k} · réponse" value="${esc(o)}">${esc(o)}</label>`).join('')+`</div>`;
+  if(why) x+=`<div class="why"><p>${esc(wl)}</p>`+why.map(o=>`<label><input type="checkbox" data-k="${k}" value="${esc(o)}">${esc(o)}</label>`).join('')+`</div>`;
+  if(why) x+=`<input type="hidden" name="${k} · pourquoi" id="h${k}">`;
+  x+=`<textarea name="${k} · en quelques mots" rows="${why?2:3}" placeholder="${why?'Autre, précisez… (facultatif)':'Écrivez librement…'}"></textarea>`;
+  f.innerHTML=x;root.appendChild(f);});});
+document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
+document.getElementById('f').addEventListener('submit',()=>{document.querySelectorAll('input[id^=hQ]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});});
+if(location.hash==='#merci'){document.getElementById('f').style.display='none';document.querySelector('.intro').style.display='none';}
+</script></body></html>

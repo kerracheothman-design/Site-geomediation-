@@ -43,6 +43,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold)}
 <form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
 <input type="hidden" name="_subject" value="Questionnaire collaborateurs : nouvelle réponse">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="_next" id="nx" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div id="qs"></div>
@@ -76,6 +77,17 @@ S.forEach(([t,qs])=>{const h=document.createElement('h2');h.textContent=t;root.a
   x+=`<textarea name="${k} · en quelques mots" rows="3" placeholder="${ph||(why?'Autre, précisez… (facultatif)':'Écrivez librement…')}"></textarea>`;
   f.innerHTML=x;root.appendChild(f);});});
 document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
-document.getElementById('f').addEventListener('submit',()=>{document.querySelectorAll('input[type=hidden][id^=h]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});});
+const FM=document.getElementById('f'),BT=FM.querySelector('.send');
+function done(){FM.style.display='none';document.querySelector('.intro').style.display='none';document.getElementById('merci').style.display='block';scrollTo(0,0);}
+function fallback(fd){const L=[];for(const [k,v] of fd.entries()){if(k[0]!=='_'&&String(v).trim())L.push(k+' : '+v);}
+ const body=encodeURIComponent(L.join('\n')).slice(0,1800);
+ let e=document.getElementById('err');if(!e){e=document.createElement('p');e.id='err';e.className='note';BT.after(e);}
+ e.innerHTML='⚠️ L\'envoi n\'a pas abouti. <a style="color:var(--clay);font-weight:800" href="mailto:geomediation@live.fr?subject='+encodeURIComponent('Questionnaire : mes réponses')+'&body='+body+'">📧 Envoyer mes réponses par e-mail →</a>';
+ BT.disabled=false;BT.textContent="📨 J'envoie mes réponses";}
+FM.addEventListener('submit',ev=>{ev.preventDefault();
+ document.querySelectorAll('input[type=hidden][id^=h]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});
+ const fd=new FormData(FM);BT.disabled=true;BT.textContent='⏳ Envoi en cours…';
+ fetch('https://formsubmit.co/ajax/geomediation@live.fr',{method:'POST',headers:{'Accept':'application/json'},body:fd})
+  .then(r=>r.json()).then(j=>{if(String(j.success)==='true')done();else fallback(fd);}).catch(()=>fallback(fd));});
 if(location.hash==='#merci'){document.getElementById('f').style.display='none';document.querySelector('.intro').style.display='none';}
 </script></body></html>

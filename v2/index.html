@@ -1243,11 +1243,12 @@ const INDIV_DOMAINS = [
 ];
 
 const THEMES = [
-  {k:"eco", e:"🏗️", n:"Économie & aménagement", d:"Activités, finance, numérique et IA, mobilité, urbanisme.", lieu:"Métropole", ld:"Coordination de l'économie, de l'aménagement et des initiatives locales."},
+  {k:"eco", e:"🏗️", n:"Économie & aménagement", d:"Activités, finance, mobilité, urbanisme.", lieu:"Métropole", ld:"Coordination de l'économie, de l'aménagement et des initiatives locales."},
   {k:"vie", e:"🏠", n:"Logement, emploi & services", d:"Un logement proche de son activité, un emploi qui a du sens, un accompagnement pour chacun.", lieu:"Cité municipale", ld:"Guichet unique : orientation et accompagnement global de chaque citoyen."},
-  {k:"culture", e:"🎭", n:"Culture, sport & tiers-lieux", d:"Art, sport, lieux partagés, projets multi-acteurs.", lieu:"Hôtel de Région", ld:"Culture, sport, art, tiers-lieux et événements qui rassemblent les acteurs."},
+  {k:"culture", e:"🎭", n:"Culture, sport & éducation", d:"Art, sport, éducation, projets multi-acteurs.", lieu:"Hôtel de Région", ld:"Culture, sport, art, tiers-lieux et événements qui rassemblent les acteurs."},
   {k:"sante", e:"🩺", n:"Santé & cohésion sociale", d:"Santé, prévention, justice, médiation, réinsertion.", lieu:"Hôtel du Département", ld:"Santé, justice, prévention, médiation, réinsertion."},
-  {k:"envt", e:"🌿", n:"Environnement & alimentation", d:"Écologie, agriculture, circuits courts, résilience.", lieu:"Préfecture", ld:"Écologie, agriculture, circuits courts, agroforesterie, résilience."}
+  {k:"envt", e:"🌿", n:"Environnement & alimentation", d:"Écologie, low-tech, tiers-lieux, agriculture, circuits courts, résilience.", lieu:"Préfecture", ld:"Écologie, agriculture, circuits courts, agroforesterie, résilience."},
+  {k:"num", e:"💻", n:"Numérique & IA", d:"Outils numériques, intelligence artificielle, données : au service de la coopération."}
 ];
 
 function ringsSVG(){
@@ -1512,12 +1513,12 @@ const COLLAB_GROUPS = [
     ["Othman Kerrache","Coaching global : psycho-physique, relationnel et affectif",{org:"Géomédiation", d:"Comprendre le lien entre la manière dont on pense et ce qui se passe dans notre existence : le corps, les relations, la vie affective.", pour:"Particuliers, couples, familles", l:[LK('✉️ Écrire','mailto:'+CONTACT_MAIL+'?subject='+encodeURIComponent('Coaching global')),LK('▶️ YouTube','https://www.youtube.com/channel/UClxKbqqtclI_XgT6mPbiZLA')]}],
     ["Stéphanie Wünsche","Équilibre psycho-corporel et pratiques d'harmonisation",{org:"Psychothérapeute, professeure de yoga", d:"Retrouver l'équilibre du corps et de l'esprit, seul ou en groupe.", pour:"Particuliers, groupes", l:[LK('in LinkedIn','https://fr.linkedin.com/in/st%C3%A9phanie-st%C3%A9phanie-w%C3%BCnsche-b0415040'),LK('▶ YouTube','https://www.youtube.com/channel/UCNAYZ6O8Y2STh0bhWjCMhow')]}],
     ["Fanny Walter","Bien-être et qualité de vie, réseau BNB (Bonheur National Brut)",{org:"Ambassadrice du Bonheur National Brut", d:"Mesurer la richesse par le bonheur : conférences, formations, et accompagnement de communes.", pour:"Communes, entrepreneurs, particuliers", l:[LK('🌐 Site','https://fannywalter.com/'),LK('▶ Conférence','https://www.youtube.com/watch?v=gUGC_iMrcXk')]}]]}];
-const TH_TR={eco:['Économie locale','Finance éthique & subventions','Numérique & IA','Low-tech','Communication','Mobilité','Urbanisme'],vie:['Logement','Emploi & formation','Services publics','Accompagnement social','Gouvernance & démocratie'],culture:['Culture','Sport','Tiers-lieux','Éducation'],sante:['Santé & prévention','Médiation & justice','Solidarité','Bien-être'],envt:['Écologie','Alimentation','Agriculture','Énergie','Eau','Biodiversité','Déchets']};
-const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F'};
+const TH_TR={eco:['Économie locale','Finance éthique & subventions','Communication','Mobilité','Urbanisme'],vie:['Logement','Emploi & formation','Services publics','Accompagnement social','Gouvernance & démocratie'],culture:['Culture','Sport','Éducation'],sante:['Santé & prévention','Médiation & justice','Solidarité','Bien-être'],envt:['Écologie','Low-tech','Tiers-lieux','Alimentation','Agriculture','Énergie','Eau','Biodiversité','Déchets'],num:['Outils numériques','Intelligence artificielle','Données & plateformes','Open source']};
+const TH_COL={eco:'#2E6A8E',vie:'#C0612F',culture:'#7A4E8C',sante:'#B5485D',envt:'#3E7D4F',num:'#2A7A80'};
 const thMail=(x,t)=>`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('Devenir médiateur thématique : '+x+(t?' ('+t+')':''))}`;
-const TH_LB={eco:['Économie &','aménagement'],vie:['Logement, emploi','& services'],culture:['Culture, sport','& tiers-lieux'],sante:['Santé &','cohésion sociale'],envt:['Environnement','& alimentation']};
+const TH_LB={eco:['Économie &','aménagement'],vie:['Logement, emploi','& services'],culture:['Culture, sport','& éducation'],sante:['Santé &','cohésion sociale'],envt:['Environnement','& alimentation'],num:['Numérique','& IA']};
 const thWheel=()=>{ const C=200,R=136,n=THEMES.length; const P=THEMES.map((t,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [t,C+R*Math.cos(a),C+R*Math.sin(a)]; });
-  return `<svg class="thw" viewBox="0 0 400 400" role="img" aria-label="L'organisation de la société au centre, reliée aux 5 grandes thématiques">
+  return `<svg class="thw" viewBox="0 0 400 400" role="img" aria-label="L'organisation de la société au centre, reliée aux 6 grandes thématiques">
   <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#D4A82A" stroke-width="2" stroke-dasharray="5 6"/>
   ${P.map(([t,x,y])=>`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="${TH_COL[t.k]}" stroke-width="3" opacity=".55"/>`).join('')}
   <circle cx="${C}" cy="${C}" r="66" fill="#2F4A3B"/><circle cx="${C}" cy="${C}" r="58" fill="none" stroke="#D4A82A" stroke-width="2"/>
@@ -1555,7 +1556,7 @@ const TERR_DOCS = [
         <p><b>Une piste : Nouvelle-Aquitaine et Occitanie.</b> Une identité commune, un même bassin, celui de la Garonne. De quoi montrer comment mutualiser services publics et privés, jusqu'à réaffecter les bâtiments disponibles là où c'est utile.</p>
         <p class="slogan-pill">Autonome et universaliste : l'esprit du Sud-Ouest.</p>`},
       {sum:"+ Bordeaux-Mériadeck 2030 : 5 domaines, un même quartier", html:()=>`<p>Une proposition : réunir les 5 grands domaines dans <b>un même quartier</b> pour <b>mutualiser les services</b> publics et privés. Tout est à deux pas, et la coopération devient naturelle. Les lieux déjà présents peuvent accueillir chaque domaine :</p>
-        ${THEMES.map(t=>`<div class="place">${t.e} <b>${t.lieu}</b> · ${t.ld}</div>`).join('')}
+        ${THEMES.filter(t=>t.lieu).map(t=>`<div class="place">${t.e} <b>${t.lieu}</b> · ${t.ld}</div>`).join('')}
         <p><b>Et des bâtiments annexes</b> pour réunir d'autres thématiques\u00a0: l'<b>éducation</b> au <b>Rectorat</b>, par exemple.</p>
         <p><b>Des services publics mutualisés et ouverts.</b> Réunis au même endroit, ils travaillent main dans la main avec des représentants des autres acteurs\u00a0: <b>entreprises</b>, <b>associations</b>, <b>médias</b> et <b>citoyens</b>.</p>
         <p><b>Un accompagnement global, dans chaque quartier.</b> Plutôt qu'un bâtiment par service (CAF, France Travail…), ces lieux peuvent accompagner chacun près de chez lui, sur l'ensemble de sa situation : <b>emploi</b>, <b>mobilité</b>, <b>logement</b> et <b>services</b>. Cela demande un <b>plan de formation des agents</b> et une <b>réaffectation optimale</b> des bâtiments et des budgets.</p>
@@ -1640,7 +1641,7 @@ const AUD=[
  ['🔬','Un scientifique',"Analyser, évaluer et <b>éclairer les décisions</b> par la connaissance.",[['📊 Le comparatif des méthodes','%comparatif'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]],
  ['📣','Un média',"Informer, raconter et <b>faire connaître les solutions</b> qui marchent.",[['🎙️ Interviews et reportages','#f-soon'],['📚 Les dossiers','#f-docs'],['✉️ Nous écrire','#contact']]]];
 const REGS=[['Auvergne-Rhône-Alpes',/Lyon|Vercors|Drôme/],['Bourgogne-Franche-Comté',null],['Bretagne',/Bretagne/],['Centre-Val de Loire',null],['Corse',null],['Grand Est',null],['Hauts-de-France',/Lille|Hauts/],['Île-de-France',/Paris/],['Normandie',null],['Nouvelle-Aquitaine',/Aquitaine|Gironde|Bordeaux/],['Occitanie',/Occitanie|Languedoc|Toulouse|Montpellier/],['Pays de la Loire',/Loire/],["Provence-Alpes-Côte d'Azur",/Provence/],['Guadeloupe',null,'om'],['Martinique',null,'om'],['Mayotte',null,'om'],['La Réunion',/Réunion/,'om'],['Belgique',/Belgique/,'ex'],['Suisse',/Suisse/,'ex'],['Autre pays',null,'ex']];
-const TH_PRO={eco:[0,4],vie:[5,1],culture:[6,2],sante:[7,5],envt:[4]};
+const TH_PRO={eco:[0,4],vie:[5,1],culture:[6,2],sante:[7,5],envt:[4],num:[3]};
 function proGo(gi){ openPros('pro'); setTimeout(()=>{ const c=document.querySelector('#f-pros .dir-chip[data-g="'+gi+'"]'); if(c) c.click(); },800); }
 const ROLES=[['suivre','👀','Suivre','Les infos'],['participer','🙋','Participer','Aux échanges'],['animer','🧭','Animer','Les échanges']];
 function agirNode(){

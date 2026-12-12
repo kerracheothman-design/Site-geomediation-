@@ -22,7 +22,7 @@ legend b{color:var(--clay)}
 .sc{display:flex;flex-wrap:wrap;gap:6px;clear:both}
 .sc label{flex:1 1 auto;text-align:center;border:2px solid var(--line);border-radius:999px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
 .sc input{position:absolute;opacity:0;pointer-events:none}
-.sc label:has(input:checked){background:var(--forest);border-color:var(--forest);color:#fff}
+.sc label:has(input:checked),.sc label.on{background:var(--forest);border-color:var(--forest);color:#fff}
 .sc label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .why{margin-top:4px;clear:both}
 .why p{margin:0 0 4px;color:var(--clay);font-weight:800;font-size:14px}
@@ -79,15 +79,14 @@ S.forEach(([t,qs])=>{const h=document.createElement('h2');h.textContent=t;root.a
 document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
 const FM=document.getElementById('f'),BT=FM.querySelector('.send');
 function done(){FM.style.display='none';document.querySelector('.intro').style.display='none';document.getElementById('merci').style.display='block';scrollTo(0,0);}
-function fallback(fd){const L=[];for(const [k,v] of fd.entries()){if(k[0]!=='_'&&String(v).trim())L.push(k+' : '+v);}
- const body=encodeURIComponent(L.join('\n')).slice(0,1800);
- let e=document.getElementById('err');if(!e){e=document.createElement('p');e.id='err';e.className='note';BT.after(e);}
- e.innerHTML='⚠️ L\'envoi n\'a pas abouti. <a style="color:var(--clay);font-weight:800" href="mailto:geomediation@live.fr?subject='+encodeURIComponent('Questionnaire : mes réponses')+'&body='+body+'">📧 Envoyer mes réponses par e-mail →</a>';
- BT.disabled=false;BT.textContent="📨 J'envoie mes réponses";}
-FM.addEventListener('submit',ev=>{ev.preventDefault();
+let sent=false;
+function fallback(){if(sent)return;sent=true;HTMLFormElement.prototype.submit.call(FM);}
+document.addEventListener('change',e=>{const i=e.target;if(i.type==='radio')document.querySelectorAll('input[name="'+CSS.escape(i.name)+'"]').forEach(r=>r.closest('label').classList.toggle('on',r.checked));});
+FM.addEventListener('submit',ev=>{ev.preventDefault();if(sent)return;
  document.querySelectorAll('input[type=hidden][id^=h]').forEach(h=>{const k=h.id.slice(1);h.value=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(c=>c.value).join(' · ');});
  const fd=new FormData(FM);BT.disabled=true;BT.textContent='⏳ Envoi en cours…';
- fetch('https://formsubmit.co/ajax/geomediation@live.fr',{method:'POST',headers:{'Accept':'application/json'},body:fd})
-  .then(r=>r.json()).then(j=>{if(String(j.success)==='true')done();else fallback(fd);}).catch(()=>fallback(fd));});
+ const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{if(ac)ac.abort();fallback();},15000);
+ fetch('https://formsubmit.co/ajax/geomediation@live.fr',{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
+  .then(r=>r.json()).then(j=>{clearTimeout(tm);if(String(j.success)==='true'){sent=true;done();}else fallback();}).catch(()=>{clearTimeout(tm);fallback();});});
 if(location.hash==='#merci'){document.getElementById('f').style.display='none';document.querySelector('.intro').style.display='none';}
 </script></body></html>

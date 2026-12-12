@@ -2100,7 +2100,7 @@ function renderHome(){
       <div class="dm-sm"><button data-d="pensee"><b>🧠 Moi</b><small>La paix intérieure</small></button><button data-d="maison"><b>🏡 Mon foyer</b><small>Famille, couple</small></button><button data-d="entreprise"><b>💼 Mon travail</b><small>Entreprise, asso</small></button></div></div></div>
     <div class="mp-r"><span class="gn">2</span><div><p class="mp-t">Avancez à votre façon</p>
       <div class="mp-2"><button data-t="f-method"><b>🧭 En autonomie</b><small>Une méthode adaptée à toutes les situations</small></button><button data-t="f-offres"><b>🤝 Accompagné</b><small>Ateliers et accompagnement personnalisé</small></button></div>
-      <p class="mp-s">Et aussi&nbsp;: <a href="#" data-t="ask">vos questions</a> · <a href="#" data-t="f-quiz">le quiz</a> · <a href="#" data-t="f-soon">la formation</a></p></div></div>
+      <p class="mp-s">Et aussi&nbsp;: <a href="#" data-t="ask">vos questions</a> · <a href="#" data-t="f-quiz">le quiz</a> · <a href="questionnaire.html">le sondage</a> · <a href="#" data-t="f-soon">la formation</a></p></div></div>
 `);
     mp.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go('dream',b.dataset.d));
     mp.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); const k=b.dataset.t;

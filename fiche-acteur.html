@@ -102,21 +102,22 @@ const R=document.getElementById('qs');let H='';
 const sec=t=>H+=`<h2>${t}</h2>`;
 const fs=(lg,inner,hint)=>H+=`<fieldset><legend>${lg}</legend>${hint?`<p class="hint">${hint}</p>`:''}${inner}</fieldset>`;
 const txt=(n,ph,t='text',ac='')=>`<input type="${t}" name="${esc(n)}" placeholder="${esc(ph||'')}" ${ac?`autocomplete="${ac}"`:''}>`;
+const chipsA=(k,opts)=>chips(k,opts.concat(['Autre']))+`<input type="text" class="autre" name="${esc(k)} · autre" placeholder="Précisez…" hidden>`;
 const chips=(k,opts,radio)=>`<div class="chips">`+opts.map(o=>`<label><input type="${radio?'radio':'checkbox'}" ${radio?`name="${esc(k)}"`:`data-k="${esc(k)}"`} value="${esc(o)}">${esc(o)}</label>`).join('')+`</div>`+(radio?'':`<input type="hidden" name="${esc(k)}" data-h="${esc(k)}">`);
 const scale=k=>`<div class="scale">`+[0,1,2,3,4,5].map(v=>`<label><input type="radio" name="${esc(k)}" value="${v}">${v}</label>`).join('')+`</div>`;
 
 sec('👋 Qui êtes-vous ?');
 fs('Votre nom',txt('Prénom','Prénom','text','given-name')+txt('Nom','Nom','text','family-name'));
 fs('Votre structure',txt('Structure','Association, entreprise, collectivité…','text','organization')+txt('Fonction','Votre fonction'));
-fs("Vous êtes…",chips("Type d'acteur",TYPES),'Plusieurs choix possibles.');
+fs("Vous êtes…",chipsA("Type d'acteur",TYPES),'Plusieurs choix possibles.');
 sec('📍 Où agissez-vous ?');
 fs('Votre région',`<select name="Région"><option value="">Choisissez…</option>${REGIONS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>`+txt('Commune','Commune')+txt('Code postal','Code postal'));
 fs("À quelle échelle ?",chips("Échelle d'action",ECH),'Plusieurs choix possibles.');
 sec('🌱 Vos thématiques');
-fs('Dans quels domaines agissez-vous ?',POLES.map(([p,ts])=>`<p class="pole">${esc(p)}</p>`+chips('Thématiques · '+p,ts.map(t=>t[0]))).join('')+`<p class="pole">Compétences annexes</p>`+chips('Compétences annexes',TRANS.map(t=>t[0])),'Cochez une ou plusieurs thématiques.');
+fs('Dans quels domaines agissez-vous ?',POLES.map(([p,ts])=>`<p class="pole">${esc(p)}</p>`+chips('Thématiques · '+p,ts.map(t=>t[0]))).join('')+`<p class="pole">Compétences annexes</p>`+chipsA('Compétences annexes',TRANS.map(t=>t[0]))+`<p class="pole">Autre thématique</p>`+txt('Autre thématique','Une thématique qui manque ? Précisez…'),'Cochez une ou plusieurs thématiques.');
 sec('✨ Vos talents');
 fs('Ce que vous savez faire',`<textarea name="Compétences" rows="3" placeholder="Ce que vous savez faire, ce que vous pouvez apporter…"></textarea>`);
-fs('Ce que vous proposez',chips('Actions proposées',ACTIONS),'Plusieurs choix possibles.');
+fs('Ce que vous proposez',chipsA('Actions proposées',ACTIONS),'Plusieurs choix possibles.');
 sec('🎯 Vos besoins');
 [["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)));
 sec('📊 Votre organisation, de 0 à 5');
@@ -138,6 +139,7 @@ const FM=document.getElementById('f'),BT=FM.querySelector('.send');
 document.addEventListener('change',e=>{const i=e.target;
  if(i.type==='radio')document.querySelectorAll('input[name="'+CSS.escape(i.name)+'"]').forEach(r=>{const l=r.closest('label');if(l)l.classList.toggle('on',r.checked);});
  if(i.type==='checkbox'&&i.dataset.k){const l=i.closest('label');if(l)l.classList.toggle('on',i.checked);}
+ if(i.value==='Autre'&&i.dataset.k){const t=i.closest('fieldset').querySelector('input.autre[name="'+CSS.escape(i.dataset.k+' · autre')+'"]');if(t){t.hidden=!i.checked;if(i.checked)t.focus();}}
  if(i.dataset.k==='Sphères évaluées'){const j=SPH.indexOf(i.value);if(j>=0)document.getElementById('sph'+j).hidden=!i.checked;}});
 function pack(){document.querySelectorAll('input[data-h]').forEach(h=>{const k=h.dataset.h;h.value=[...document.querySelectorAll('input[data-k="'+CSS.escape(k)+'"]:checked')].map(c=>c.value).join(' · ');});
  document.getElementById('dt').value=new Date().toLocaleDateString('fr-FR');}

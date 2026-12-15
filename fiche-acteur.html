@@ -110,6 +110,7 @@ sec('Vos besoins');
 sec('Votre organisation, de 0 à 5');
 fs('La qualité d\'organisation dans votre vie…',[["Vie privée"],["Vie professionnelle"],["Vie associative"]].map(([l])=>`<div class="row"><span>${l}</span>${scale('Auto-évaluation · '+l)}</div>`).join(''),'Facultatif : notez seulement ce qui vous concerne.');
 fs('Sur votre territoire, la qualité des outils pour…',["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"].map(l=>`<div class="row"><span>${l}</span>${scale('Territoire · '+l)}</div>`).join(''),'Facultatif : 0 = inexistant, 5 = excellent.');
+H+=`<div class="libs"><div>📊 <b>Pour aller plus loin</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation complète, individuelle et collective →</a><br>Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez la reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou directement à l'assistant IA.</div></div>`;
 sec('Médiateur contact');
 fs('Souhaitez-vous devenir médiateur contact ?',chips('Médiateur contact',['Oui, je le souhaite']),"Son rôle : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.");
 sec('Vos coordonnées');

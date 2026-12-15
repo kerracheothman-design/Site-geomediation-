@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma fiche acteur · Géomédiation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/bricolage.woff') format('woff');font-weight:500 800;font-display:swap}
+@font-face{font-family:'Figtree';src:url('fonts/figtree.woff') format('woff');font-weight:300 900;font-display:swap}
+:root{--forest:#2F4A3B;--dark:#1F3329;--gold:#D4A82A;--clay:#B5603F;--cream:#F6F1E7;--line:#E3DAC6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font:16px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 60px}
+header{background:linear-gradient(135deg,var(--forest),var(--dark));color:var(--cream);border-radius:22px;padding:22px 20px}
+header small{display:block;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
+h1{font:800 28px/1.15 'Bricolage Grotesque',sans-serif;margin:8px 0 6px;color:#fff}
+header p{margin:0;opacity:.9}
+.intro{margin:16px 4px}
+h2{font:800 20px 'Bricolage Grotesque',sans-serif;color:var(--forest);margin:26px 4px 10px;border-bottom:3px solid var(--gold);padding-bottom:4px}
+fieldset{border:0;border-left:5px solid var(--gold);background:#fff;border-radius:16px;padding:14px 14px 12px;margin:0 0 12px;box-shadow:0 2px 8px rgba(31,51,41,.06)}
+legend{float:left;width:100%;font-weight:800;margin-bottom:8px;padding:0;white-space:pre-line}
+legend b{color:var(--clay)}
+.sc{display:flex;flex-wrap:wrap;gap:6px;clear:both}
+.sc label{flex:1 1 auto;text-align:center;border:2px solid var(--line);border-radius:999px;padding:8px 10px;font-size:14px;font-weight:700;cursor:pointer;background:#fff}
+.sc input{position:absolute;opacity:0;pointer-events:none}
+.sc label:has(input:checked),.sc label.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.sc label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.why{margin-top:4px;clear:both}
+.why p{margin:0 0 4px;color:var(--clay);font-weight:800;font-size:14px}
+.why label{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;font-size:15px;cursor:pointer}
+.why input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:15px Figtree,sans-serif;margin-top:6px;background:#FFFDF8}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold)}
+.send{display:block;width:100%;margin:18px 0 8px;border:0;border-radius:999px;padding:15px;background:var(--clay);color:#fff;font:800 17px Figtree,sans-serif;cursor:pointer}
+.note{font-size:13px;color:#5B6660;text-align:center}
+.merci{display:none;background:#fff;border-radius:18px;padding:24px;text-align:center;margin-top:16px;border:2px solid var(--gold)}
+:target.merci{display:block}
+.merci b{font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--forest);display:block;margin-bottom:6px}
+.merci a{color:var(--clay);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;clear:both;margin-top:6px}
+.chips label{border:2px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:700;cursor:pointer;background:#fff;user-select:none}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.pole{margin:10px 0 4px;font-weight:800;color:var(--clay);font-size:14px;letter-spacing:.03em;text-transform:uppercase;clear:both}
+.hint{font-size:13px;color:#5B6660;margin:2px 0 0;clear:both}
+select{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:15px Figtree,sans-serif;margin-top:6px;background:#FFFDF8}
+.row{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:6px 0;clear:both}
+.row span{font-weight:700;font-size:14.5px}
+.scale{display:flex;gap:5px}.scale label{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:6px 0;font-weight:800;cursor:pointer;background:#fff}
+.scale input{position:absolute;opacity:0;pointer-events:none}.scale label.on{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.libs{display:grid;gap:8px;margin:14px 0 4px}.libs div{background:#fff;border-radius:14px;padding:10px 14px;border-left:5px solid var(--clay);font-size:15px}
+.keep{display:block;width:100%;border:2px solid var(--forest);border-radius:999px;padding:13px;background:#fff;color:var(--forest);font:800 16px Figtree,sans-serif;cursor:pointer}
+input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:15px Figtree,sans-serif;margin-top:6px;background:#FFFDF8}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><small>Réseau des acteurs de la transition</small><h1>Ma fiche acteur</h1><p>Vos besoins, vos compétences, vos thèmes et votre territoire… sur une seule fiche.</p></header>
+<div class="merci" id="merci"><b>Merci&nbsp;! 🙏</b>Votre fiche est bien envoyée. Un médiateur de votre région pourra vous mettre en lien avec les bons acteurs.<br><br><a href="./">Retour sur geomediation.fr →</a></div>
+<div class="intro"><div class="libs">
+<div>💾 <b>La garder pour vous</b>, et en faire ce que vous voulez.</div>
+<div>🤝 <b>La confier à un médiateur</b>, pour qu'il vous oriente.</div>
+<div>🔗 <b>Rejoindre la base du réseau</b>, pour croiser vos besoins et vos compétences avec ceux des autres acteurs.</div></div>
+<p class="hint">Remplissez seulement ce qui vous parle. Rien n'est obligatoire.</p></div>
+<form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
+<input type="hidden" name="_subject" value="Fiche acteur : nouvelle fiche">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="nx" value="">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div id="qs"></div>
+<button class="send" type="submit">📨 Envoyer ma fiche au réseau</button>
+<button class="keep" type="button" id="dl">💾 Télécharger ma fiche, sans l'envoyer</button>
+<p class="note">🔒 Votre fiche est utilisée selon le niveau de visibilité que vous avez choisi.</p>
+</form>
+</div>
+<script>
+const TYPES=["Élu / collectivité","Organisme d'État","Association","Syndicat","Citoyen (engagé ou curieux)","Scientifique","Média","Professionnel / entreprise"];
+const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Centre-Val de Loire","Corse","Grand Est","Hauts-de-France","Île-de-France","Normandie","Nouvelle-Aquitaine","Occitanie","Pays de la Loire","Provence-Alpes-Côte d'Azur","Outre-mer","National"];
+const ECH=["Commune / quartier","Intercommunalité / métropole","Département","Région","National","International"];
+const POLES=[["Gouvernance et communs",[["Intelligence collective & gouvernance","#Gouvernance"],["Stratégie & organisation générale du réseau","#Stratégie"]]],
+["Territoire et transition",[["Circuits courts, artisanat & agriculture","#Agriculture"],["Écosystèmes, énergies & déchets","#Écosystèmes"],["Low-tech & habitat écolo","#Habitat"],["Finance, économie & industrie","#Économie"],["Infrastructures, mobilité & services","#Mobilité"]]],
+["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Social & entraide","#Social"]]],
+["Communication et numérique",[["IA & numérique","#Numérique"]]],
+["Art et création",[["Culture & tiers-lieux","#Culture"]]],
+["Corps et individu",[["Corps et individu","#Individu"]]]];
+const TRANS=[["Juridique","#Juridique"],["Sciences","#Sciences"],["Pédagogie & formation","#Formation"],["Communication","#Communication"]];
+const TAGS=POLES.flatMap(p=>p[1].map(t=>t[1])).concat(TRANS.map(t=>t[1]));
+const ACTIONS=["Atelier","Conférence","Accompagnement","Formation","Outils"];
+const VIS=[["Public","visible par tous (annuaire, carte)"],["Communautaire","visible par les membres du réseau"],["Restreint","visible par les médiateurs seulement"],["Confidentiel","utilisée uniquement pour vous mettre en lien, jamais affichée"]];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const R=document.getElementById('qs');let H='';
+const sec=t=>H+=`<h2>${t}</h2>`;
+const fs=(lg,inner,hint)=>H+=`<fieldset><legend>${lg}</legend>${hint?`<p class="hint">${hint}</p>`:''}${inner}</fieldset>`;
+const txt=(n,ph,t='text',ac='')=>`<input type="${t}" name="${esc(n)}" placeholder="${esc(ph||'')}" ${ac?`autocomplete="${ac}"`:''}>`;
+const chips=(k,opts,radio)=>`<div class="chips">`+opts.map(o=>`<label><input type="${radio?'radio':'checkbox'}" ${radio?`name="${esc(k)}"`:`data-k="${esc(k)}"`} value="${esc(o)}">${esc(o)}</label>`).join('')+`</div>`+(radio?'':`<input type="hidden" name="${esc(k)}" data-h="${esc(k)}">`);
+const scale=k=>`<div class="scale">`+[0,1,2,3,4,5].map(v=>`<label><input type="radio" name="${esc(k)}" value="${v}">${v}</label>`).join('')+`</div>`;
+
+sec('Qui êtes-vous ?');
+fs('Votre nom',txt('Prénom','Prénom','text','given-name')+txt('Nom','Nom','text','family-name'));
+fs('Votre structure',txt('Structure','Association, entreprise, collectivité…','text','organization')+txt('Fonction','Votre fonction'));
+fs("Vous êtes…",chips("Type d'acteur",TYPES),'Plusieurs choix possibles.');
+sec('Où agissez-vous ?');
+fs('Votre région',`<select name="Région"><option value="">Choisissez…</option>${REGIONS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>`+txt('Commune','Commune')+txt('Code postal','Code postal'));
+fs("À quelle échelle ?",chips("Échelle d'action",ECH),'Plusieurs choix possibles.');
+sec('Vos thématiques');
+fs('Dans quels domaines agissez-vous ?',POLES.map(([p,ts])=>`<p class="pole">${esc(p)}</p>`+chips('Thématiques · '+p,ts.map(t=>t[0]))).join('')+`<p class="pole">Regard transverse</p>`+chips('Regard transverse',TRANS.map(t=>t[0])),'Cochez une ou plusieurs thématiques.');
+sec('Ce que vous proposez');
+fs('Vos compétences',`<textarea name="Compétences" rows="3" placeholder="Ce que vous savez faire, ce que vous pouvez apporter…"></textarea>`);
+fs('Vos actions',chips('Actions proposées',ACTIONS),'Plusieurs choix possibles.');
+sec('Vos besoins');
+[["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)));
+sec('Votre organisation, de 0 à 5');
+fs('La qualité d\'organisation dans votre vie…',[["Vie privée"],["Vie professionnelle"],["Vie associative"]].map(([l])=>`<div class="row"><span>${l}</span>${scale('Auto-évaluation · '+l)}</div>`).join(''),'Facultatif : notez seulement ce qui vous concerne.');
+fs('Sur votre territoire, la qualité des outils pour…',["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"].map(l=>`<div class="row"><span>${l}</span>${scale('Territoire · '+l)}</div>`).join(''),'Facultatif : 0 = inexistant, 5 = excellent.');
+sec('Médiateur contact');
+fs('Souhaitez-vous devenir médiateur contact ?',chips('Médiateur contact',['Oui, je le souhaite']),"Son rôle : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.");
+sec('Vos coordonnées');
+fs('Pour vous joindre',txt('E-mail','E-mail','email','email')+txt('Téléphone','Téléphone','tel','tel')+txt('Site / réseaux','Site internet ou réseaux sociaux'));
+fs('Qui peut voir votre fiche ?',`<div class="why">`+VIS.map(([v,d])=>`<label><input type="radio" name="Visibilité" value="${v}"><span><b>${v}</b> : ${d}</span></label>`).join('')+`</div>`);
+fs('Que souhaitez-vous ?',chips('Souhaits',['Rejoindre la base du réseau','Être contacté par un médiateur']),'Plusieurs choix possibles.');
+H+=`<input type="hidden" name="Date" id="dt"><input type="hidden" name="Socle commun" value="v1">`;
+R.innerHTML=H;
+
+document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
+const FM=document.getElementById('f'),BT=FM.querySelector('.send');
+document.addEventListener('change',e=>{const i=e.target;
+ if(i.type==='radio')document.querySelectorAll('input[name="'+CSS.escape(i.name)+'"]').forEach(r=>{const l=r.closest('label');if(l)l.classList.toggle('on',r.checked);});
+ if(i.type==='checkbox'&&i.dataset.k){const l=i.closest('label');if(l)l.classList.toggle('on',i.checked);}});
+function pack(){document.querySelectorAll('input[data-h]').forEach(h=>{const k=h.dataset.h;h.value=[...document.querySelectorAll('input[data-k="'+CSS.escape(k)+'"]:checked')].map(c=>c.value).join(' · ');});
+ document.getElementById('dt').value=new Date().toLocaleDateString('fr-FR');}
+function done(){FM.style.display='none';document.querySelector('.intro').style.display='none';document.getElementById('merci').style.display='block';scrollTo(0,0);}
+let sent=false;
+function fallback(){if(sent)return;sent=true;HTMLFormElement.prototype.submit.call(FM);}
+FM.addEventListener('submit',ev=>{ev.preventDefault();if(sent)return;pack();
+ const fd=new FormData(FM);BT.disabled=true;BT.textContent='⏳ Envoi en cours…';
+ const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{if(ac)ac.abort();fallback();},15000);
+ fetch('https://formsubmit.co/ajax/geomediation@live.fr',{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
+  .then(r=>r.json()).then(j=>{clearTimeout(tm);if(String(j.success)==='true'){sent=true;done();}else fallback();}).catch(()=>{clearTimeout(tm);fallback();});});
+document.getElementById('dl').addEventListener('click',()=>{pack();const fd=new FormData(FM);const K=[...new Set([...FM.querySelectorAll('[name]')].map(e=>e.name).filter(n=>n[0]!=='_'))];const V=K.map(k=>fd.getAll(k).join(' · '));
+ const q=s=>'"'+s.replace(/"/g,'""')+'"';const csv='\ufeff'+K.map(q).join(';')+'\r\n'+V.map(q).join(';')+'\r\n';
+ const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);
+ const nm=(fd.get('Prénom')+' '+fd.get('Nom')).trim().replace(/[^\p{L}\p{N} _-]/gu,'')||'ma';a.download='Fiche acteur '+nm+'.csv';document.body.appendChild(a);a.click();a.remove();});
+if(location.hash==='#merci'){FM.style.display='none';document.querySelector('.intro').style.display='none';}
+</script></body></html>

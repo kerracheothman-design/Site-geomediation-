@@ -68,7 +68,7 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <p class="lib-t">Une fiche, <span>trois libertés</span></p>
 <div class="lib3">
 <div class="c1"><i>🧭</i><b>EN SOLO</b><span>Votre fiche, votre <strong>boussole</strong> : avancez en <strong>toute autonomie</strong></span></div>
-<div class="c2"><i>🤝</i><b>EN DUO</b><span>Un <strong>médiateur</strong> met vos atouts <strong>en lumière</strong>, rien que pour vous. <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche d'identité conseillée →</a></span></div>
+<div class="c2"><i>🤝</i><b>EN DUO</b><span>Un <strong>médiateur</strong> met vos atouts <strong>en lumière</strong>, rien que pour vous. <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche d'identité recommandée →</a></span></div>
 <div class="c3"><i>💘</i><b>EN RÉSEAU</b><span>Besoins et talents <strong>se rencontrent</strong>… et ça <strong>matche</strong> ! <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche d'identité obligatoire →</a></span></div>
 </div>
 <p class="hint" style="text-align:center">Remplissez seulement ce qui vous parle.</p></div>
@@ -79,7 +79,7 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <input type="hidden" name="_next" id="nx" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div id="qs"></div>
-<p class="hint" style="text-align:center;margin:16px 0 0">🤝 Pour contacter un médiateur, la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d&#39;identité du réseau</a> est <b>vivement conseillée</b>.</p><button class="send" type="submit">📨 Envoyer ma fiche à un médiateur</button>
+<p class="hint" style="text-align:center;margin:16px 0 0">🤝 Pour contacter un médiateur, la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d&#39;identité du réseau</a> est <b>recommandée</b>.</p><button class="send" type="submit">📨 Envoyer ma fiche à un médiateur</button>
 <button class="keep" type="button" id="dl">💾 Télécharger ma fiche, sans l'envoyer</button>
 <p class="note">🔒 Votre fiche est utilisée selon le niveau de visibilité que vous avez choisi.</p>
 </form>
@@ -148,7 +148,7 @@ function done(){FM.style.display='none';document.querySelector('.intro').style.d
 let sent=false;
 function fallback(){if(sent)return;sent=true;HTMLFormElement.prototype.submit.call(FM);}
 FM.addEventListener('submit',ev=>{ev.preventDefault();if(sent)return;pack();
- const fd=new FormData(FM);BT.disabled=true;BT.textContent='⏳ Envoi en cours…';
+ const fd=new FormData(FM);BT.disabled=true;BT.textContent='⏳ Envoi en cours… ne fermez pas la page';
  const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{if(ac)ac.abort();fallback();},15000);
  fetch('https://formsubmit.co/ajax/geomediation@live.fr',{method:'POST',headers:{'Accept':'application/json'},body:fd,signal:ac?ac.signal:undefined})
   .then(r=>r.json()).then(j=>{clearTimeout(tm);if(String(j.success)==='true'){sent=true;done();}else fallback();}).catch(()=>{clearTimeout(tm);fallback();});});

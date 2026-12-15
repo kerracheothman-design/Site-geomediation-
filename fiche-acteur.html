@@ -68,10 +68,10 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <p class="lib-t">Une fiche, <span>trois libertés</span></p>
 <div class="lib3">
 <div class="c1"><i>🧭</i><b>EN SOLO</b><span>Votre fiche, votre <strong>boussole</strong> : avancez en <strong>toute autonomie</strong></span></div>
-<div class="c2"><i>🤝</i><b>EN DUO</b><span>Un <strong>médiateur</strong> met vos atouts <strong>en lumière</strong>, rien que pour vous. <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche d'identité recommandée →</a></span></div>
-<div class="c3"><i>💘</i><b>EN RÉSEAU</b><span>Besoins et talents <strong>se rencontrent</strong>… et ça <strong>matche</strong> ! <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche d'identité obligatoire →</a></span></div>
+<div class="c2"><i>🤝</i><b>EN DUO</b><span>Un <strong>médiateur</strong> met vos atouts <strong>en lumière</strong>, rien que pour vous.</span></div>
+<div class="c3"><i>💘</i><b>EN RÉSEAU</b><span>Besoins et talents <strong>se rencontrent</strong>… et ça <strong>matche</strong> !</span></div>
 </div>
-<div class="libs" style="margin-top:12px"><div style="border-left-color:#25A35A">💬 <b>L'espace coopératif</b>&nbsp;: suivez tout le réseau sur WhatsApp. <a href="https://chat.whatsapp.com/K29U0ZjPYR3GraYnHzs3lM" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">Rejoindre →</a><br><span style="font-size:14px">Pour y publier, la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:700">fiche d'identité du réseau</a> est obligatoire. En cours de développement : des espaces de travail par thématique, sous-thématique, territoire et projet.</span></div></div>
+<div class="libs" style="margin-top:12px"><div style="border-left-color:#25A35A">💬 <b>L'espace coopératif</b>&nbsp;: suivez tout le réseau sur WhatsApp. <a href="https://chat.whatsapp.com/K29U0ZjPYR3GraYnHzs3lM" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">Rejoindre →</a><br><span style="font-size:14px">Pour <b>participer</b>, cette fiche suffit. Pour <b>animer</b> et devenir médiateur : la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:700">fiche d'identité du réseau</a>. En cours de développement : des espaces de travail par thématique, sous-thématique, territoire et projet.</span></div></div>
 <p class="hint" style="text-align:center">Remplissez seulement ce qui vous parle.</p></div>
 <form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
 <input type="hidden" name="_subject" value="Fiche acteur : nouvelle fiche">
@@ -80,7 +80,7 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <input type="hidden" name="_next" id="nx" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div id="qs"></div>
-<p class="hint" style="text-align:center;margin:16px 0 0">🤝 Pour contacter un médiateur, la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d&#39;identité du réseau</a> est <b>recommandée</b>.</p><button class="send" type="submit">📨 Envoyer ma fiche à un médiateur</button>
+<button class="send" type="submit">📨 Envoyer ma fiche à un médiateur</button>
 <button class="keep" type="button" id="dl">💾 Télécharger ma fiche, sans l'envoyer</button>
 <p class="note">🔒 Votre fiche est utilisée selon le niveau de visibilité que vous avez choisi.</p>
 </form>
@@ -128,7 +128,7 @@ fs('Quelles sphères souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH)
 SPH.forEach((p,i)=>H+=`<fieldset class="sph" id="sph${i}" hidden><legend>${esc(p)}</legend>${ETP.map(l=>`<div class="row"><span>${esc(l)}</span>${scale(p+' · '+l)}</div>`).join('')}</fieldset>`);
 H+=`<p class="hint" style="margin:0 6px 12px">Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</p><div class="libs"><div>🧘 <b>Pour l'auto-coaching</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation individuelle →</a></div></div>`;
 sec('🧭 Devenir médiateur contact');
-H+=`<div class="libs"><div>🧭 <b>Son rôle</b> : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.<br><br>👉 Pour <b>devenir médiateur</b> ou <b>rejoindre le réseau</b>, la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d'identité du réseau →</a> est <b>obligatoire</b>.</div></div>`;
+H+=`<div class="libs"><div>🧭 <b>Son rôle</b> : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.<br><br>👉 Pour <b>devenir médiateur</b> et <b>animer les échanges</b>, remplissez la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d'identité du réseau →</a></div></div>`;
 sec('📬 Restons en lien');
 fs('Pour vous joindre',txt('E-mail','E-mail','email','email')+txt('Téléphone','Téléphone','tel','tel')+txt('Site / réseaux','Site internet ou réseaux sociaux'));
 fs('Qui peut voir votre fiche ?',`<div class="why">`+VIS.map(([v,d])=>`<label><input type="radio" name="Visibilité" value="${v}"><span><b>${v}</b> : ${d}</span></label>`).join('')+`</div>`);

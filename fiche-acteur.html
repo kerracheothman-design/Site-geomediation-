@@ -77,7 +77,7 @@ const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Ce
 const ECH=["Commune / quartier","Intercommunalité / métropole","Département","Région","National","International"];
 const POLES=[["Gouvernance et communs",[["Intelligence collective & gouvernance","#Gouvernance"],["Stratégie & organisation générale du réseau","#Stratégie"]]],
 ["Territoire et transition",[["Circuits courts, artisanat & agriculture","#Agriculture"],["Écosystèmes, énergies & déchets","#Écosystèmes"],["Low-tech & habitat écolo","#Habitat"],["Finance, économie & industrie","#Économie"],["Infrastructures, mobilité & services","#Mobilité"]]],
-["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Corps et individu","#Individu"],["Social & entraide","#Social"]]],
+["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Social & entraide","#Social"]]],
 ["Communication et numérique",[["IA & numérique","#Numérique"]]],
 ["Art et création",[["Culture & tiers-lieux","#Culture"]]]];
 const TRANS=[["Juridique","#Juridique"],["Sciences","#Sciences"],["Pédagogie & formation","#Formation"],["Communication","#Communication"]];
@@ -110,7 +110,7 @@ sec('Votre organisation, de 0 à 5');
 const SPH=["Vie privée","Vie professionnelle","Vie associative","Mon territoire"],ETP=["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"];
 fs('Quelles sphères de votre vie souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH),'Choisissez une ou plusieurs sphères. Pour chacune, notez la qualité de l\'organisation à chaque étape : 0 = inexistante, 5 = excellente.');
 SPH.forEach((p,i)=>H+=`<fieldset class="sph" id="sph${i}" hidden><legend>${esc(p)}</legend>${ETP.map(l=>`<div class="row"><span>${esc(l)}</span>${scale(p+' · '+l)}</div>`).join('')}</fieldset>`);
-H+=`<div class="libs"><div>📊 <b>Pour l'auto-coaching</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation complète, individuelle et collective →</a><br>Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez la reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</div></div>`;
+H+=`<div class="libs"><div>📊 <b>Pour aller plus loin</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation complète, individuelle et collective →</a><br>Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez la reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</div></div>`;
 sec('Médiateur contact');
 fs('Souhaitez-vous devenir médiateur contact ?',chips('Médiateur contact',['Oui, je le souhaite']),"Son rôle : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.");
 sec('Vos coordonnées');

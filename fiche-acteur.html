@@ -69,7 +69,7 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <div class="lib3">
 <div class="c1"><i>🧭</i><b>EN SOLO</b><span>Votre fiche, votre <strong>boussole</strong> : avancez en <strong>toute autonomie</strong></span></div>
 <div class="c2"><i>🤝</i><b>EN DUO</b><span>Un <strong>médiateur</strong> met vos atouts <strong>en lumière</strong>, rien que pour vous</span></div>
-<div class="c3"><i>💘</i><b>EN RÉSEAU</b><span>Besoins et talents <strong>se rencontrent</strong>… et ça <strong>matche</strong> !</span></div>
+<div class="c3"><i>💘</i><b>EN RÉSEAU</b><span>Besoins et talents <strong>se rencontrent</strong>… et ça <strong>matche</strong> ! <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800;white-space:nowrap">Fiche réseau →</a></span></div>
 </div>
 <p class="hint" style="text-align:center">Remplissez seulement ce qui vous parle.</p></div>
 <form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
@@ -79,7 +79,7 @@ input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border
 <input type="hidden" name="_next" id="nx" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <div id="qs"></div>
-<button class="send" type="submit">📨 Envoyer ma fiche au réseau</button>
+<button class="send" type="submit">📨 Envoyer ma fiche à un médiateur</button>
 <button class="keep" type="button" id="dl">💾 Télécharger ma fiche, sans l'envoyer</button>
 <p class="note">🔒 Votre fiche est utilisée selon le niveau de visibilité que vous avez choisi.</p>
 </form>
@@ -91,7 +91,7 @@ const ECH=["Commune / quartier","Intercommunalité / métropole","Département",
 const POLES=[["Gouvernance et communs",[["Intelligence collective & gouvernance","#Gouvernance"],["Stratégie & organisation générale du réseau","#Stratégie"]]],
 ["Territoire et transition",[["Circuits courts, artisanat & agriculture","#Agriculture"],["Écosystèmes, énergies & déchets","#Écosystèmes"],["Low-tech & habitat écolo","#Habitat"],["Finance, économie & industrie","#Économie"],["Infrastructures, mobilité & services","#Mobilité"]]],
 ["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Social & entraide","#Social"]]],
-["Communication et numérique",[["IA & numérique","#Numérique"]]],
+["Communication et numérique",[["IA & numérique","#Numérique"],["Médias & récits","#Médias"]]],
 ["Art et création",[["Culture & tiers-lieux","#Culture"]]]];
 const TRANS=[["Juridique","#Juridique"],["Sciences","#Sciences"],["Pédagogie & formation","#Formation"],["Communication","#Communication"],["Appels d'offres & subventions","#Subventions"]];
 const TAGS=POLES.flatMap(p=>p[1].map(t=>t[1])).concat(TRANS.map(t=>t[1]));
@@ -127,11 +127,11 @@ fs('Quelles sphères souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH)
 SPH.forEach((p,i)=>H+=`<fieldset class="sph" id="sph${i}" hidden><legend>${esc(p)}</legend>${ETP.map(l=>`<div class="row"><span>${esc(l)}</span>${scale(p+' · '+l)}</div>`).join('')}</fieldset>`);
 H+=`<p class="hint" style="margin:0 6px 12px">Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</p><div class="libs"><div>🧘 <b>Pour l'auto-coaching</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation individuelle →</a></div></div>`;
 sec('🧭 Devenir médiateur contact');
-fs('Souhaitez-vous devenir médiateur contact ?',chips('Médiateur contact',['Oui, je le souhaite']),"Son rôle : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.");
+H+=`<div class="libs"><div>🧭 <b>Son rôle</b> : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.<br><br>👉 Pour <b>devenir médiateur</b> ou <b>rejoindre le réseau</b>, remplissez la <a href="https://framaforms.org/fiche-didentite-la-kle-mycelienne-1791290119" target="_blank" rel="noopener" style="color:var(--clay);font-weight:800">fiche d'identité complète du réseau →</a> <b>Vivement conseillé.</b></div></div>`;
 sec('📬 Restons en lien');
 fs('Pour vous joindre',txt('E-mail','E-mail','email','email')+txt('Téléphone','Téléphone','tel','tel')+txt('Site / réseaux','Site internet ou réseaux sociaux'));
 fs('Qui peut voir votre fiche ?',`<div class="why">`+VIS.map(([v,d])=>`<label><input type="radio" name="Visibilité" value="${v}"><span><b>${v}</b> : ${d}</span></label>`).join('')+`</div>`);
-fs('Que souhaitez-vous ?',chips('Souhaits',['Rejoindre la base du réseau','Être contacté par un médiateur']),'Plusieurs choix possibles.');
+fs('Que souhaitez-vous ?',chips('Souhaits',['Être contacté par un médiateur']),'Plusieurs choix possibles.');
 H+=`<input type="hidden" name="Date" id="dt"><input type="hidden" name="Socle commun" value="v1">`;
 R.innerHTML=H;
 

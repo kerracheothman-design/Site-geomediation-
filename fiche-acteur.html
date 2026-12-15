@@ -51,14 +51,27 @@ select{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11
 .keep{display:block;width:100%;border:2px solid var(--forest);border-radius:999px;padding:13px;background:#fff;color:var(--forest);font:800 16px Figtree,sans-serif;cursor:pointer}
 input[type=email],input[type=tel]{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 11px;font:15px Figtree,sans-serif;margin-top:6px;background:#FFFDF8}
 @media(max-width:480px){.row{grid-template-columns:1fr}}
+.lib-t{font:800 24px/1.2 'Bricolage Grotesque',sans-serif;color:var(--forest);text-align:center;margin:22px 0 12px}
+.lib-t span{color:var(--clay)}
+.lib3{display:grid;gap:10px}
+.lib3 div{display:grid;grid-template-columns:46px 1fr;align-items:center;column-gap:10px;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 3px 12px rgba(31,51,41,.08);border-left:7px solid var(--c)}
+.lib3 i{grid-row:span 2;font-style:normal;font-size:30px;text-align:center}
+.lib3 b{font:800 19px 'Bricolage Grotesque',sans-serif;letter-spacing:.04em;color:var(--c)}
+.lib3 span{font-size:15.5px;line-height:1.35}
+.lib3 strong{color:var(--dark)}
+.lib3 .c1{--c:var(--forest)}.lib3 .c2{--c:var(--gold)}.lib3 .c3{--c:var(--clay)}
+.lib3 .c2 b{color:#A9811A}
 </style></head><body><div class="wrap">
 <header><small>Réseau des acteurs de la transition</small><h1>Ma fiche acteur</h1><p>Vos besoins, vos compétences, vos thèmes et votre territoire… sur une seule fiche.</p></header>
 <div class="merci" id="merci"><b>Merci&nbsp;! 🙏</b>Votre fiche est bien envoyée. Un médiateur de votre région pourra vous mettre en lien avec les bons acteurs.<br><br><a href="./">Retour sur geomediation.fr →</a></div>
-<div class="intro"><div class="libs">
-<div>💾 <b>La garder pour vous</b>, et en faire ce que vous voulez.</div>
-<div>🤝 <b>La confier à un médiateur</b>, pour qu'il vous oriente.</div>
-<div>🔗 <b>Rejoindre la base du réseau</b>, pour croiser vos besoins et vos compétences avec ceux des autres acteurs.</div></div>
-<p class="hint">Remplissez seulement ce qui vous parle. Rien n'est obligatoire.</p></div>
+<div class="intro">
+<p class="lib-t">Une fiche, <span>trois libertés</span></p>
+<div class="lib3">
+<div class="c1"><i>💾</i><b>GARDEZ-LA</b><span>pour <strong>vous organiser</strong>, à votre façon</span></div>
+<div class="c2"><i>🤝</i><b>CONFIEZ-LA</b><span>à un <strong>médiateur</strong>, qui vous relie aux bons acteurs</span></div>
+<div class="c3"><i>🔗</i><b>PARTAGEZ-LA</b><span>avec le <strong>réseau</strong> : vos besoins rencontrent les <strong>compétences</strong>… et inversement</span></div>
+</div>
+<p class="hint" style="text-align:center">Remplissez seulement ce qui vous parle.</p></div>
 <form id="f" action="https://formsubmit.co/geomediation@live.fr" method="POST">
 <input type="hidden" name="_subject" value="Fiche acteur : nouvelle fiche">
 <input type="hidden" name="_template" value="table">

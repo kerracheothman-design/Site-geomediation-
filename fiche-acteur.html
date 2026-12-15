@@ -77,10 +77,9 @@ const REGIONS=["Auvergne-Rhône-Alpes","Bourgogne-Franche-Comté","Bretagne","Ce
 const ECH=["Commune / quartier","Intercommunalité / métropole","Département","Région","National","International"];
 const POLES=[["Gouvernance et communs",[["Intelligence collective & gouvernance","#Gouvernance"],["Stratégie & organisation générale du réseau","#Stratégie"]]],
 ["Territoire et transition",[["Circuits courts, artisanat & agriculture","#Agriculture"],["Écosystèmes, énergies & déchets","#Écosystèmes"],["Low-tech & habitat écolo","#Habitat"],["Finance, économie & industrie","#Économie"],["Infrastructures, mobilité & services","#Mobilité"]]],
-["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Social & entraide","#Social"]]],
+["Soin et accompagnement",[["Santé & bien-être","#Santé"],["Corps et individu","#Individu"],["Social & entraide","#Social"]]],
 ["Communication et numérique",[["IA & numérique","#Numérique"]]],
-["Art et création",[["Culture & tiers-lieux","#Culture"]]],
-["Corps et individu",[["Corps et individu","#Individu"]]]];
+["Art et création",[["Culture & tiers-lieux","#Culture"]]]];
 const TRANS=[["Juridique","#Juridique"],["Sciences","#Sciences"],["Pédagogie & formation","#Formation"],["Communication","#Communication"]];
 const TAGS=POLES.flatMap(p=>p[1].map(t=>t[1])).concat(TRANS.map(t=>t[1]));
 const ACTIONS=["Atelier","Conférence","Accompagnement","Formation","Outils"];
@@ -101,16 +100,17 @@ sec('Où agissez-vous ?');
 fs('Votre région',`<select name="Région"><option value="">Choisissez…</option>${REGIONS.map(r=>`<option>${esc(r)}</option>`).join('')}</select>`+txt('Commune','Commune')+txt('Code postal','Code postal'));
 fs("À quelle échelle ?",chips("Échelle d'action",ECH),'Plusieurs choix possibles.');
 sec('Vos thématiques');
-fs('Dans quels domaines agissez-vous ?',POLES.map(([p,ts])=>`<p class="pole">${esc(p)}</p>`+chips('Thématiques · '+p,ts.map(t=>t[0]))).join('')+`<p class="pole">Regard transverse</p>`+chips('Regard transverse',TRANS.map(t=>t[0])),'Cochez une ou plusieurs thématiques.');
+fs('Dans quels domaines agissez-vous ?',POLES.map(([p,ts])=>`<p class="pole">${esc(p)}</p>`+chips('Thématiques · '+p,ts.map(t=>t[0]))).join('')+`<p class="pole">Compétences annexes</p>`+chips('Compétences annexes',TRANS.map(t=>t[0])),'Cochez une ou plusieurs thématiques.');
 sec('Ce que vous proposez');
 fs('Vos compétences',`<textarea name="Compétences" rows="3" placeholder="Ce que vous savez faire, ce que vous pouvez apporter…"></textarea>`);
 fs('Vos actions',chips('Actions proposées',ACTIONS),'Plusieurs choix possibles.');
 sec('Vos besoins');
 [["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)));
 sec('Votre organisation, de 0 à 5');
-fs('La qualité d\'organisation dans votre vie…',[["Vie privée"],["Vie professionnelle"],["Vie associative"]].map(([l])=>`<div class="row"><span>${l}</span>${scale('Auto-évaluation · '+l)}</div>`).join(''),'Facultatif : notez seulement ce qui vous concerne.');
-fs('Sur votre territoire, la qualité des outils pour…',["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"].map(l=>`<div class="row"><span>${l}</span>${scale('Territoire · '+l)}</div>`).join(''),'Facultatif : 0 = inexistant, 5 = excellent.');
-H+=`<div class="libs"><div>📊 <b>Pour aller plus loin</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation complète, individuelle et collective →</a><br>Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez la reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</div></div>`;
+const SPH=["Vie privée","Vie professionnelle","Vie associative","Mon territoire"],ETP=["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"];
+fs('Quelles sphères de votre vie souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH),'Choisissez une ou plusieurs sphères. Pour chacune, notez la qualité de l\'organisation à chaque étape : 0 = inexistante, 5 = excellente.');
+SPH.forEach((p,i)=>H+=`<fieldset class="sph" id="sph${i}" hidden><legend>${esc(p)}</legend>${ETP.map(l=>`<div class="row"><span>${esc(l)}</span>${scale(p+' · '+l)}</div>`).join('')}</fieldset>`);
+H+=`<div class="libs"><div>📊 <b>Pour l'auto-coaching</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation complète, individuelle et collective →</a><br>Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez la reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</div></div>`;
 sec('Médiateur contact');
 fs('Souhaitez-vous devenir médiateur contact ?',chips('Médiateur contact',['Oui, je le souhaite']),"Son rôle : faciliter la coopération des acteurs de son territoire ou de sa thématique, et répondre aux sollicitations pour orienter les différents partenaires.");
 sec('Vos coordonnées');
@@ -124,7 +124,8 @@ document.getElementById('nx').value=location.href.split('#')[0]+'#merci';
 const FM=document.getElementById('f'),BT=FM.querySelector('.send');
 document.addEventListener('change',e=>{const i=e.target;
  if(i.type==='radio')document.querySelectorAll('input[name="'+CSS.escape(i.name)+'"]').forEach(r=>{const l=r.closest('label');if(l)l.classList.toggle('on',r.checked);});
- if(i.type==='checkbox'&&i.dataset.k){const l=i.closest('label');if(l)l.classList.toggle('on',i.checked);}});
+ if(i.type==='checkbox'&&i.dataset.k){const l=i.closest('label');if(l)l.classList.toggle('on',i.checked);}
+ if(i.dataset.k==='Sphères évaluées'){const j=SPH.indexOf(i.value);if(j>=0)document.getElementById('sph'+j).hidden=!i.checked;}});
 function pack(){document.querySelectorAll('input[data-h]').forEach(h=>{const k=h.dataset.h;h.value=[...document.querySelectorAll('input[data-k="'+CSS.escape(k)+'"]:checked')].map(c=>c.value).join(' · ');});
  document.getElementById('dt').value=new Date().toLocaleDateString('fr-FR');}
 function done(){FM.style.display='none';document.querySelector('.intro').style.display='none';document.getElementById('merci').style.display='block';scrollTo(0,0);}

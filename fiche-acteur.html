@@ -122,7 +122,7 @@ fs('Ce que vous proposez',chipsA('Actions proposées',ACTIONS),'Plusieurs choix 
 sec('🎯 Vos besoins');
 [["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)));
 sec('📊 Votre organisation, de 0 à 5');
-const SPH=["Vie privée","Vie professionnelle","Vie associative","Mon territoire"],ETP=["Sensibiliser","Analyser les besoins et les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"];
+const SPH=["Vie privée","Vie professionnelle","Vie associative","Mon territoire"],ETP=["Sensibiliser","Analyser les besoins","Analyser les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"];
 fs('Quelles sphères souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH),'Choisissez une ou plusieurs sphères. Pour chacune, notez la qualité de l\'organisation à chaque étape : 0 = inexistante, 5 = excellente.');
 SPH.forEach((p,i)=>H+=`<fieldset class="sph" id="sph${i}" hidden><legend>${esc(p)}</legend>${ETP.map(l=>`<div class="row"><span>${esc(l)}</span>${scale(p+' · '+l)}</div>`).join('')}</fieldset>`);
 H+=`<p class="hint" style="margin:0 6px 12px">Remplissez seulement ce qui vous intéresse aujourd'hui : vous pourrez reprendre plus tard. Utilisez-la pour vous-même, en auto-organisation, partagez-la à un médiateur ou, bientôt, directement à l'assistant IA.</p><div class="libs"><div>🧘 <b>Pour l'auto-coaching</b> : faites votre <a href="./#agir" style="color:var(--clay);font-weight:800">auto-évaluation individuelle →</a></div></div>`;

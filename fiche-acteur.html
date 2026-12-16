@@ -121,7 +121,7 @@ fs('Ce que vous savez faire',`<textarea name="Compétences" rows="3" placeholder
 fs('Vos compétences annexes',chipsA('Compétences annexes',TRANS.map(t=>t[0])),'Elles complètent votre domaine. Plusieurs choix possibles.');
 fs('Ce que vous proposez',chipsA('Actions proposées',ACTIONS),'Plusieurs choix possibles.');
 sec('🎯 Vos besoins');
-[["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)));
+[["individuel","Pour vous-même"],["collectif","Pour votre structure ou votre collectif"],["territorial","Pour votre territoire"]].forEach(([k,h])=>fs('Besoin '+k,`<textarea name="Besoin ${k}" rows="2" placeholder="${h}…"></textarea><p class="hint">Quels thèmes ce besoin concerne-t-il ?</p>`+chips('#Hashtags besoin '+k,TAGS)+`<p class="hint">Ce besoin est-il <b>urgent</b> ?</p>`+chips('Urgence besoin '+k,['🚨 Urgent'])));
 sec('📊 Votre organisation, de 0 à 5');
 const SPH=["Vie privée","Vie professionnelle","Vie associative","Mon territoire"],ETP=["Sensibiliser","Analyser les besoins","Analyser les ressources","Éco-développer les projets","Voter","Évaluer","Célébrer"];
 fs('Quelles sphères souhaitez-vous évaluer ?',chips('Sphères évaluées',SPH),'Choisissez une ou plusieurs sphères. Pour chacune, notez la qualité de l\'organisation à chaque étape : 0 = inexistante, 5 = excellente.');

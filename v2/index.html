@@ -320,6 +320,19 @@ html{scroll-behavior:smooth;}
   .card .kx-c.k1 b{box-shadow:inset 0 -.45em 0 rgba(255,255,255,.55);}
   .kx-b{margin-top:12px;border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#94492F;font:800 14px var(--body);cursor:pointer;}
   .kx-b:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.enj-ex{background:rgba(255,255,255,.08);border:1.5px solid rgba(201,162,39,.55);border-radius:14px;margin:4px 0 12px;overflow:hidden}
+.enj-ex summary{cursor:pointer;list-style:none;padding:11px 14px;font-size:15px;font-weight:700;color:var(--gold);line-height:1.35}
+.enj-ex summary::-webkit-details-marker{display:none}
+.enj-ex summary::after{content:' ▾';color:var(--cream)}
+.enj-ex[open] summary::after{content:' ▴'}
+.enj-ex summary b{color:var(--gold)!important}
+.enj-ex-b{padding:0 14px 12px;font-size:14.5px;line-height:1.5}
+.enj-ex-b p{margin:8px 0}
+.enj-ex-h{font-weight:800;color:var(--gold)}
+.enj-ex-b ol{margin:4px 0 8px;padding-left:22px;display:grid;gap:6px}
+.enj-ex-f{background:rgba(201,162,39,.16);border-radius:10px;padding:8px 10px}
+.enj-ex-b b{color:var(--gold)!important;background:none!important;padding:0!important}
+.enj-plan .enj-ex-b li{background:none;padding:0;border-radius:0;font-size:14.5px}
 </style>
 <style>
   :root{
@@ -1685,7 +1698,7 @@ function enjeuxNode(){ const w=h('div',{class:'enj'});
   w.appendChild(h('p',{class:'enj-l'},"Énergie, alimentation, finance, santé… Comment les acteurs de chaque filière peuvent-ils <b>mieux coopérer</b>\u00a0? Et <b>mieux investir</b>, pour répondre au mieux aux besoins des citoyens\u00a0?"));
   w.appendChild(h('div',{class:'enj-g'},`<div class="enj-c"><b>🤝 Une bonne organisation, c'est…</b><span>Chacun peut <b>participer</b> aux sujets qui le concernent. Ensemble, on <b>analyse les besoins</b>, puis on s'organise pour y répondre, en répartissant équitablement les investissements. Vers une <b>prospérité dans l'intérêt de tous</b>.</span></div>`));
   w.appendChild(h('p',{class:'enj-h'},'Comment s\'y prendre\u00a0? 👇'));
-  const p=h('div',{class:'enj-plan'},`<b>🧭 Le plan de développement territorial</b><ul><li>⚖️ On <b>produit ensemble</b>, en plus grande quantité, pour des prix justes <small>(les économies d'échelle)</small></li><li>🎯 Les besoins des habitants sont <b>bien mieux identifiés</b>, et les producteurs s'organisent <small>(le marché intentionnel)</small></li><li>📅 On pense à <b>demain, à 10 ans et à 30 ans</b></li><li>🧪 On <b>teste</b> de nouvelles solutions, dans tous les domaines</li></ul><p><b>Pourquoi une région pilote&nbsp;?</b> L'objectif, c'est d'accompagner <b>tous les territoires</b>. Mais le chemin est exigeant&nbsp;: mieux vaut commencer par une région, assez grande pour produire et mutualiser, assez proche pour que chacun participe… et capable d'<b>inspirer les autres</b>.</p>
+  const p=h('div',{class:'enj-plan'},`<b>🧭 Le plan de développement territorial</b><ul><li>⚖️ On <b>produit ensemble</b>, en plus grande quantité, pour des prix justes <small>(les économies d'échelle)</small></li><li>🎯 Les besoins des habitants sont <b>bien mieux identifiés</b>, et les producteurs s'organisent <small>(le marché intentionnel)</small></li><li>📅 On pense à <b>demain, à 10 ans et à 30 ans</b></li><li>🧪 On <b>teste</b> de nouvelles solutions, dans tous les domaines</li></ul><details class="enj-ex"><summary>💡 Un exemple&nbsp;: et si une commune pouvait refaire une route… <b>sans impôt</b>&nbsp;?</summary><div class="enj-ex-b"><p>🏗️ <b>Aujourd'hui</b>, elle sollicite les partenaires adéquats pour un <b>cofinancement</b>.</p><p>🧭 <b>Avec un plan de développement régional concerté</b>, on regarde si la <b>ressource technique</b> et la <b>matière première</b> peuvent être <b>produites dans la région</b>.</p><p>💶 <b>Si oui</b>, on peut financer le projet avec une <b>monnaie régionale</b>, proportionnellement à l'<b>autonomie régionale du fournisseur</b>… sans besoin d'impôt.</p><p class="enj-ex-h">✅ À deux conditions</p><ol><li>La <b>faisabilité technique</b> et la <b>production locale</b>, évidemment.</li><li>Une <b>obligation de travailler</b>, instaurée par la région, pour au moins une partie de la population&nbsp;: de quoi garantir une certaine <b>productivité</b>. Expérimentale, avec des contours juridiques et des modalités opérationnelles à adapter.</li></ol><p>⚖️ <b>Pourquoi&nbsp;?</b> Sans <b>équilibre entre l'offre et la demande</b>, impossible de créer de la monnaie <i>ex nihilo</i> pour financer l'<b>économie réelle</b>.</p><p class="enj-ex-f">🔁 La route n'est qu'un exemple&nbsp;: c'est valable pour <b>n'importe quel projet</b>.</p></div></details><p><b>Pourquoi une région pilote&nbsp;?</b> L'objectif, c'est d'accompagner <b>tous les territoires</b>. Mais le chemin est exigeant&nbsp;: mieux vaut commencer par une région, assez grande pour produire et mutualiser, assez proche pour que chacun participe… et capable d'<b>inspirer les autres</b>.</p>
 <p><b>Et pourquoi le Sud-Ouest&nbsp;?</b> Il en a toutes les caractéristiques&nbsp;:</p><ul class="so"><li>🌾 La 1<sup>re</sup> région agricole de France, le 1<sup>er</sup> vignoble, près d'un cinquième des terres en bio en Occitanie</li><li>🌲 D'immenses forêts, un pôle aéronautique et spatial de niveau mondial</li><li>👥 Plus de 12 millions d'habitants&nbsp;: la taille d'un pays européen</li><li>🍽️ Et pourtant, moins de 2&nbsp;% de ce qu'on mange à Bordeaux vient de son aire périurbaine</li></ul>
 <p>Et si le Sud-Ouest accueillait la <b>première concertation intégrale</b> d'une région d'un pays industrialisé&nbsp;?</p>`);
   const a=h('a',{href:'#',class:'evb g'},'📖 Découvrir le plan régional'); a.onclick=e=>{ e.preventDefault(); openDoc('region'); }; p.appendChild(a);

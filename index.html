@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.counterapi.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Et si on améliorait ensemble l'organisation de nos territoires ? Une même méthode, de soi au territoire, et des médiateurs indépendants pour relier thématiques, acteurs et échelles.">
+<meta name="description" content="Sauvez votre région… et inspirez le monde. Une méthode simple pour mieux s'organiser, ensemble : chez soi, au travail, dans sa région, avec des médiateurs indépendants.">
 <link rel="canonical" href="https://kerracheothman-design.github.io/Site-geomediation-/">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Othman Kerrache · Géomédiation">
@@ -16,7 +16,7 @@
 {"@type":"Event","name":"À Biganos, une rencontre au service de nos territoires","description":"Le Tour de France de La Marche à suivre fait étape à Biganos : marche, puis rencontre sur les enjeux écologiques, les circuits courts, la gestion des incendies et la coopération des acteurs du territoire. Auberge espagnole.","startDate":"2026-11-08T13:30:00+01:00","endDate":"2026-11-08T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"location":{"@type":"Place","name":"La Serre Ô Délices","address":{"@type":"PostalAddress","streetAddress":"71 chemin de Pardies","addressLocality":"Biganos","postalCode":"33380","addressCountry":"FR"}},"image":["https://kerracheothman-design.github.io/Site-geomediation-/social/biganos-8-novembre-v2.jpg"],"organizer":[{"@type":"Organization","name":"Kyria et l'Association Gaya · La Marche à suivre","url":"https://lamarcheasuivre.net"},{"@id":"https://kerracheothman-design.github.io/Site-geomediation-/#org"}],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://facebook.com/events/s/la-marche-a-suivre/1438003731372309/"}}
 ]}
 </script>
-<title>Géomédiation · Et si on améliorait ensemble l'organisation de nos territoires ?</title>
+<title>Géomédiation · Sauvez votre région… et inspirez le monde</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1F3329">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="Géomédiation">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://kerracheothman-design.github.io/Site-geomediation-/">
-<meta property="og:title" content="Et si on améliorait ensemble l'organisation de nos territoires ?">
+<meta property="og:title" content="Géomédiation · Sauvez votre région… et inspirez le monde">
 <meta property="og:description" content="Une même méthode, de soi au territoire, et des médiateurs indépendants pour relier les thématiques, les acteurs et les échelles. Découvrez-la en 1 minute.">
 <meta property="og:image" content="https://kerracheothman-design.github.io/Site-geomediation-/social/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -399,6 +399,7 @@ html{scroll-behavior:smooth;}
 .pil{background:none!important;border-radius:0!important}
 .sitemap{text-align:left!important}.sitemap b{color:#E9C55A!important}.sitemap a{color:#F1E9D6!important;font-weight:600}
 #contact .site-h{display:none!important}
+.qui{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 14px;box-shadow:0 6px 18px rgba(31,51,41,.07);font-size:15.5px;line-height:1.55}.qui p{margin:0 0 8px}.qui-h{font:800 19px var(--display);color:#1F3329}
 </style>
 <style>
   :root{
@@ -1769,7 +1770,7 @@ function enjeuxNode(){ const w=h('div',{class:'enj'});
 <p>Et si le Sud-Ouest accueillait la <b>première concertation intégrale</b> d'une région d'un pays industrialisé&nbsp;?</p>`);
   const a=h('a',{href:'#',class:'evb g'},'📖 Découvrir le plan régional'); a.onclick=e=>{ e.preventDefault(); openDoc('region'); }; p.appendChild(a);
   w.appendChild(p);
-  const ax=h('div',{class:'annexe',id:'f-docs'}); ax.appendChild(h('p',{class:'annexe-h'},'📎 En annexe&nbsp;: <b>les dossiers</b><small>Plans, études et kits pratiques</small>')); ax.appendChild(docsNode()); w.appendChild(ax);
+  const ax=h('div',{class:'annexe',id:'f-docs'}); ax.appendChild(h('p',{class:'annexe-h'},'📚 <b>Les dossiers</b><small>Plans, études et kits pratiques</small>')); ax.appendChild(docsNode()); w.appendChild(ax);
   return w; }
 const FAQ=[["C'est pour qui ?","Pour tout le monde : un <b>individu</b>, une <b>famille</b>, une <b>entreprise</b>, une <b>filière</b>, un <b>territoire</b>. La méthode s'adapte à chaque échelle."],
  ["Combien ça coûte ?","Le site et la fiche sont <b>gratuits</b>. Les accompagnements s'adaptent à <b>vos besoins</b> et à <b>vos objectifs</b> : tout commence par un échange."],
@@ -2360,7 +2361,7 @@ function restructure(){
     dossiers:['f-docs','qs',R.querySelector(':scope>.bonus-card')],
     reseau:['agir-go','f-reponse','f-pros','f-med','f-soon'],
     outils:['f-quiz','f-accomp'],
-    contact:['f-faq','contact']};
+    contact:[(()=>{ const q=h('section',{class:'qui rv in',id:'qui'},`<p class="qui-h">👋 Qui sommes-nous&nbsp;?</p><p>Géomédiation est née de <b>15 ans d'enquête de terrain</b>, menée par <b>Othman Kerrache</b>, géographe spécialisé dans l'<b>organisation territoriale concertée</b> et médiateur territorial indépendant.</p><p>Aujourd'hui, un <b>réseau de médiateurs et de professionnels</b> la fait vivre, en France et dans la francophonie.</p>`); return q; })(),'f-faq','contact']};
   const imgs=plusB?[...plusB.querySelectorAll(':scope>.plus-l')].pop():null;
   const anchor=R.querySelector(':scope>.bon-endroit');
   const put=e=>{ if(anchor) R.insertBefore(e,anchor); else R.appendChild(e); };
@@ -2377,9 +2378,9 @@ function restructure(){
     put(nav); });
   const fp=G('f-plus'); if(fp) fp.remove();
   /* plan du site */
-  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact']]]];
+  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact'],['@qui','Qui sommes-nous ?']]]];
   const sm=h('nav',{class:'sitemap','aria-label':'Plan du site'},SM.map(([g,L])=>`<div><b>${g}</b>${L.map(([t,l])=>`<a href="#" data-t="${t}">${l}</a>`).join('')}</div>`).join(''));
-  sm.querySelectorAll('a').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=a.dataset.t; if(t==='@fiche') go('recap'); else tabGo(t); });
+  sm.querySelectorAll('a').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=a.dataset.t; if(t==='@fiche') go('recap'); else if(t==='@qui') navGo('qui'); else tabGo(t); });
   sm.classList.add('bon-endroit'); put(sm);
   MENU={};
 }
@@ -2779,7 +2780,7 @@ document.addEventListener('focusout',()=>document.body.classList.remove('typing'
 { const q=h('nav',{class:'qbar', 'aria-label':'À tout moment'});
   q.append(h('button',{class:'qq', type:'button', onclick:()=>openSheet('q')},'💬 Question'), h('button',{class:'qo', type:'button', onclick:()=>openSheet('obj')},'🎯 Objectif'), h('button',{class:'qf', id:'qbF', type:'button', onclick:()=>navGo('recap')},'📇 Ma fiche'));
   document.body.appendChild(q); window.fabTop=()=>{ const f=$('qbF'); if(f) f.classList.toggle('on', state.view==='recap'); }; fabTop(); }
-{ const t=location.hash.slice(1); state.tab=TABS.some(x=>x[0]===t)?t:'accueil'; }
+{ const AL={decouvrir:'question',agir:'outils'}; let t=location.hash.slice(1); t=AL[t]||t; state.tab=TABS.some(x=>x[0]===t)?t:'accueil'; }
 if(location.hash==='#recap') state.view='recap';
 render();
 if(/^#(recap)$/.test(location.hash)) history.replaceState(null,'',location.href.split('#')[0]);
@@ -2824,11 +2825,11 @@ function tabOf(el){ let c=el; while(c&&c.parentElement!==root) c=c.parentElement
 function paintSub(t){ let s=$('tabSub'); if(!s){ s=h('div',{class:'tab-sub',id:'tabSub'}); s.dataset.tab='all'; root.prepend(s); } s.innerHTML=''; const L=(typeof MENU!=='undefined'&&MENU)?MENU[t]:null; s.hidden=!L;
   if(L) L.forEach(([id,lab])=>{ const b=h('button',{type:'button',class:'tab-chip'},lab); b.onclick=()=>navGo(id); s.appendChild(b); }); }
 function showTab(t,quiet){ if(!TABS.some(x=>x[0]===t)) t='accueil'; state.tab=t; if(state.view!=='home'){ go('home'); return; }
-  restoreInl(); root.dataset.tab=t; paintSub(t);
+  restoreInl(); root.dataset.tab=t; paintSub(t); { const PT={question:'Une question',methode:'La méthode',region:'Ma région',soi:'Et pour soi ?',pourqui:'Pour qui ?',dossiers:'Les dossiers',outils:'Le quiz et l\'auto-évaluation',reseau:'Le réseau',contact:'Contact'}; document.title=(PT[t]?PT[t]+' · ':'')+'Géomédiation · Sauvez votre région… et inspirez le monde'; }
   document.querySelectorAll('.sitenav .nv').forEach(b=>b.classList.toggle('on',b.dataset.grp?b.dataset.grp.split(',').includes(t):(b.dataset.tab===t&&!(t==='accueil'&&b.dataset.anc))));
   const want=t==='accueil'?location.pathname+location.search:'#'+t; if(!quiet && (location.pathname+location.search+location.hash)!==want && !(t==='accueil'&&!location.hash)) history.pushState(null,'',want);
   if(!quiet) scrollTo({top:0,behavior:'smooth'}); save(); }
-addEventListener('popstate',()=>{ const t=location.hash.slice(1)||'accueil'; if(TABS.some(x=>x[0]===t)){ if(state.view!=='home'){ state.tab=t; state.view='home'; render(); } else showTab(t,true); } });
+addEventListener('popstate',()=>{ const AL={decouvrir:'question',agir:'outils'}; let t=location.hash.slice(1)||'accueil'; t=AL[t]||t; if(TABS.some(x=>x[0]===t)){ if(state.view!=='home'){ state.tab=t; state.view='home'; render(); } else showTab(t,true); } });
 function navGo(id){ restoreInl(); const sn=$('subnav'); if(sn) sn.hidden=true;
   if(id==='recap'){ go('recap'); scrollTo({top:0,behavior:'smooth'}); return; } if(id==='reseau'){ go('dream','reseau'); scrollTo({top:0,behavior:'smooth'}); return; }
   const goTo=()=>{ const el=document.getElementById(id); if(!el) return; const t=tabOf(el); if(t&&t!=='all'&&t!==root.dataset.tab) showTab(t,true); if(el.tagName==='DETAILS') el.open=true; let pd=el.parentElement&&el.parentElement.closest('details'); while(pd){ pd.open=true; pd=pd.parentElement&&pd.parentElement.closest('details'); } el.classList.add('in'); el.scrollIntoView({behavior:'smooth',block:'start'}); };

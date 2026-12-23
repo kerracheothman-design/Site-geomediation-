@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Maquette · Nouvelle page d'accueil · Géomédiation</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/bricolage.woff') format('woff');font-weight:500 800;font-display:swap}
+@font-face{font-family:'Figtree';src:url('fonts/figtree.woff') format('woff');font-weight:300 900;font-display:swap}
+:root{--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif;--forest:#2F4A3C;--deep:#1F3329;--gold:#C9A227;--gold2:#E9C55A;--clay:#A04F35;--cream:#F6F1E7;--ink:#241E14;--muted:#6B634C}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--b);color:var(--ink);background:var(--deep);-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.tag{background:var(--gold);color:var(--deep);text-align:center;font:800 12px var(--b);padding:7px;letter-spacing:.04em}
+header{padding:16px 0 10px}.logo{font:800 22px var(--d);letter-spacing:.18em;color:var(--gold2)}.logo small{display:block;font:600 12px var(--b);letter-spacing:0;color:#E9DFC3;opacity:.8;margin-top:2px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}nav a{flex:none;text-decoration:none;font:700 13px var(--b);color:#F6F1E7;background:rgba(255,255,255,.1);padding:8px 13px;border-radius:999px}nav a.on{background:var(--cream);color:var(--deep)}nav a.me{background:var(--gold);color:var(--deep)}
+main{background:var(--cream);border-radius:28px 28px 0 0;margin-top:10px;padding:8px 0 40px}
+section{padding:34px 0 8px}
+.k{font:800 12.5px var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--clay);text-align:center;margin:0 0 10px}
+h1{font:800 44px/1.02 var(--d);text-align:center;margin:6px 0 14px;color:var(--deep);letter-spacing:-.02em}h1 em{font-style:normal;color:var(--clay)}
+.sub{text-align:center;font-size:17px;line-height:1.5;color:#3d3628;margin:0 auto 22px;max-width:30em}
+.q{display:block;margin:0 auto 22px;max-width:30em;background:#fff;border-radius:18px;padding:14px 16px;text-align:center;font:700 16.5px/1.4 var(--b);color:var(--deep);box-shadow:0 8px 24px rgba(31,51,41,.1);border-left:5px solid var(--gold)}
+.cta{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:0 auto}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:15px 20px;font:800 16px var(--b)}
+.b1{background:var(--clay);color:#fff;box-shadow:0 8px 20px rgba(160,79,53,.3)}.b2{background:#fff;color:var(--deep);border:2px solid var(--deep)}
+h2{font:800 30px/1.1 var(--d);text-align:center;margin:0 0 6px;color:var(--deep)}h2 em{font-style:normal;color:var(--clay)}
+.h2s{text-align:center;color:var(--muted);font-size:15.5px;margin:0 0 18px}
+.ba{display:grid;grid-template-columns:1fr 20px 1fr;gap:7px 4px;align-items:center;background:#fff;border-radius:22px;padding:14px 10px;box-shadow:0 6px 18px rgba(31,51,41,.08)}
+.ba b{font:800 13px var(--b);text-align:center;padding-bottom:4px}.ba span{border-radius:12px;padding:8px 6px;font:700 13.5px var(--b);text-align:center}.p{background:#F3E6E1;color:#6E3A27}.s{background:#E2F0E4;color:#24543A}.a{background:none!important;color:var(--gold);font-size:18px!important}
+.steps{display:grid;gap:12px}.st{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 18px rgba(31,51,41,.07)}
+.st i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--d);font-style:normal;color:#fff;background:var(--forest)}.st:nth-child(2) i{background:var(--gold);color:var(--deep)}.st:nth-child(3) i{background:var(--clay)}
+.st h3{margin:2px 0 4px;font:800 18px var(--d);color:var(--deep)}.st p{margin:0;font-size:15px;line-height:1.45;color:#4a4232}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pf{background:var(--deep);color:#fff;border-radius:20px;padding:16px 12px;text-align:center}.pf b{display:block;font:800 34px/1 var(--d);color:var(--gold2)}.pf span{font-size:13.5px;opacity:.9}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.door{position:relative;border-radius:22px;padding:18px 14px 16px;color:#fff;text-decoration:none;min-height:150px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(31,51,41,.15)}
+.door .e{font-size:30px}.door b{font:800 18px/1.15 var(--d);margin:10px 0 4px}.door small{font-size:13.5px;line-height:1.35;opacity:.92}.door:after{content:'→';position:absolute;right:14px;top:14px;font:800 18px var(--b);opacity:.8}
+.d1{background:linear-gradient(140deg,#8A6699,#5A3D68)}.d2{background:linear-gradient(140deg,#4F82A6,#2E5470)}.d3{background:linear-gradient(140deg,#3D6150,#1F3329)}.d4{background:linear-gradient(140deg,#C97A5C,#94492F)}
+.final{background:linear-gradient(150deg,var(--forest),var(--deep));color:#fff;border-radius:26px;padding:30px 20px;text-align:center;margin-top:10px}.final h2{color:#fff}.final h2 em{color:var(--gold2)}.final p{opacity:.9;margin:0 0 18px}
+.final .b2{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.final .b1{background:var(--gold);color:var(--deep);box-shadow:none}
+.note{margin:26px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+@media(min-width:620px){h1{font-size:56px}.proof{grid-template-columns:repeat(4,1fr)}.cta{flex-direction:row;max-width:520px}.cta .btn{flex:1}}
+</style></head><body>
+<div class="tag">✏️ MAQUETTE · proposition de nouvelle page d'accueil · non publiée</div>
+<div class="wrap"><header><div class="logo">GÉOMÉDIATION<small>Inspirée de la géographie, science de l'organisation des territoires</small></div>
+<nav><a class="on" href="#">🏠 Accueil</a><a href="#">🧭 La méthode</a><a href="#">🌍 Ma région</a><a href="#">🤝 Le réseau</a><a class="me" href="#">📇 Mon espace</a></nav></header></div>
+<main><div class="wrap">
+
+<section style="padding-top:26px">
+<p class="k">🌍 Une méthode simple · un réseau pour avancer</p>
+<h1>Sauvez votre <em>région</em>… et inspirez le <em>monde</em>.</h1>
+<p class="sub">Moins de problèmes, des solutions plus accessibles : chez soi, au travail, dans sa région. Et si tout commençait par <b>une seule question</b> ?</p>
+<p class="q">💬 « Souhaiteriez-vous qu'une meilleure organisation soit mise en place ? »</p>
+<div class="cta"><a class="btn b1" href="#">🚀 Je commence</a><a class="btn b2" href="#">▶️ Comprendre en 1 minute</a></div>
+</section>
+
+<section>
+<h2>Ce qui <em>change</em></h2><p class="h2s">Quand une société s'organise mieux…</p>
+<div class="ba"><b>😟 Aujourd'hui</b><b></b><b>😊 Demain</b>
+<span class="p">🚗 Accidents</span><span class="a">→</span><span class="s">🛡️ Sécurité</span>
+<span class="p">🩺 Maladies</span><span class="a">→</span><span class="s">💚 Santé</span>
+<span class="p">⚔️ Guerres</span><span class="a">→</span><span class="s">🕊️ Paix</span>
+<span class="p">🏭 Pollution</span><span class="a">→</span><span class="s">🌿 Environnement sain</span>
+<span class="p">👊 Violences</span><span class="a">→</span><span class="s">🤝 Respect</span>
+<span class="p">📉 Crises</span><span class="a">→</span><span class="s">⚖️ Équilibre</span></div>
+</section>
+
+<section>
+<h2>Comment ça <em>marche</em> ?</h2><p class="h2s">Comme un toboggan : bien commencer… et le reste coule de source.</p>
+<div class="steps">
+<div class="st"><i>1</i><div><h3>Une question</h3><p>En famille, au travail, dans le quartier : on demande si chacun souhaite une meilleure organisation.</p></div></div>
+<div class="st"><i>2</i><div><h3>On s'organise ensemble</h3><p>Besoins, solutions, projets, vote, évaluation… et on célèbre les réussites.</p></div></div>
+<div class="st"><i>3</i><div><h3>Votre région avance</h3><p>Des médiateurs relient tous les acteurs autour d'un plan de développement régional, construit ensemble.</p></div></div>
+</div></section>
+
+<section>
+<h2>Déjà en <em>route</em></h2><p class="h2s">Une méthode née sur le terrain.</p>
+<div class="proof"><div class="pf"><b>15 ans</b><span>d'enquête de terrain</span></div><div class="pf"><b>13</b><span>médiateurs</span></div><div class="pf"><b>25</b><span>professionnels engagés</span></div><div class="pf"><b>5</b><span>thématiques</span></div></div>
+</section>
+
+<section>
+<h2>Par où <em>commencer</em> ?</h2><p class="h2s">Choisissez votre porte.</p>
+<div class="doors">
+<a class="door d1" href="#"><span class="e">🧠</span><b>Pour moi</b><small>La paix intérieure, avec l'auto-coaching</small></a>
+<a class="door d2" href="#"><span class="e">🏡</span><b>Chez moi et au travail</b><small>Famille, équipe, association</small></a>
+<a class="door d3" href="#"><span class="e">🌍</span><b>Pour ma région</b><small>Le plan régional, et témoigner en vidéo</small></a>
+<a class="door d4" href="#"><span class="e">🤝</span><b>Je rejoins le réseau</b><small>Partager mes compétences, animer les échanges</small></a>
+</div></section>
+
+<section>
+<div class="final"><h2>Et si on avançait <em>ensemble</em> ?</h2><p>Votre fiche acteur, vos objectifs… et les bons partenaires pour les atteindre.</p>
+<div class="cta"><a class="btn b1" href="#">📇 Ma fiche acteur</a><a class="btn b2" href="#">🎥 Je témoigne</a></div></div>
+<p class="note">Tout le contenu actuel est conservé, rangé dans les onglets La méthode, Ma région, Le réseau et Mon espace.</p>
+</section>
+
+</div></main></body></html>

@@ -403,6 +403,13 @@ html{scroll-behavior:smooth;}
 .h1-sci{font-size:clamp(28px,7.4vw,46px)!important;line-height:1.08!important}
 .niv4{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 4px}.niv4 span{background:#fff;border-radius:999px;padding:8px 14px;font:800 14.5px var(--body);color:#1F3329;box-shadow:0 4px 12px rgba(31,51,41,.08)}
 .h1-geo{text-align:center;font:700 18px var(--body);color:#1F3329;margin:-4px 0 14px}.h1-geo b{color:var(--clay)}
+.niv4 button{border:0;cursor:pointer;background:#fff;border-radius:999px;padding:9px 15px;font:800 14.5px var(--body);color:#1F3329;box-shadow:0 4px 12px rgba(31,51,41,.1)}.niv4 button::after{content:' →';color:var(--clay)}
+.easy{display:grid;gap:10px;margin:12px 0 14px}.ez{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(31,51,41,.07);font-size:15.5px;line-height:1.55}
+.ez p{margin:6px 0}.ez-h{font:800 17px var(--display);color:#1F3329;margin:0 0 4px!important}
+.ez summary{cursor:pointer;list-style:none;font:800 17px var(--display);color:#1F3329}.ez summary::-webkit-details-marker{display:none}.ez summary::after{content:' ▾';color:var(--clay)}.ez[open] summary::after{content:' ▴'}
+.ez1{border-left:5px solid var(--gold)}.ez2{border-left:5px solid var(--clay)}.ez3{border-left:5px solid #2F4A3C}.ez-go{margin-top:8px}
+.ez-form{margin:4px 0 14px;border-radius:18px;background:rgba(255,255,255,.6);border:2px dashed rgba(47,74,60,.35);padding:4px 10px}
+.ez-form>summary{cursor:pointer;list-style:none;padding:12px 6px;font:800 17px var(--display);color:#1F3329}.ez-form>summary::-webkit-details-marker{display:none}.ez-form>summary small{display:block;font:600 13px var(--body);color:var(--muted)}
 </style>
 <style>
   :root{
@@ -2331,7 +2338,7 @@ function restructure(){
   const home=h('section',{class:'h1-home',id:'home1'},`<h1 class="dream-h1 h1-sci">Et si tous nos problèmes venaient de l'<em>organisation</em> de la société&nbsp;?</h1>
     <p class="h1-geo">La <b>géographie</b> nous l'explique.</p>
     <p class="hero-sub"><b>4 niveaux d'organisation</b> qu'on peut tous améliorer.</p>
-    <div class="niv4"><span>🧠 Soi</span><span>🏡 Son foyer</span><span>💼 Son travail</span><span>🌍 Son territoire</span></div>
+    <div class="niv4"><button type="button" data-d="pensee">🧠 Soi</button><button type="button" data-d="maison">🏡 Son foyer</button><button type="button" data-d="entreprise">💼 Son travail</button><button type="button" data-d="idees">🌍 Son territoire</button></div>
     <p class="pil" id="h-comp">📖 Comprendre <small>en 4 étapes</small></p>
     <div class="cps">
       <button type="button" class="cp" data-t="question"><span class="cp-n">1</span><span class="cp-e">💬</span><b>Une question</b><span class="cp-q">«&nbsp;Souhaiteriez-vous qu'une meilleure organisation soit mise en place&nbsp;?&nbsp;»</span><i>En savoir plus →</i></button>
@@ -2347,7 +2354,7 @@ function restructure(){
       <button type="button" class="act a1" data-a="fiche"><span>📇</span><b>Ma fiche acteur</b><small>Vos objectifs… et les bons partenaires</small></button>
       <button type="button" class="act a2" data-a="reseau"><span>🤝</span><b>Le réseau</b><small>Trouver un médiateur, un pro… ou nous rejoindre</small></button>
     </div>`);
-  home.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); tabGo(b.dataset.t); });
+  home.querySelectorAll('.niv4 [data-d]').forEach(b=>b.onclick=()=>go('dream',b.dataset.d)); home.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); tabGo(b.dataset.t); });
   home.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='fiche') go('recap'); else if(a==='reseau') tabGo('reseau'); else if(a==='quiz') navGo('f-quiz'); else navGo('f-accomp'); });
   const first=R.firstElementChild&&R.firstElementChild.id==='tabSub'?R.firstElementChild.nextSibling:R.firstElementChild;
   R.insertBefore(home,first);
@@ -2449,6 +2456,14 @@ function renderDream(){
     d.levels.forEach((L,i)=>{ const n=i+1, cur=Math.min((state.cur||{})[d.k]||lv,lv), done=n<=lv&&!lvlTodo(d,i).length, st=(n<=lv?'open':(n===lv+1?'next':''))+(n===cur?' cur':'');
       nav.appendChild(h('button',{class:st, 'aria-label':`Niveau ${n} : ${L.name||LEVEL_NAMES[i]}`, onclick:()=>openLevel(d,n)}, `<b>${done?'✓ ':''}Niveau ${n}</b><span>${L.name||LEVEL_NAMES[i]}</span>`)); });
     return nav; };
+  const ezMark=root.children.length;
+  if(d.defi){ const L1=d.levels[0], L3=d.levels[2]||{};
+    const ez=h('div',{class:'easy'},`<div class="ez ez1"><p class="ez-h">💡 En bref</p><p>${L1.intro||''}</p></div>
+      <details class="ez ez2"><summary>👉 Que faire&nbsp;?</summary><p>${d.defi}</p><button type="button" class="btn btn-primary ez-go">📝 Je fais le point, en 2 minutes</button></details>
+      <details class="ez ez3"><summary>📖 Plus de détails</summary>${(L3.parts||[]).map(P=>`<p><b>${P.h||''}</b><br>${P.p||''}</p>`).join('')}</details>`);
+    ez.querySelector('.ez-go').onclick=()=>{ const w=$('ezForm'); if(w){ w.open=true; w.scrollIntoView({behavior:'smooth',block:'start'}); } };
+    add(ez); }
+  const ezStart=root.children.length;
   add(h('div',{class:'lvl-prog', 'aria-hidden':'true'},`<i style="width:${Math.round(lv/d.levels.length*100)}%"></i>`));
   { const nv=mkNav(); nv.classList.add('sticky'); add(nv); }
   const wires=[];
@@ -2457,7 +2472,7 @@ function renderDream(){
     const L=d.levels[i]; const card=h('section',{class:'lvl l'+(i+1), id:'lvl-'+(i+1)});
     { const r=h('div',{class:'qa-row'}); r.append(h('div',{class:'lvl-badge'},`Niveau ${i+1} · ${L.name||LEVEL_NAMES[i]}`), qa(`${d.e} ${d.cat} · Niveau ${i+1}`)); card.appendChild(r); }
     if(i===0 && d.tuto){ const f=h('figure',{class:'intro-video tuto'}); f.innerHTML=`<video controls playsinline preload="none" aria-label="Tuto ${d.t}"><source src="${d.tuto}" type="video/mp4"></video><figcaption>🎬 Le tuto en 1 minute</figcaption>`; card.appendChild(f); }
-    if(L.intro) card.appendChild(h('p',{class:'lvl-intro'},L.intro));
+    if(L.intro && !(i===0&&d.defi)) card.appendChild(h('p',{class:'lvl-intro'},L.intro));
     (L.parts||[]).forEach(P=>{ const box=h('div',{class:'lvl-part'});
       if(P.h){ const r=h('div',{class:'qa-row'}); r.append(h('h3',null,P.h), qa(`${d.e} ${d.cat} · ${P.h.replace(/<[^>]+>/g,'')}`)); box.appendChild(r); }
       if(P.v) box.appendChild(h('div',{class:'visual'},P.v()));
@@ -2476,6 +2491,7 @@ function renderDream(){
     root.appendChild(card);
   }
   wires.forEach(f=>f());
+  if(d.defi){ const nodes=[...root.children].slice(ezStart); const w=h('details',{class:'ez-form',id:'ezForm'},'<summary>📝 Je fais le point <small>Niveaux 1 à 3 · à votre rythme</small></summary>'); if(answered(d.k)||(state.cur||{})[d.k]) w.open=true; nodes.forEach(n=>w.appendChild(n)); root.appendChild(w); }
   const others=[...PICKS,'reseau'].map(k=>DREAMS.find(x=>x.k===k)).filter(x=>x.k!==d.k);
   if(others.length){ const ex=h('div',{class:'explore'}); ex.appendChild(h('p',{class:'explore-h'},'✨ Les autres domaines'));
     const L=LINKS[d.k]||{}; const g=h('div',{class:'link-list'}); others.forEach(x=>{ const done=answered(x.k); g.appendChild(h('button',{class:'link-btn', onclick:()=>go('dream',x.k)},`<span class="lk-e">${x.e}</span><span class="lk-t"><b>${x.pick||x.t}${done?' ✓':''}</b><small>${L[x.k]||''}</small></span><i>→</i>`)); });

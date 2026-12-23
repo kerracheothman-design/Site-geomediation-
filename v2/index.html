@@ -1315,6 +1315,11 @@ body{background:#14285A!important;background-image:linear-gradient(160deg,#0F8A9
 .phr-c{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid #CFE1E6;background:#F7FBFC;border-radius:16px;padding:12px 14px;cursor:pointer;font:500 15px/1.5 var(--body);color:#152033}
 .phr-c.on{border-color:#17A9A8;background:#E6F6F6}
 .phr-l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#17A9A8,#3E8EDB);color:#fff;font:800 15px var(--body)}
+.slg{margin:0 0 18px;border-radius:18px;background:linear-gradient(140deg,#17A9A8,#3E8EDB 55%,#7B66E0);color:#fff;text-align:center;overflow:hidden}
+.slg summary{list-style:none;cursor:pointer;padding:20px 16px 16px}.slg summary::-webkit-details-marker{display:none}
+.slg-t{display:block;font:800 26px/1.15 var(--display)}.slg-t em{font-style:normal;color:#FFE08A}
+.slg-m{display:inline-block;margin-top:10px;font:800 13.5px var(--body);border-bottom:1.5px solid rgba(255,255,255,.8)}
+.slg-b{background:#fff;color:#152033;text-align:left;padding:14px 16px;font-size:15px;line-height:1.55}.slg-b p{margin:0 0 8px}.slg-b b{color:#14285A}
 </style>
 </head>
 <body>
@@ -2334,10 +2339,15 @@ function renderHome(){
 }
 
 
-const PHR=[['a',"Tant qu'on n'a pas compris comment <b>améliorer l'organisation</b> de notre société, on aura du mal à s'intéresser à la façon de <b>prendre soin de soi</b>."],['b',"On a du mal à <b>prendre complètement soin de soi</b> tant qu'on ne comprend pas que chacun dépend de l'<b>organisation de notre société</b>… et que l'on peut <b>tous contribuer</b> à son amélioration."]];
-const PHR_API='https://api.counterapi.dev/v1/geomediation-phrase/';
+const PHR=[['a',"Difficile de <b>prendre soin de soi</b> dans une société <b>mal organisée</b>… et difficile de <b>bien organiser la société</b> quand on prend mal soin de soi."],['b',"Prendre soin de soi, c'est <b>prendre soin de son environnement</b>. Et prendre soin de son environnement, c'est <b>prendre soin de soi</b>."]];
+const PHR_API='https://api.counterapi.dev/v1/geomediation-phrase2/';
 function phraseNode(){ const w=h('section',{class:'phr',id:'phrase'}); const P=state.phr||(state.phr={});
-  w.innerHTML='<p class="phr-h">🗳️ Et vous, quelle phrase vous parle le plus&nbsp;?</p>';
+  w.innerHTML=`<details class="slg"><summary><span class="slg-t">Égoïste et altruiste,<br><em>enfin réconciliés.</em></span><span class="slg-m">En savoir plus ▾</span></summary>
+    <div class="slg-b"><p>🔁 <b>Le cercle vicieux</b>&nbsp;: notre environnement est mal organisé… donc nous sommes mal organisés… donc nous contribuons à ce qu'il le reste.</p>
+    <p>🌱 <b>Le cercle vertueux</b>&nbsp;: on part de <b>n'importe quel sujet</b> (sa santé, son foyer, son travail, son territoire) et on le <b>relie aux autres</b>, à son rythme.</p>
+    <p>⚖️ <b>Résultat</b>&nbsp;: on prend <b>autant soin de soi que de son environnement</b>. Car on ne peut pas être égoïste sans être altruiste… ni altruiste sans être égoïste.</p></div></details>
+    <p class="phr-h">🗳️ Et vous, quelle phrase vous parle le plus&nbsp;?</p>`;
+  w.querySelector('.slg').addEventListener('toggle',e=>{ e.target.querySelector('.slg-m').textContent=e.target.open?'Fermer ▴':'En savoir plus ▾'; });
   const g=h('div',{class:'phr-g'}); const res=h('div',{class:'nom-res'}); const vote=h('button',{class:'evb g',type:'button'},'🗳️ Je vote');
   const get=k=>fetch(PHR_API+k+'/').then(r=>r.ok?r.json():{count:0}).then(j=>Number(j&&j.count)||0).catch(()=>null);
   const showRes=()=>{ Promise.all(PHR.map(x=>get(x[0]))).then(c=>{ if(c.some(x=>x===null)) return; const t=c[0]+c[1]; if(!t) return; res.innerHTML='<p class="nom-rt">Les votes : <b>'+t+'</b></p>'+PHR.map((x,i)=>{ const p=Math.round(100*c[i]/t); return `<div class="nom-r"><span>Phrase ${x[0].toUpperCase()}</span><i><em style="width:${p}%"></em></i><b>${p} %</b></div>`; }).join(''); }); };

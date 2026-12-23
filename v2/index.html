@@ -2315,7 +2315,7 @@ function renderHome(){
     ['f-quiz'].forEach(id=>{ const e=$(id); if(e){ e.classList.add('in'); body.appendChild(e); } });
     body.appendChild(h('p',{class:'plus-l'},`🎞️ <a href="#" onclick="go('dream','comprendre');return false">Le projet en images</a> · 🌐 <a href="#" onclick="go('dream','reseau');return false">Le réseau en détail</a>`));
     const fp=fold('f-plus','📚 Pour aller plus loin','Quiz, auto-évaluation, profils, méthode…',[body]); const bn=$('f-enjeux'); if(bn) bn.after(fp); { const ag=$('agir-go'), fa=$('f-accomp'), fm=$('f-method'); if(ag&&fa){ ag.after(fa); fa.classList.add('in'); if(fm){ fa.after(fm); fm.classList.add('in'); } } } const fq=$('f-faq'), of=$('f-offres'); if(fq&&of) fq.before(of); }
-  add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous façonne <em>autant que nous le façonnons.</em>'));
+  add(h('p',{class:'bon-endroit', style:'margin-top:24px'},'Notre environnement nous construit <em>autant que nous le construisons.</em>'));
   restructure();
 }
 

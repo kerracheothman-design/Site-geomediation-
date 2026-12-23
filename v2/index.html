@@ -402,6 +402,7 @@ html{scroll-behavior:smooth;}
 .qui{background:#fff;border-radius:20px;padding:16px 18px;margin:0 0 14px;box-shadow:0 6px 18px rgba(31,51,41,.07);font-size:15.5px;line-height:1.55}.qui p{margin:0 0 8px}.qui-h{font:800 19px var(--display);color:#1F3329}
 .h1-sci{font-size:clamp(28px,7.4vw,46px)!important;line-height:1.08!important}
 .niv4{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0 4px}.niv4 span{background:#fff;border-radius:999px;padding:8px 14px;font:800 14.5px var(--body);color:#1F3329;box-shadow:0 4px 12px rgba(31,51,41,.08)}
+.h1-geo{text-align:center;font:700 18px var(--body);color:#1F3329;margin:-4px 0 14px}.h1-geo b{color:var(--clay)}
 </style>
 <style>
   :root{
@@ -2327,7 +2328,8 @@ function restructure(){
   const COMP=['question','methode','region','soi','pourqui','dossiers'];
   const tabGo=t=>{ showTab(t); scrollTo({top:0,behavior:'smooth'}); };
   /* ---------- ACCUEIL : l'essentiel ---------- */
-  const home=h('section',{class:'h1-home',id:'home1'},`<h1 class="dream-h1 h1-sci">La science nous l'explique&nbsp;: tous nos problèmes viennent de l'<em>organisation</em> de la société.</h1>
+  const home=h('section',{class:'h1-home',id:'home1'},`<h1 class="dream-h1 h1-sci">Et si tous nos problèmes venaient de l'<em>organisation</em> de la société&nbsp;?</h1>
+    <p class="h1-geo">La <b>géographie</b> nous l'explique.</p>
     <p class="hero-sub"><b>4 niveaux d'organisation</b>… et on peut <b>tous</b> les améliorer.</p>
     <div class="niv4"><span>🧠 Soi</span><span>🏡 Son foyer</span><span>💼 Son travail</span><span>🌍 Son territoire</span></div>
     <p class="pil" id="h-comp">📖 Comprendre <small>en 4 étapes</small></p>

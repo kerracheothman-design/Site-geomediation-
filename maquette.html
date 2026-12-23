@@ -33,10 +33,17 @@ h2{font:800 30px/1.1 var(--d);text-align:center;margin:0 0 6px;color:var(--deep)
 .final .b2{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.final .b1{background:var(--gold);color:var(--deep);box-shadow:none}
 .note{margin:26px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 @media(min-width:620px){h1{font-size:56px}.proof{grid-template-columns:repeat(4,1fr)}.cta{flex-direction:row;max-width:520px}.cta .btn{flex:1}}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act a{background:#fff;border-radius:18px;padding:14px 12px;text-decoration:none;color:var(--ink);box-shadow:0 6px 18px rgba(31,51,41,.08);border-top:4px solid var(--gold)}
+.act span{font-size:26px;display:block}.act b{display:block;font:800 16.5px var(--d);color:var(--deep);margin:6px 0 3px}.act small{font-size:13px;line-height:1.35;color:#5b5340}
+.perso{text-align:center;margin:16px 0 0;font-size:15px;color:var(--muted)}.perso a,.more a{color:var(--clay);font-weight:800;text-decoration:none}.more{text-align:center;margin:14px 0 0}
+.off{display:grid;gap:10px}.off div{background:#fff;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:40px 1fr;column-gap:10px;box-shadow:0 6px 18px rgba(31,51,41,.07)}.off span{grid-row:span 2;font-size:28px}.off b{font:800 16.5px var(--d);color:var(--deep)}.off small{font-size:14px;color:#5b5340;line-height:1.4}
+footer{background:var(--deep);color:#E9DFC3;padding:28px 0 36px}.map{display:grid;grid-template-columns:1fr 1fr;gap:18px}.map b{display:block;color:var(--gold2);font:800 15px var(--d);margin-bottom:6px}.map a{display:block;color:#E9DFC3;text-decoration:none;font-size:14px;padding:3px 0;opacity:.9}.fl{margin:22px 0 0;font-size:13px;opacity:.7;text-align:center}
+main{border-radius:28px 28px 0 0}
+@media(min-width:620px){.act{grid-template-columns:repeat(3,1fr)}.map{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div class="tag">✏️ MAQUETTE · proposition de nouvelle page d'accueil · non publiée</div>
 <div class="wrap"><header><div class="logo">GÉOMÉDIATION<small>Inspirée de la géographie, science de l'organisation des territoires</small></div>
-<nav><a class="on" href="#">🏠 Accueil</a><a href="#">🧭 La méthode</a><a href="#">🌍 Ma région</a><a href="#">🤝 Le réseau</a><a class="me" href="#">📇 Mon espace</a></nav></header></div>
+<nav><a class="on" href="#">Accueil</a><a href="#">La méthode</a><a href="#">Ma région</a><a href="#">Le réseau</a><a href="#">Ressources</a><a class="me" href="#">📇 Mon espace</a></nav></header></div>
 <main><div class="wrap">
 
 <section style="padding-top:26px">
@@ -45,6 +52,19 @@ h2{font:800 30px/1.1 var(--d);text-align:center;margin:0 0 6px;color:var(--deep)
 <p class="sub">Moins de problèmes, des solutions plus accessibles : chez soi, au travail, dans sa région. Et si tout commençait par <b>une seule question</b> ?</p>
 <p class="q">💬 « Souhaiteriez-vous qu'une meilleure organisation soit mise en place ? »</p>
 <div class="cta"><a class="btn b1" href="#">🚀 Je commence</a><a class="btn b2" href="#">▶️ Comprendre en 1 minute</a></div>
+</section>
+
+<section>
+<h2>Vous êtes <em>…</em></h2><p class="h2s">Chacun a sa place. Trouvez la vôtre.</p>
+<div class="act">
+<a href="#"><span>🙋</span><b>Citoyen</b><small>Faire le point sur votre vie, donner votre avis, agir près de chez vous</small></a>
+<a href="#"><span>🏛️</span><b>Élu, collectivité</b><small>Une concertation avec tous les acteurs, pour un plan de développement partagé</small></a>
+<a href="#"><span>💼</span><b>Entreprise</b><small>Des filières qui se complètent, des métiers porteurs de sens</small></a>
+<a href="#"><span>🤝</span><b>Association</b><small>Valoriser vos initiatives au service de votre territoire</small></a>
+<a href="#"><span>🔬</span><b>Scientifique</b><small>Vos connaissances, au service des acteurs qui en ont besoin</small></a>
+<a href="#"><span>📣</span><b>Média</b><small>Faire connaître les solutions et ceux qui les portent</small></a>
+</div>
+<p class="perso">Et pour vous, personnellement ? <a href="#">🧠 Découvrir l'auto-coaching →</a></p>
 </section>
 
 <section>
@@ -64,7 +84,7 @@ h2{font:800 30px/1.1 var(--d);text-align:center;margin:0 0 6px;color:var(--deep)
 <div class="st"><i>1</i><div><h3>Une question</h3><p>En famille, au travail, dans le quartier : on demande si chacun souhaite une meilleure organisation.</p></div></div>
 <div class="st"><i>2</i><div><h3>On s'organise ensemble</h3><p>Besoins, solutions, projets, vote, évaluation… et on célèbre les réussites.</p></div></div>
 <div class="st"><i>3</i><div><h3>Votre région avance</h3><p>Des médiateurs relient tous les acteurs autour d'un plan de développement régional, construit ensemble.</p></div></div>
-</div></section>
+</div><p class="more"><a href="#">Voir la méthode en 7 étapes →</a></p></section>
 
 <section>
 <h2>Déjà en <em>route</em></h2><p class="h2s">Une méthode née sur le terrain.</p>
@@ -72,18 +92,24 @@ h2{font:800 30px/1.1 var(--d);text-align:center;margin:0 0 6px;color:var(--deep)
 </section>
 
 <section>
-<h2>Par où <em>commencer</em> ?</h2><p class="h2s">Choisissez votre porte.</p>
-<div class="doors">
-<a class="door d1" href="#"><span class="e">🧠</span><b>Pour moi</b><small>La paix intérieure, avec l'auto-coaching</small></a>
-<a class="door d2" href="#"><span class="e">🏡</span><b>Chez moi et au travail</b><small>Famille, équipe, association</small></a>
-<a class="door d3" href="#"><span class="e">🌍</span><b>Pour ma région</b><small>Le plan régional, et témoigner en vidéo</small></a>
-<a class="door d4" href="#"><span class="e">🤝</span><b>Je rejoins le réseau</b><small>Partager mes compétences, animer les échanges</small></a>
-</div></section>
+<h2>Nos <em>accompagnements</em></h2><p class="h2s">Du foyer à la région : une méthode à chaque échelle.</p>
+<div class="off">
+<div><span>🔍</span><b>Le diagnostic organisationnel</b><small>On évalue les forces et les faiblesses de votre organisation.</small></div>
+<div><span>🎓</span><b>L'atelier de sensibilisation</b><small>Un temps ludique et concret, adapté à votre situation.</small></div>
+<div><span>🤝</span><b>L'accompagnement personnalisé</b><small>Un médiateur pour vous orienter, un réseau de professionnels pour vous accompagner.</small></div>
+</div>
+<div class="cta" style="margin-top:16px"><a class="btn b2" href="#">📄 Demander un devis gratuit</a></div>
+</section>
 
 <section>
 <div class="final"><h2>Et si on avançait <em>ensemble</em> ?</h2><p>Votre fiche acteur, vos objectifs… et les bons partenaires pour les atteindre.</p>
 <div class="cta"><a class="btn b1" href="#">📇 Ma fiche acteur</a><a class="btn b2" href="#">🎥 Je témoigne</a></div></div>
-<p class="note">Tout le contenu actuel est conservé, rangé dans les onglets La méthode, Ma région, Le réseau et Mon espace.</p>
+
 </section>
 
-</div></main></body></html>
+</div></main><footer><div class="wrap"><div class="map">
+<div><b>La méthode</b><a href="#">LA question</a><a href="#">Les 7 étapes</a><a href="#">Les enjeux</a><a href="#">Vos questions</a></div>
+<div><b>Ma région</b><a href="#">Le plan régional</a><a href="#">Exemple : la forêt comestible</a><a href="#">Pourquoi le Sud-Ouest</a><a href="#">Témoigner en vidéo</a></div>
+<div><b>Le réseau</b><a href="#">Les médiateurs</a><a href="#">Trouver un professionnel</a><a href="#">Rejoindre le réseau</a><a href="#">L'espace coopératif</a></div>
+<div><b>Ressources</b><a href="#">Les dossiers</a><a href="#">Le quiz</a><a href="#">L'auto-évaluation</a><a href="#">Bientôt</a></div>
+</div><p class="fl">✉️ Contact · Mentions légales · Confidentialité</p></div></footer></body></html>

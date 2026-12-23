@@ -1497,7 +1497,7 @@ function confetti(){
 
 /* ================= OUTILS ================= */
 const root = document.getElementById('cardRoot');
-const TABS=[['accueil',null],['question','g-question'],['methode','g-methode'],['region','g-region'],['soi','g-soi'],['pourqui','g-pourqui'],['dossiers','g-dossiers'],['reseau','g-reseau'],['outils','g-outils'],['contact','g-contact']];
+const TABS=[['accueil',null],['question','g-question'],['methode','g-methode'],['region','g-region'],['soi','g-soi'],['pourqui','g-pourqui'],['dossiers','g-dossiers'],['outils','g-outils'],['reseau','g-reseau'],['contact','g-contact']];
 const $ = id => document.getElementById(id);
 function h(tag, attrs, html){
   const e=document.createElement(tag);
@@ -2318,8 +2318,8 @@ function restructure(){
     ['soi','🧠','Et pour soi\u00a0?','Relier sa façon de penser à ce que l\'on vit'],
     ['pourqui','🙋','Pour qui\u00a0?','Chacun a sa place'],
     ['dossiers','📚','Pour aller plus loin','Les dossiers complets, et vos questions'],
+    ['outils','📊','Le quiz et l\'auto-évaluation','Faites le point, en quelques minutes'],
     ['reseau','🤝','Le réseau','Trouver les bons acteurs, ou nous rejoindre'],
-    ['outils','📊','Quiz et auto-évaluation','Faites le point, en quelques minutes'],
     ['contact','✉️','Contact','Une question, un devis gratuit, un soutien']];
   const COMP=['question','methode','region','soi','pourqui','dossiers'];
   const tabGo=t=>{ showTab(t); scrollTo({top:0,behavior:'smooth'}); };
@@ -2336,10 +2336,10 @@ function restructure(){
     <p class="h-links"><a href="#" data-t="pourqui">🙋 Citoyen, élu, entreprise, association… <b>Trouvez votre place →</b></a><a href="#" data-t="dossiers">📚 Les dossiers complets →</a></p>
     <p class="pil pa" id="h-agir">🚀 Agir <small>à votre rythme</small></p>
     <div class="acts">
-      <button type="button" class="act a1" data-a="fiche"><span>📇</span><b>Ma fiche acteur</b><small>Vos objectifs… et les bons partenaires</small></button>
-      <button type="button" class="act a2" data-a="reseau"><span>🤝</span><b>Le réseau</b><small>Trouver un médiateur, un pro… ou nous rejoindre</small></button>
       <button type="button" class="act a3" data-a="quiz"><span>💭</span><b>Le quiz</b><small>5 questions pour donner votre avis</small></button>
       <button type="button" class="act a4" data-a="eval"><span>📊</span><b>Mon auto-évaluation</b><small>Individuelle et collective, en 2 minutes</small></button>
+      <button type="button" class="act a1" data-a="fiche"><span>📇</span><b>Ma fiche acteur</b><small>Vos objectifs… et les bons partenaires</small></button>
+      <button type="button" class="act a2" data-a="reseau"><span>🤝</span><b>Le réseau</b><small>Trouver un médiateur, un pro… ou nous rejoindre</small></button>
     </div>`);
   home.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); tabGo(b.dataset.t); });
   home.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='fiche') go('recap'); else if(a==='reseau') tabGo('reseau'); else if(a==='quiz') navGo('f-quiz'); else navGo('f-accomp'); });
@@ -2359,7 +2359,7 @@ function restructure(){
     pourqui:['vous','mode','f-offres'],
     dossiers:['f-docs','qs',R.querySelector(':scope>.bonus-card')],
     reseau:['agir-go','f-reponse','f-pros','f-med','f-soon'],
-    outils:['f-accomp','f-quiz'],
+    outils:['f-quiz','f-accomp'],
     contact:['f-faq','contact']};
   const imgs=plusB?[...plusB.querySelectorAll(':scope>.plus-l')].pop():null;
   const anchor=R.querySelector(':scope>.bon-endroit');
@@ -2373,11 +2373,11 @@ function restructure(){
     if(t==='dossiers'&&imgs) put(imgs);
     const ci=COMP.indexOf(t); const nx=isC&&ci<COMP.length-1?COMP[ci+1]:null; const P=Object.fromEntries(PAGES.map(p=>[p[0],p]));
     const nav=h('div',{class:'pg-next'},`<button type="button" class="pn-b">← Accueil</button>${nx?`<button type="button" class="pn-n">Suite&nbsp;: ${P[nx][1]} ${P[nx][2]} →</button>`:''}`);
-    nav.querySelector('.pn-b').onclick=()=>tabGo('accueil'); if(nx) nav.querySelector('.pn-n').onclick=()=>tabGo(nx);
+    nav.querySelector('.pn-b').onclick=()=>tabGo('accueil'); if(nx) nav.querySelector('.pn-n').onclick=()=>tabGo(nx); if(t==='outils'){ const nb=h('button',{type:'button',class:'pn-n'},'Suite&nbsp;: 📇 Ma fiche acteur →'); nb.onclick=()=>go('recap'); nav.appendChild(nb); }
     put(nav); });
   const fp=G('f-plus'); if(fp) fp.remove();
   /* plan du site */
-  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['dossiers','Les dossiers']]],['🚀 Agir',[['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['outils','Quiz et auto-évaluation'],['contact','Contact']]]];
+  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact']]]];
   const sm=h('nav',{class:'sitemap','aria-label':'Plan du site'},SM.map(([g,L])=>`<div><b>${g}</b>${L.map(([t,l])=>`<a href="#" data-t="${t}">${l}</a>`).join('')}</div>`).join(''));
   sm.querySelectorAll('a').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=a.dataset.t; if(t==='@fiche') go('recap'); else tabGo(t); });
   sm.classList.add('bon-endroit'); put(sm);

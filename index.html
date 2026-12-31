@@ -1320,6 +1320,22 @@ body{background:#14285A!important;background-image:linear-gradient(160deg,#0F8A9
 .slg-t{display:block;font:800 26px/1.15 var(--display)}.slg-t em{font-style:normal;color:#FFE08A}
 .slg-m{display:inline-block;margin-top:10px;font:800 13.5px var(--body);border-bottom:1.5px solid rgba(255,255,255,.8)}
 .slg-b{background:#fff;color:#152033;text-align:left;padding:14px 16px;font-size:15px;line-height:1.55}.slg-b p{margin:0 0 8px}.slg-b b{color:#14285A}
+
+.rsm{display:flex;flex-direction:column;gap:14px;margin:8px 0 18px}
+.rsm-sub{font-size:1.15rem;text-align:center;margin:0 0 4px}
+.rsm-b{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,40,90,.08);border-left:0}
+.rsm-b h3{margin:0 0 10px;font-size:1.15rem;color:#14285A}
+.rsm-b p{margin:0 0 8px;line-height:1.55}.rsm-b p:last-child{margin-bottom:0}
+.rsm-ol{margin:0 0 10px;padding-left:22px;line-height:1.55}.rsm-ol li{margin-bottom:6px}
+.rsm-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.rsm-steps span{background:linear-gradient(120deg,#0E6E7E,#1C5DA8);color:#fff;border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600}
+.rsm-soi{background:linear-gradient(135deg,#FFF6E0,#FFFFFF)}
+.rsm-banner{display:block;width:100%;text-align:center;border:0;cursor:pointer;margin:18px 0 6px;padding:20px 18px;border-radius:20px;background:linear-gradient(120deg,#F2B33D,#E0574A);color:#fff;box-shadow:0 6px 20px rgba(224,87,74,.3);font:inherit}
+.rsm-banner .rb-e{display:block;font-size:2rem;margin-bottom:4px}
+.rsm-banner b{display:block;font-size:1.15rem;line-height:1.3;color:#fff;background:none}
+.rsm-banner .rb-s{display:inline-block;margin-top:10px;background:#fff;color:#14285A;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.95rem}
+.rsm-banner:hover{transform:translateY(-1px)}
+#cardRoot[data-tab="resume"]>[data-tab]:not([data-tab="resume"]):not([data-tab="all"]){display:none!important;}
 </style>
 </head>
 <body>
@@ -1327,7 +1343,7 @@ body{background:#14285A!important;background-image:linear-gradient(160deg,#0F8A9
 <div class="shell">
   <div class="top">
     <button class="brand" id="brandBtn"><span class="brand-name">GÉOMÉDIATION</span><span class="brand-tag">Inspirée de la géographie, science de l'organisation des territoires</span></button>
-    <nav class="sitenav" aria-label="Menu"><button type="button" class="nv" data-tab="accueil">🏠 Accueil</button><button type="button" class="nv" data-tab="accueil" data-anc="h-comp" data-grp="question,methode,region,soi,pourqui,dossiers">📖 Comprendre</button><button type="button" class="nv" data-tab="accueil" data-anc="h-agir" data-grp="reseau,outils">🚀 Agir</button><button type="button" class="nv" data-tab="contact">✉️ Contact</button><a href="#" data-to="recap" class="nav-fiche">📇 Ma fiche</a></nav><div class="subnav" id="subnav" hidden></div><div class="top-right"><span id="homeSlot" class="slot"></span></div>
+    <nav class="sitenav" aria-label="Menu"><button type="button" class="nv" data-tab="accueil">🏠 Accueil</button><button type="button" class="nv" data-tab="accueil" data-anc="h-comp" data-grp="question,methode,region,soi,pourqui,resume,dossiers">📖 Comprendre</button><button type="button" class="nv" data-tab="accueil" data-anc="h-agir" data-grp="reseau,outils">🚀 Agir</button><button type="button" class="nv" data-tab="contact">✉️ Contact</button><a href="#" data-to="recap" class="nav-fiche">📇 Ma fiche</a></nav><div class="subnav" id="subnav" hidden></div><div class="top-right"><span id="homeSlot" class="slot"></span></div>
   </div>
   <main class="card" id="cardRoot"></main>
 </div>
@@ -1531,7 +1547,7 @@ function confetti(){
 
 /* ================= OUTILS ================= */
 const root = document.getElementById('cardRoot');
-const TABS=[['accueil',null],['question','g-question'],['methode','g-methode'],['region','g-region'],['soi','g-soi'],['pourqui','g-pourqui'],['dossiers','g-dossiers'],['outils','g-outils'],['reseau','g-reseau'],['contact','g-contact']];
+const TABS=[['accueil',null],['question','g-question'],['methode','g-methode'],['region','g-region'],['soi','g-soi'],['pourqui','g-pourqui'],['resume','g-resume'],['dossiers','g-dossiers'],['outils','g-outils'],['reseau','g-reseau'],['contact','g-contact']];
 const $ = id => document.getElementById(id);
 function h(tag, attrs, html){
   const e=document.createElement(tag);
@@ -2356,6 +2372,36 @@ function phraseNode(){ const w=h('section',{class:'phr',id:'phrase'}); const P=s
   PHR.forEach(([k,t])=>{ const b=h('button',{type:'button',class:'phr-c','data-k':k},`<span class="phr-l">${k.toUpperCase()}</span><span>${t}</span>`); b.onclick=()=>{ if(P.voted) return; P.choix=P.choix===k?null:k; save(); paint(); }; g.appendChild(b); });
   vote.onclick=()=>{ if(!P.choix||P.voted) return; P.voted=true; save(); paint(); fetch(PHR_API+P.choix+'/up').catch(()=>{}).finally(()=>setTimeout(showRes,400)); };
   w.append(g,vote,res); paint(); if(P.voted) showRes(); return w; }
+const RESUME_HTML=`<div class="rsm">
+<p class="rsm-sub">Elle porte pourtant un nom&nbsp;: la <b>géographie</b>.</p>
+<div class="rsm-b"><h3>🏭 La clé&nbsp;: l'économie d'échelle</h3>
+<p>Et si on voulait être compétitifs face à la <b>Chine</b> dans l'industrie, ou face à l'<b>Espagne</b> dans l'agriculture&nbsp;? Il faudrait du <b>volume</b>.</p>
+<p>Seule une <b>région</b> peut porter un plan de développement économique assez grand pour créer des <b>marchés intentionnels</b>. Ils donnent de la visibilité aux investisseurs, grâce à un <b>plan de développement économique concerté</b> qui favorise des <b>investissements équitables et durables</b>.</p></div>
+<div class="rsm-b"><h3>🍇 L'exemple du vignoble bordelais</h3>
+<p>Pourquoi tant de vignerons en difficulté n'arrivent-ils pas à changer de modèle d'agriculture&nbsp;?</p>
+<p>Parce que changer, c'est accepter de ne pas avoir de revenus pendant un temps. <b>Impossible seul.</b> Possible si <b>tous les partenaires</b> sont autour de la table, et si les <b>citoyens</b> disent qu'ils souhaitent ces produits demain.</p>
+<p>Mettre tout le monde autour de la table <b>réduit les coûts</b>… donc rend <b>compétitif</b>.</p></div>
+<div class="rsm-b"><h3>👕 L'exemple des vêtements</h3>
+<p>Et si on s'habillait en <b>lin</b>, en <b>chanvre</b>, en fibres végétales, grâce à une <b>filière régionale</b>&nbsp;?</p>
+<p>Les actionnaires des grands groupes présents dans la région pourraient <b>investir intelligemment sur leur territoire</b>, de manière équitable avec tous les citoyens.</p></div>
+<div class="rsm-b"><h3>🌍 Le contexte</h3>
+<p>Les décisions prises à <b>Bâle</b>, où se réunissent les <b>banques centrales</b>, ont un impact sur tout&nbsp;: les budgets, la gestion des entreprises et des universités, la valeur des matières premières, l'information… Celui qui finance décide.</p>
+<p>Sortir de l'Union européenne&nbsp;? On resterait dans le <b>marché international</b>. Ce qui change vraiment la donne, c'est un <b>vrai plan de développement économique</b>, dans ou hors de l'Union européenne.</p>
+<p>Toutes les lois, nationales ou internationales, demandent de respecter la <b>santé</b>. Et la médecine rappelle que beaucoup de problèmes viennent de l'<b>environnement</b>&nbsp;: le stress, la difficulté d'accéder aux solutions de santé, économiques…</p>
+<p>Suivre le <b>protocole scientifique de la géographie</b>, c'est donc appliquer ce que les lois demandent déjà.</p></div>
+<div class="rsm-b"><h3>🧩 Pourquoi ça bloque&nbsp;?</h3>
+<p>Toutes les formes de <b>violence</b> et d'<b>injustice</b> sont le reflet de notre psychologie et de nos choix. Sans équipes de médiateurs, même l'élite est obligée de <b>planifier le chaos</b>&nbsp;: plus on prend de responsabilités, moins on a de marge de manœuvre sur le système.</p>
+<p>Le but n'est pas d'accuser, mais de <b>prendre conscience</b>&nbsp;: il suffit de comprendre pour que les choses avancent intelligemment, dans l'intérêt de tous.</p>
+<p>Beaucoup d'initiatives de <b>convergence</b> existent, dans plein de domaines. Mais peu montrent encore ce qu'est vraiment la <b>politique</b>&nbsp;: organiser des débats sur une <b>gestion optimale</b> que chacun peut mettre en place dans sa vie privée ou professionnelle.</p>
+<p>Et on pense souvent stratégie à l'échelle de la commune, de la nation ou du monde, alors que seule la <b>région</b> peut lancer une transition dont toutes les autres échelles profiteront.</p></div>
+<div class="rsm-b"><h3>🚀 Les étapes</h3>
+<ol class="rsm-ol"><li>Créer et soutenir des <b>équipes de médiateurs territoriaux indépendants</b>. Ils aident les acteurs de la transition démocratique, écologique et du bien-être à se structurer, chacun gardant sa spécificité.</li>
+<li>Lancer la <b>concertation à toutes les échelles</b>&nbsp;:</li></ol>
+<p class="rsm-steps"><span>Sensibilisation</span><span>Besoins et ressources</span><span>Co-développement de projets</span><span>Plan de développement territorial</span><span>Votation</span><span>Évaluation</span><span>Célébration</span></p></div>
+<div class="rsm-b rsm-soi"><h3>💛 Et soi, dans tout ça&nbsp;?</h3>
+<p>Notre <b>psychologie</b> est construite par notre environnement, et notre <b>environnement</b> est le reflet de notre psychologie.</p>
+<p>Comprendre ce lien donne envie de <b>prendre soin de soi</b> pour améliorer son environnement… et d'<b>améliorer son environnement</b> pour mieux prendre soin de soi.</p></div>
+</div>`;
 function restructure(){
   const R=root, G=id=>document.getElementById(id);
   const take=id=>{ const e=typeof id==='string'?G(id):id; if(!e) return null; const w=e.parentElement&&e.parentElement.closest('details.plus-i'); if(w){ w.replaceWith(e); } e.classList.add('in'); return e; };
@@ -2369,11 +2415,12 @@ function restructure(){
     ['region','🌍','Ma région','Un plan régional, construit ensemble'],
     ['soi','🧠','Et pour soi\u00a0?','Tout ce que nous vivons est le miroir de notre manière de penser'],
     ['pourqui','🙋','Pour qui\u00a0?','Chacun a sa place'],
+    ['resume','🧭','Le résumé','Pourquoi personne ne parle de la science de l\'organisation des territoires\u00a0?'],
     ['dossiers','📚','Pour aller plus loin','Les dossiers complets, et vos questions'],
     ['outils','📊','Le quiz et l\'auto-évaluation','Faites le point, en quelques minutes'],
     ['reseau','🤝','Le réseau','Trouver les bons acteurs, ou nous rejoindre'],
     ['contact','✉️','Contact','Une question, un devis gratuit, un soutien']];
-  const COMP=['question','methode','region','soi','pourqui','dossiers'];
+  const COMP=['question','methode','region','soi','pourqui','resume','dossiers'];
   const tabGo=t=>{ showTab(t); scrollTo({top:0,behavior:'smooth'}); };
   /* ---------- ACCUEIL : l'essentiel ---------- */
   const home=h('section',{class:'h1-home',id:'home1'},`<h1 class="dream-h1 h1-sci">Et si tous nos problèmes venaient de l'<em>organisation</em> de la société&nbsp;?</h1>
@@ -2388,6 +2435,7 @@ function restructure(){
       <button type="button" class="cp" data-t="soi"><span class="cp-n">4</span><span class="cp-e">🧠</span><b>Et pour soi&nbsp;?</b><span>Tout ce que nous vivons est le <b>miroir</b> de notre <b>manière de penser</b>.</span><i>En savoir plus →</i></button>
     </div>
     <p class="h-links"><a href="#" data-t="pourqui">🙋 Citoyen, élu, entreprise, association… <b>Trouvez votre place →</b></a><a href="#" data-t="dossiers">📚 Les dossiers complets →</a></p>
+    <button type="button" class="rsm-banner" data-t="resume"><span class="rb-e">🧭</span><b>Pourquoi personne ne parle de la science de l'organisation des territoires&nbsp;?</b><span class="rb-s">Le résumé complet →</span></button>
     <p class="pil pa" id="h-agir">🚀 Agir <small>à votre rythme</small></p>
     <div class="acts">
       <button type="button" class="act a3" data-a="quiz"><span>💭</span><b>Le quiz</b><small>5 questions pour donner votre avis</small></button>
@@ -2412,6 +2460,7 @@ function restructure(){
     region:['thw-d','f-enjeux','paradoxe',plusItem('La clé'),plusItem('Le chemin'),'f-tv'],
     soi:[soiSec,'soi'],
     pourqui:['vous','mode','f-offres'],
+    resume:[h('section',{class:'rv in',id:'resume-c'},RESUME_HTML)],
     dossiers:['f-docs','qs',R.querySelector(':scope>.bonus-card')],
     reseau:['agir-go','f-reponse','f-pros','f-med','f-soon'],
     outils:['f-quiz','f-accomp'],
@@ -2432,7 +2481,7 @@ function restructure(){
     put(nav); });
   const fp=G('f-plus'); if(fp) fp.remove();
   /* plan du site */
-  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact'],['@qui','Qui sommes-nous ?']]]];
+  const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['resume','Le résumé'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact'],['@qui','Qui sommes-nous ?']]]];
   const sm=h('nav',{class:'sitemap','aria-label':'Plan du site'},SM.map(([g,L])=>`<div><b>${g}</b>${L.map(([t,l])=>`<a href="#" data-t="${t}">${l}</a>`).join('')}</div>`).join(''));
   sm.querySelectorAll('a').forEach(a=>a.onclick=e=>{ e.preventDefault(); const t=a.dataset.t; if(t==='@fiche') go('recap'); else if(t==='@qui') navGo('qui'); else tabGo(t); });
   sm.classList.add('bon-endroit'); put(sm);
@@ -2890,7 +2939,7 @@ function tabOf(el){ let c=el; while(c&&c.parentElement!==root) c=c.parentElement
 function paintSub(t){ let s=$('tabSub'); if(!s){ s=h('div',{class:'tab-sub',id:'tabSub'}); s.dataset.tab='all'; root.prepend(s); } s.innerHTML=''; const L=(typeof MENU!=='undefined'&&MENU)?MENU[t]:null; s.hidden=!L;
   if(L) L.forEach(([id,lab])=>{ const b=h('button',{type:'button',class:'tab-chip'},lab); b.onclick=()=>navGo(id); s.appendChild(b); }); }
 function showTab(t,quiet){ if(!TABS.some(x=>x[0]===t)) t='accueil'; state.tab=t; if(state.view!=='home'){ go('home'); return; }
-  restoreInl(); root.dataset.tab=t; paintSub(t); { const PT={question:'Une question',methode:'La méthode',region:'Ma région',soi:'Et pour soi ?',pourqui:'Pour qui ?',dossiers:'Les dossiers',outils:'Le quiz et l\'auto-évaluation',reseau:'Le réseau',contact:'Contact'}; document.title=(PT[t]?PT[t]+' · ':'')+'Géomédiation · Sauvez votre région… et inspirez le monde'; }
+  restoreInl(); root.dataset.tab=t; paintSub(t); { const PT={question:'Une question',methode:'La méthode',region:'Ma région',soi:'Et pour soi ?',pourqui:'Pour qui ?',resume:'Le résumé',dossiers:'Les dossiers',outils:'Le quiz et l\'auto-évaluation',reseau:'Le réseau',contact:'Contact'}; document.title=(PT[t]?PT[t]+' · ':'')+'Géomédiation · Sauvez votre région… et inspirez le monde'; }
   document.querySelectorAll('.sitenav .nv').forEach(b=>b.classList.toggle('on',b.dataset.grp?b.dataset.grp.split(',').includes(t):(b.dataset.tab===t&&!(t==='accueil'&&b.dataset.anc))));
   const want=t==='accueil'?location.pathname+location.search:'#'+t; if(!quiet && (location.pathname+location.search+location.hash)!==want && !(t==='accueil'&&!location.hash)) history.pushState(null,'',want);
   if(!quiet) scrollTo({top:0,behavior:'smooth'}); save(); }

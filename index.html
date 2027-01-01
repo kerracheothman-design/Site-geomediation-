@@ -2474,8 +2474,8 @@ function restructure(){
   const plusB=G('f-plus')?G('f-plus').querySelector('.plus-b'):null;
   const plusItem=t=>{ if(!plusB) return null; const d=[...plusB.querySelectorAll(':scope>details.plus-i')].find(x=>x.querySelector('summary').textContent.includes(t)); if(!d) return null; d.classList.add('in'); return d; };
   const PAGES=[
-    ['question','💬','Une question','Pourquoi une bonne organisation change tout'],
-    ['methode','🔁','La méthode','Comme un toboggan : bien commencer… et le reste coule de source'],
+    ['question','❓','Une question','Pourquoi une bonne organisation change tout'],
+    ['methode','🤝','La méthode','Comme un toboggan : bien commencer… et le reste coule de source'],
     ['region','🌍','Ma région','Un plan régional, construit ensemble'],
     ['soi','🧠','Et pour soi\u00a0?','Tout ce que nous vivons est le miroir de notre manière de penser'],
     ['pourqui','🙋','Pour qui\u00a0?','Chacun a sa place'],
@@ -2493,8 +2493,8 @@ function restructure(){
     <div class="niv4"><button type="button" data-d="pensee">🧠 Soi</button><button type="button" data-d="maison">🏡 Son foyer</button><button type="button" data-d="entreprise">💼 Son travail</button><button type="button" data-d="idees">🌍 Son territoire</button></div>
     <p class="pil" id="h-comp"><span class="sec-n">1</span>📖 Comprendre <small>en 4 étapes</small></p>
     <div class="cps">
-      <button type="button" class="cp" data-t="question"><span class="cp-n">1</span><span class="cp-e">💬</span><b>Une question</b><span class="cp-q">«&nbsp;Souhaiteriez-vous qu'une meilleure organisation soit mise en place&nbsp;?&nbsp;»</span><i>En savoir plus →</i></button>
-      <button type="button" class="cp" data-t="methode"><span class="cp-n">2</span><span class="cp-e">🔁</span><b>On s'organise ensemble</b><span><b>Besoins, solutions, projets, vote</b>… puis on évalue et on célèbre.</span><i>En savoir plus →</i></button>
+      <button type="button" class="cp" data-t="question"><span class="cp-n">1</span><span class="cp-e">❓</span><b>Une question</b><span class="cp-q">«&nbsp;Souhaiteriez-vous qu'une meilleure organisation soit mise en place&nbsp;?&nbsp;»</span><i>En savoir plus →</i></button>
+      <button type="button" class="cp" data-t="methode"><span class="cp-n">2</span><span class="cp-e">🤝</span><b>On s'organise ensemble</b><span><b>Besoins, solutions, projets, vote</b>… puis on évalue et on célèbre.</span><i>En savoir plus →</i></button>
       <button type="button" class="cp" data-t="region"><span class="cp-n">3</span><span class="cp-e">🌍</span><b>Votre région avance</b><span>Des <b>médiateurs</b> relient tous les acteurs autour d'un <b>plan régional</b>, construit ensemble.</span><i>En savoir plus →</i></button>
       <button type="button" class="cp" data-t="soi"><span class="cp-n">4</span><span class="cp-e">🧠</span><b>Et pour soi&nbsp;?</b><span>Tout ce que nous vivons est le <b>miroir</b> de notre <b>manière de penser</b>.</span><i>En savoir plus →</i></button>
     </div>

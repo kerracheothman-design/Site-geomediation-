@@ -1375,7 +1375,7 @@ details.sec-num>summary>.sec-n{position:absolute;left:14px;top:50%;transform:tra
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="shell">
   <div class="top">
-    <button class="brand" id="brandBtn"><span class="brand-name">GÉOMÉDIATION</span><span class="brand-tag">Inspirée de la géographie, science de l'organisation des territoires</span></button>
+    <button class="brand" id="brandBtn"><span class="brand-name">GÉOMÉDIATION</span><span class="brand-tag">Inspirée de la géographie, science de l'organisation de notre société</span></button>
     <nav class="sitenav" aria-label="Menu"><button type="button" class="nv" data-tab="accueil">🏠 Accueil</button><button type="button" class="nv" data-tab="accueil" data-anc="h-comp" data-grp="question,methode,region,soi,pourqui,resume,dossiers">📖 Comprendre</button><button type="button" class="nv" data-tab="accueil" data-anc="h-agir" data-grp="reseau,outils">🚀 Agir</button><button type="button" class="nv" data-tab="contact">✉️ Contact</button><a href="#" data-to="recap" class="nav-fiche">📇 Ma fiche</a></nav><div class="subnav" id="subnav" hidden></div><div class="top-right"><span id="homeSlot" class="slot"></span></div>
   </div>
   <main class="card" id="cardRoot"></main>
@@ -2689,7 +2689,7 @@ function printBilan(sel, mode){
   <p class="tip"><button onclick="print()" style="font:inherit;font-weight:800;border:0;border-radius:999px;padding:8px 14px;background:#C9A227;color:#14285A;cursor:pointer">🖨️ Enregistrer en PDF</button> Dans la fenêtre d'impression, choisissez <b>« Enregistrer au format PDF »</b>.</p>
   <header><div class="brand">GÉOMÉDIATION</div><h1>📇 Ma fiche acteur</h1><div class="hero">Vous êtes en marche 🚀 Chaque réponse vous rapproche d'une vie <b>mieux organisée</b> et d'un territoire <b>qui vous ressemble</b>.</div></header>
   ${body}
-  <footer>Géomédiation · Inspirée de la géographie, science de l'organisation des territoires · ${CONTACT_MAIL} · ${esc(location.origin+location.pathname)}</footer>
+  <footer>Géomédiation · Inspirée de la géographie, science de l'organisation de notre société · ${CONTACT_MAIL} · ${esc(location.origin+location.pathname)}</footer>
   </body></html>`;
   if(mode==='file'){ const a=h('a',{href:URL.createObjectURL(new Blob([doc],{type:'text/html'})), download:'ma-fiche-geomediation.html'}); document.body.appendChild(a); a.click(); a.remove(); return; }
   const url=URL.createObjectURL(new Blob([doc],{type:'text/html'}));

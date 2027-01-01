@@ -1336,6 +1336,37 @@ body{background:#14285A!important;background-image:linear-gradient(160deg,#0F8A9
 .rsm-banner .rb-s{display:inline-block;margin-top:10px;background:#fff;color:#14285A;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.95rem}
 .rsm-banner:hover{transform:translateY(-1px)}
 #cardRoot[data-tab="resume"]>[data-tab]:not([data-tab="resume"]):not([data-tab="all"]){display:none!important;}
+
+#cardRoot>.pg-h{background:linear-gradient(120deg,#0E6E7E,#1C5DA8 60%,#2C2A85)!important;padding:18px 20px 20px!important;border-radius:20px!important;margin:4px 0 18px!important;box-shadow:0 6px 18px rgba(20,40,90,.18)}
+#cardRoot>.pg-h .gt{color:#fff!important}
+#cardRoot>.pg-h .gt small{color:rgba(255,255,255,.9)!important}
+#cardRoot>.pg-h .crumb{color:rgba(255,255,255,.85)!important}
+#cardRoot>.pg-h .crumb a{color:#F2B33D!important}
+.sec-n{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#F2B33D,#E0574A);color:#fff!important;font:800 15px/1 var(--display,sans-serif)!important;margin-right:10px;vertical-align:middle;box-shadow:0 2px 6px rgba(224,87,74,.35);-webkit-text-fill-color:#fff}
+details.sec-num>summary{background:linear-gradient(120deg,#E2F2F4,#E9EEFA)!important;border-radius:14px}
+details.sec-num>summary{position:relative!important;padding-left:58px!important}
+details.sec-num>summary>.sec-n{position:absolute;left:14px;top:50%;transform:translateY(-50%);margin:0}
+.px-h.sec-t,.qs-t.sec-t{justify-content:center}
+.sec-t{display:flex!important;align-items:center}
+.rsm{counter-reset:rs}
+.rsm-b{counter-increment:rs;padding:0!important;overflow:hidden}
+.rsm-b h3{display:flex;align-items:center;gap:10px;margin:0 0 14px!important;padding:14px 18px;color:#fff!important;background:linear-gradient(120deg,#0E6E7E,#1C5DA8)}
+.rsm-b:nth-of-type(2) h3{background:linear-gradient(120deg,#1C5DA8,#2C2A85)}
+.rsm-b:nth-of-type(3) h3{background:linear-gradient(120deg,#2C2A85,#6B3FA0)}
+.rsm-b:nth-of-type(4) h3{background:linear-gradient(120deg,#E0574A,#C2415F)}
+.rsm-b:nth-of-type(5) h3{background:linear-gradient(120deg,#0E6E7E,#2E9E6A)}
+.rsm-b:nth-of-type(6) h3{background:linear-gradient(120deg,#14285A,#1C5DA8)}
+.rsm-b:nth-of-type(7) h3{background:linear-gradient(120deg,#E89B2B,#E0574A)}
+.rsm-b h3::before{content:counter(rs);display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:#fff;color:#14285A;font-weight:800}
+.rsm-b>:not(h3){margin-left:20px!important;margin-right:20px!important}
+.rsm-b>:last-child{margin-bottom:18px!important}
+.rsm-toc{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 2px 10px rgba(20,40,90,.08)}
+.rsm-toc b{display:block;margin-bottom:10px;color:#14285A;background:none}
+.rsm-toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;counter-reset:tc}
+.rsm-toc li{counter-increment:tc}
+.rsm-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;background:#F1F7F9;color:#152033;text-decoration:none;font-weight:600}
+.rsm-toc a::before{content:counter(tc);display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:#14285A;color:#fff;font-size:13px;font-weight:800}
+.rsm-toc a:hover{background:#E2F2F4}
 </style>
 </head>
 <body>
@@ -2374,35 +2405,36 @@ function phraseNode(){ const w=h('section',{class:'phr',id:'phrase'}); const P=s
   w.append(g,vote,res); paint(); if(P.voted) showRes(); return w; }
 const RESUME_HTML=`<div class="rsm">
 <p class="rsm-sub">Elle porte pourtant un nom&nbsp;: la <b>géographie</b>.</p>
-<div class="rsm-b"><h3>🏭 La clé&nbsp;: l'économie d'échelle</h3>
+<nav class="rsm-toc" aria-label="Sommaire du résumé"><b>📋 Au sommaire</b><ol><li><a href="#" onclick="document.getElementById('rs1').scrollIntoView({behavior:'smooth',block:'start'});return false">🏭 L'économie d'échelle</a></li><li><a href="#" onclick="document.getElementById('rs2').scrollIntoView({behavior:'smooth',block:'start'});return false">🍇 Le vignoble bordelais</a></li><li><a href="#" onclick="document.getElementById('rs3').scrollIntoView({behavior:'smooth',block:'start'});return false">👕 Les vêtements</a></li><li><a href="#" onclick="document.getElementById('rs4').scrollIntoView({behavior:'smooth',block:'start'});return false">🌍 Le contexte</a></li><li><a href="#" onclick="document.getElementById('rs5').scrollIntoView({behavior:'smooth',block:'start'});return false">🧩 Pourquoi ça bloque ?</a></li><li><a href="#" onclick="document.getElementById('rs6').scrollIntoView({behavior:'smooth',block:'start'});return false">🚀 Les étapes</a></li><li><a href="#" onclick="document.getElementById('rs7').scrollIntoView({behavior:'smooth',block:'start'});return false">💛 Et soi ?</a></li></ol></nav>
+<div id="rs1" class="rsm-b"><h3>🏭 La clé&nbsp;: l'économie d'échelle</h3>
 <p>Et si on voulait être compétitifs face à la <b>Chine</b> dans l'industrie, ou face à l'<b>Espagne</b> dans l'agriculture&nbsp;? Il faudrait du <b>volume</b>.</p>
 <p>Seule une <b>région</b> peut porter un <b>plan de développement économique concerté</b> assez grand pour créer des <b>marchés intentionnels</b>.</p>
 <p>Ce plan donne de la visibilité aux investisseurs et favorise des <b>investissements équitables et durables</b>.</p></div>
-<div class="rsm-b"><h3>🍇 L'exemple du vignoble bordelais</h3>
+<div id="rs2" class="rsm-b"><h3>🍇 L'exemple du vignoble bordelais</h3>
 <p>À Bordeaux, seule une minorité, les plus gros châteaux, a le vent en poupe. Les autres, <b>près de 8 vignerons sur 10</b> d'après notre expérience de terrain, sont en difficulté.</p>
 <p>Pourquoi n'arrivent-ils pas à changer de modèle d'agriculture&nbsp;?</p>
 <p>Parce que changer, c'est accepter de ne pas avoir de revenus pendant un temps. <b>Impossible seul.</b> Possible si <b>tous les partenaires</b> sont autour de la table, et si les <b>citoyens</b> disent qu'ils souhaitent ces produits demain.</p>
 <p>Réunir tous les acteurs <b>réduit les coûts</b>… et rend <b>compétitif</b>.</p></div>
-<div class="rsm-b"><h3>👕 L'exemple des vêtements</h3>
+<div id="rs3" class="rsm-b"><h3>👕 L'exemple des vêtements</h3>
 <p>Et si on s'habillait en <b>lin</b>, en <b>chanvre</b>, en fibres végétales, grâce à une <b>filière régionale</b>&nbsp;?</p>
 <p>Les actionnaires des grands groupes présents dans la région pourraient <b>investir intelligemment sur leur territoire</b>, de manière équitable avec tous les citoyens.</p></div>
-<div class="rsm-b"><h3>🌍 Le contexte</h3>
+<div id="rs4" class="rsm-b"><h3>🌍 Le contexte</h3>
 <p>Les décisions prises à <b>Bâle</b>, où se réunissent les <b>banques centrales</b>, ont un impact sur tout&nbsp;: les budgets, la gestion des entreprises et des universités, la valeur des matières premières, l'information… Celui qui finance décide.</p>
 <p>Sortir de l'Union européenne&nbsp;? On resterait dans le <b>marché international</b>. Ce qui change la donne, c'est un <b>véritable plan de développement économique</b>, dans ou hors de l'Union européenne.</p>
 <p>Toutes les lois, nationales ou internationales, demandent de respecter la <b>santé</b>. Et la médecine rappelle que beaucoup de problèmes viennent de l'<b>environnement</b>&nbsp;: le stress, la difficulté d'accéder aux solutions, qu'elles soient de santé ou économiques…</p>
 <p>Suivre le <b>protocole scientifique de la géographie</b>, c'est donc appliquer ce que les lois demandent déjà.</p></div>
-<div class="rsm-b"><h3>🧩 Pourquoi ça bloque&nbsp;?</h3>
+<div id="rs5" class="rsm-b"><h3>🧩 Pourquoi ça bloque&nbsp;?</h3>
 <p>Toutes les formes de <b>violence</b> et d'<b>injustice</b> sont le reflet de notre psychologie et de nos choix.</p>
 <p>Même l'élite n'y échappe pas&nbsp;: plus on prend de responsabilités, moins on a de marge de manœuvre sur le système. Sans équipes de médiateurs, elle est obligée de <b>planifier le chaos</b>.</p>
 <p>Le but n'est pas d'accuser, mais de <b>prendre conscience</b>&nbsp;: il suffit de comprendre pour que les choses avancent intelligemment, dans l'intérêt de tous.</p>
 <p>Beaucoup d'initiatives de <b>convergence</b> existent, dans de nombreux domaines. Mais peu montrent encore ce qu'est vraiment la <b>politique</b>&nbsp;: organiser des débats sur une <b>gestion optimale</b> que chacun peut mettre en place dans sa vie privée et professionnelle.</p>
 <p>Et pour que cela se fasse aussi à l'échelle des territoires&nbsp;? Il suffit de <b>partager un témoignage de soutien aux médiateurs</b>.</p>
 <p>Et l'on réfléchit souvent à une stratégie communale, nationale ou internationale, alors que seule la <b>région</b> peut lancer une transition dont toutes les autres échelles profiteront.</p></div>
-<div class="rsm-b"><h3>🚀 Les étapes</h3>
+<div id="rs6" class="rsm-b"><h3>🚀 Les étapes</h3>
 <ol class="rsm-ol"><li>Créer et soutenir des <b>équipes de médiateurs territoriaux indépendants</b>. Ils aident les acteurs de la transition démocratique, écologique et du bien-être à se structurer, chacun gardant sa spécificité.</li>
 <li>Lancer la <b>concertation à toutes les échelles</b>&nbsp;:</li></ol>
 <p class="rsm-steps"><span>Sensibilisation</span><span>Besoins et ressources</span><span>Co-développement de projets</span><span>Plan de développement territorial</span><span>Votation</span><span>Évaluation</span><span>Célébration</span></p></div>
-<div class="rsm-b rsm-soi"><h3>💛 Et soi, dans tout ça&nbsp;?</h3>
+<div id="rs7" class="rsm-b rsm-soi"><h3>💛 Et soi, dans tout ça&nbsp;?</h3>
 <p>Notre <b>psychologie</b> est construite par notre environnement, et notre <b>environnement</b> est le reflet de notre psychologie.</p>
 <p>Comprendre ce lien donne envie de <b>prendre soin de soi</b> pour améliorer son environnement… et d'<b>améliorer son environnement</b> pour mieux prendre soin de soi.</p></div>
 </div>`;
@@ -2483,6 +2515,7 @@ function restructure(){
     const nav=h('div',{class:'pg-next'},`<button type="button" class="pn-b">← Accueil</button>${nx?`<button type="button" class="pn-n">Suite&nbsp;: ${P[nx][1]} ${P[nx][2]} →</button>`:''}`);
     nav.querySelector('.pn-b').onclick=()=>tabGo('accueil'); if(nx) nav.querySelector('.pn-n').onclick=()=>tabGo(nx); if(t==='outils'){ const nb=h('button',{type:'button',class:'pn-n'},'Suite&nbsp;: 📇 Ma fiche acteur →'); nb.onclick=()=>go('recap'); nav.appendChild(nb); }
     put(nav); });
+  document.querySelectorAll('#cardRoot>.pg-h').forEach(hd=>{ let n=0, el=hd.nextElementSibling; while(el && !el.classList.contains('pg-next') && !el.classList.contains('pg-h')){ if(el.tagName==='DETAILS'){ const s=el.querySelector(':scope>summary'); if(s&&!s.querySelector('.sec-n')){ n++; s.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); el.classList.add('sec-num'); } } else { const t=el.querySelector(':scope>h2,:scope>h3,:scope>.annexe-h,:scope>.qui-h,:scope>.qs-h,:scope>.qs-t,:scope>.px-h'); if(t&&!t.querySelector('.sec-n')){ n++; t.classList.add('sec-t'); t.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); } } el=el.nextElementSibling; } });
   const fp=G('f-plus'); if(fp) fp.remove();
   /* plan du site */
   const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['resume','Le résumé'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact'],['@qui','Qui sommes-nous ?']]]];

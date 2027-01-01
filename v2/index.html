@@ -1367,6 +1367,8 @@ details.sec-num>summary>.sec-n{position:absolute;left:14px;top:50%;transform:tra
 .rsm-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:12px;background:#F1F7F9;color:#152033;text-decoration:none;font-weight:600}
 .rsm-toc a::before{content:counter(tc);display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border-radius:50%;background:#14285A;color:#fff;font-size:13px;font-weight:800}
 .rsm-toc a:hover{background:#E2F2F4}
+
+.sec-add{display:flex!important;align-items:center;font:800 1.25rem/1.25 var(--display,sans-serif);color:#14285A;margin:0 0 14px!important;padding:10px 14px;border-radius:14px;background:linear-gradient(120deg,#E2F2F4,#E9EEFA)}
 </style>
 </head>
 <body>
@@ -2515,7 +2517,7 @@ function restructure(){
     const nav=h('div',{class:'pg-next'},`<button type="button" class="pn-b">← Accueil</button>${nx?`<button type="button" class="pn-n">Suite&nbsp;: ${P[nx][1]} ${P[nx][2]} →</button>`:''}`);
     nav.querySelector('.pn-b').onclick=()=>tabGo('accueil'); if(nx) nav.querySelector('.pn-n').onclick=()=>tabGo(nx); if(t==='outils'){ const nb=h('button',{type:'button',class:'pn-n'},'Suite&nbsp;: 📇 Ma fiche acteur →'); nb.onclick=()=>go('recap'); nav.appendChild(nb); }
     put(nav); });
-  document.querySelectorAll('#cardRoot>.pg-h').forEach(hd=>{ let n=0, el=hd.nextElementSibling; while(el && !el.classList.contains('pg-next') && !el.classList.contains('pg-h')){ if(el.tagName==='DETAILS'){ const s=el.querySelector(':scope>summary'); if(s&&!s.querySelector('.sec-n')){ n++; s.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); el.classList.add('sec-num'); } } else { const t=el.querySelector(':scope>h2,:scope>h3,:scope>.annexe-h,:scope>.qui-h,:scope>.qs-h,:scope>.qs-t,:scope>.px-h'); if(t&&!t.querySelector('.sec-n')){ n++; t.classList.add('sec-t'); t.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); } } el=el.nextElementSibling; } });
+  document.querySelectorAll('#cardRoot>.pg-h').forEach(hd=>{ let n=0, el=hd.nextElementSibling; while(el && !el.classList.contains('pg-next') && !el.classList.contains('pg-h')){ if(el.tagName==='DETAILS'){ const s=el.querySelector(':scope>summary'); if(s&&!s.querySelector('.sec-n')){ n++; s.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); el.classList.add('sec-num'); } } else { const ADD={pb:'Mal organisée ou bien organisée\u00a0?',principe:'Comment se lancer\u00a0?',paradoxe:'Le paradoxe','soi-q':'Trois pistes de réflexion',soi:'Soi et la société',vous:'Vous êtes…',mode:'Seul ou accompagné\u00a0?','agir-go':'Trouver les bons acteurs',contact:'Nous écrire'}; if(ADD[el.id]&&!el.querySelector(':scope>.sec-add')) el.insertAdjacentHTML('afterbegin','<p class="sec-add">'+ADD[el.id]+'</p>'); const t=el.querySelector(':scope>h2,:scope>h3,:scope>.annexe-h,:scope>.qui-h,:scope>.qs-h,:scope>.qs-t,:scope>.px-h,:scope>.sec-add'); if(t&&!t.querySelector('.sec-n')){ n++; t.classList.add('sec-t'); t.insertAdjacentHTML('afterbegin','<span class="sec-n">'+n+'</span>'); } } el=el.nextElementSibling; } });
   const fp=G('f-plus'); if(fp) fp.remove();
   /* plan du site */
   const SM=[['📖 Comprendre',[['question','Une question'],['methode','La méthode'],['region','Ma région'],['soi','Et pour soi ?'],['pourqui','Pour qui ?'],['resume','Le résumé'],['dossiers','Les dossiers']]],['🚀 Agir',[['outils','Le quiz et l\'auto-évaluation'],['@fiche','Ma fiche acteur'],['reseau','Le réseau'],['contact','Contact'],['@qui','Qui sommes-nous ?']]]];

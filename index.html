@@ -1397,6 +1397,14 @@ details.sec-num>summary>.sec-n{left:12px!important}
 .rsm-toc a::before{width:30px!important;height:30px!important;font-size:15px!important}
 
 .rsm-key{background:#FFF6E0;border-left:4px solid #F2B33D;border-radius:10px;padding:10px 14px;font-weight:600}
+
+#coop{background:#fff;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px rgba(20,40,90,.08)}
+.coop-l{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.coop-l li{background:#F1F7F9;border-radius:12px;padding:10px 12px;line-height:1.4}
+.coop-n{margin:0;line-height:1.5}
+.grat{margin:14px 0;text-align:center;background:#FFF6E0;border:2px solid #F2B33D;border-radius:16px;padding:12px 14px;line-height:1.5}
+
+.sec-add,.px-h.sec-t,.qs-t.sec-t{flex-wrap:nowrap!important}
 </style>
 </head>
 <body>
@@ -2433,6 +2441,10 @@ function phraseNode(){ const w=h('section',{class:'phr',id:'phrase'}); const P=s
   PHR.forEach(([k,t])=>{ const b=h('button',{type:'button',class:'phr-c','data-k':k},`<span class="phr-l">${k.toUpperCase()}</span><span>${t}</span>`); b.onclick=()=>{ if(P.voted) return; P.choix=P.choix===k?null:k; save(); paint(); }; g.appendChild(b); });
   vote.onclick=()=>{ if(!P.choix||P.voted) return; P.voted=true; save(); paint(); fetch(PHR_API+P.choix+'/up').catch(()=>{}).finally(()=>setTimeout(showRes,400)); };
   w.append(g,vote,res); paint(); if(P.voted) showRes(); return w; }
+const COOP_HTML=`<p class="sec-add">Comment nous coopérons</p>
+<ul class="coop-l"><li>🧭 <b>Votre autonomie</b> est préservée</li><li>💶 <b>Vos compétences</b> sont reconnues et rémunérées</li><li>🧰 <b>Outils, méthodes et ressources</b> sont mutualisés</li><li>🤝 <b>La coopération</b> entre acteurs est facilitée</li><li>🌱 <b>Des projets communs</b> se construisent pas à pas</li></ul>
+<p class="coop-n">Géomédiation ne cherche pas à réunir toutes les compétences dans une structure unique, mais à <b>faciliter leur complémentarité</b>.</p>`;
+const GRAT_HTML=`<p class="grat">🎁 <b>Des activités gratuites</b> · Rien n'est payé avant un <b>premier contact</b> · <b>Devis gratuit</b></p>`;
 const RESUME_HTML=`<div class="rsm">
 <p class="rsm-sub">Elle porte pourtant un nom&nbsp;: la <b>géographie</b>.</p>
 <nav class="rsm-toc" aria-label="Sommaire du résumé"><b>📋 Au sommaire</b><ol><li><a href="#" onclick="document.getElementById('rs1').scrollIntoView({behavior:'smooth',block:'start'});return false">🏭 L'économie d'échelle</a></li><li><a href="#" onclick="document.getElementById('rs2').scrollIntoView({behavior:'smooth',block:'start'});return false">🍇 Le vignoble bordelais</a></li><li><a href="#" onclick="document.getElementById('rs3').scrollIntoView({behavior:'smooth',block:'start'});return false">👕 Les vêtements</a></li><li><a href="#" onclick="document.getElementById('rs4').scrollIntoView({behavior:'smooth',block:'start'});return false">🌍 Le contexte</a></li><li><a href="#" onclick="document.getElementById('rs5').scrollIntoView({behavior:'smooth',block:'start'});return false">🧩 Pourquoi ça se dégrade ?</a></li><li><a href="#" onclick="document.getElementById('rs6').scrollIntoView({behavior:'smooth',block:'start'});return false">🚀 Les étapes</a></li><li><a href="#" onclick="document.getElementById('rs7').scrollIntoView({behavior:'smooth',block:'start'});return false">💛 Et soi ?</a></li></ol></nav>
@@ -2529,10 +2541,10 @@ function restructure(){
     methode:['f-method','principe'],
     region:['thw-d','f-enjeux','paradoxe',plusItem('La clé'),plusItem('Le chemin'),'f-tv'],
     soi:[soiSec,'soi'],
-    pourqui:['vous','mode','f-offres'],
+    pourqui:['vous','mode','f-offres',h('section',{class:'rv in',id:'gratuit'},GRAT_HTML)],
     resume:[h('section',{class:'rv in',id:'resume-c'},RESUME_HTML)],
     dossiers:['f-docs','qs',R.querySelector(':scope>.bonus-card')],
-    reseau:['agir-go','f-reponse','f-pros','f-med','f-soon'],
+    reseau:['agir-go',h('section',{class:'rv in',id:'coop'},COOP_HTML),'f-reponse','f-pros','f-med','f-soon'],
     outils:['f-quiz','f-accomp'],
     contact:[(()=>{ const q=h('section',{class:'qui rv in',id:'qui'},`<p class="qui-h">👋 Qui sommes-nous&nbsp;?</p><p>Géomédiation est née de <b>15 ans d'enquête de terrain</b>, menée par <b>Othman Kerrache</b>, géographe spécialisé dans l'<b>organisation territoriale concertée</b> et médiateur territorial indépendant.</p><p>Aujourd'hui, un <b>réseau de médiateurs et de professionnels</b> la fait vivre, en France et dans la francophonie.</p>`); return q; })(),'f-faq','contact']};
   const imgs=plusB?[...plusB.querySelectorAll(':scope>.plus-l')].pop():null;

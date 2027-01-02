@@ -1409,6 +1409,8 @@ details.sec-num>summary>.sec-n{left:12px!important}
 #home1 .hs-dom{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 14px!important;text-align:center}
 #home1 .hs-dom b{font:800 clamp(24px,6.4vw,32px)/1.15 var(--display,sans-serif);color:var(--clay)!important;background:none!important;letter-spacing:-.01em}
 #home1 .hs-dom span{display:inline-block;font:600 clamp(16px,4.3vw,19px)/1.3 var(--body,sans-serif);color:#14285A;padding:4px 16px;border-radius:999px;background:#EEF6F8;border:1px solid #CFE3E8}
+
+#home1 .acts .act:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -2380,7 +2382,7 @@ function renderHome(){
   add(audNode());
   add(fold('f-offres','💼 Nos accompagnements','Du foyer à la région : une méthode à chaque échelle',[offresNode()]));
   add(fold('f-accomp','📊 Mon auto-évaluation','Individuelle et collective, en 2 minutes',F2));
-  add(fold('f-quiz','💭 Le sondage','5 questions pour donner votre avis',[quizNode()]));
+  add(fold('f-quiz','💭 Le sondage','1 minute pour donner votre avis',[quizNode()]));
   add(h('p',{class:'grp-h rv',id:'g-reseau'},`<span class="gt">🤝 Le réseau<small>Trouver les bons acteurs, ou nous rejoindre</small></span>`));
   add(h('section',{class:'px rv',id:'paradoxe'},`<p class="px-h">Comment accélérer la transition&nbsp;?</p>
     <p class="px-l">Démocratie, écologie, solidarité&nbsp;: des <b>milliers de citoyens</b> s'engagent… mais <b>chacun dans son coin</b>.</p>
@@ -2524,13 +2526,14 @@ function restructure(){
     <button type="button" class="rsm-banner" data-t="resume"><span class="rb-e">🧭</span><b>Pourquoi personne ne parle de la science de l'organisation de notre société&nbsp;?</b><span class="rb-s">Le résumé complet →</span></button>
     <p class="pil pa" id="h-agir"><span class="sec-n">2</span>🚀 Agir <small>à votre rythme</small></p>
     <div class="acts">
-      <button type="button" class="act a3" data-a="quiz"><span>🎯</span><b>Le quiz</b><small>8 questions : êtes-vous prêt ?</small></button>
+      <button type="button" class="act a2" data-a="sondage"><span>💭</span><b>Le sondage</b><small>1 minute pour donner votre avis</small></button>
+      <button type="button" class="act a3" data-a="quiz"><span>🎯</span><b>Le quiz</b><small>2 minutes : êtes-vous prêt ?</small></button>
       <button type="button" class="act a4" data-a="eval"><span>📊</span><b>Mon auto-évaluation</b><small>Individuelle et collective, en 2 minutes</small></button>
       <button type="button" class="act a1" data-a="fiche"><span>📇</span><b>Ma fiche acteur</b><small>Vos objectifs… et les bons partenaires</small></button>
       <button type="button" class="act a2" data-a="reseau"><span>🤝</span><b>Le réseau</b><small>Trouver un médiateur, un pro… ou nous rejoindre</small></button>
     </div>`);
   home.querySelectorAll('.niv4 [data-d]').forEach(b=>b.onclick=()=>go('dream',b.dataset.d)); home.querySelectorAll('[data-t]').forEach(b=>b.onclick=e=>{ e.preventDefault(); tabGo(b.dataset.t); });
-  home.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='fiche') go('recap'); else if(a==='reseau') tabGo('reseau'); else if(a==='quiz') location.href='quiz.html'; else navGo('f-accomp'); });
+  home.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; if(a==='fiche') go('recap'); else if(a==='reseau') tabGo('reseau'); else if(a==='sondage') navGo('f-quiz'); else if(a==='quiz') location.href='quiz.html'; else navGo('f-accomp'); });
   const first=R.firstElementChild&&R.firstElementChild.id==='tabSub'?R.firstElementChild.nextSibling:R.firstElementChild;
   R.insertBefore(home,first);
   if(stats){ stats.classList.add('proof'); home.after(stats); }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le quiz Géomédiation · Et si tout venait de l'organisation ?</title>
+<meta name="description" content="8 questions pour tester votre regard sur l'organisation de notre société. Prêt ?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="🎯 Le quiz Géomédiation : et si tout venait de l'organisation ?">
+<meta property="og:description" content="8 questions pour tester votre regard sur l'organisation de notre société. Combien aurez-vous ?">
+<meta property="og:image" content="https://kerracheothman-design.github.io/Site-geomediation-/social/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<style>
+@font-face{font-family:Bricolage;src:local('Bricolage Grotesque')}
+*{box-sizing:border-box}
+html{background:#2C2A85}body{margin:0;min-height:100vh;background-attachment:fixed;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#152033;background:linear-gradient(160deg,#0F8A94,#1C5DA8 55%,#2C2A85);display:flex;flex-direction:column;align-items:center;padding:18px 14px 30px}
+a{color:#0E6E7E}
+.top{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:14px}
+.brand{font-weight:800;letter-spacing:.14em;color:#F2B33D;text-decoration:none;font-size:15px}
+.count{font-weight:700;font-size:14px;opacity:.9}
+.bar{width:100%;max-width:560px;height:8px;border-radius:8px;background:rgba(255,255,255,.22);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2B33D,#E0574A);border-radius:8px;transition:width .4s}
+.card{width:100%;max-width:560px;background:#fff;border-radius:24px;padding:24px 20px;box-shadow:0 14px 40px rgba(10,20,60,.35)}
+.tag{display:inline-block;background:#FFF1D1;color:#7A5200;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.15;margin:0 0 12px;color:#14285A}
+h1 em{font-style:normal;color:#E0574A}
+.q{font-size:clamp(20px,5.4vw,25px);line-height:1.3;font-weight:800;color:#14285A;margin:0 0 18px}
+.hint{font-size:14px;color:#4A5A6C;margin:-8px 0 14px;font-weight:600}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid #D5E2EA;background:#F7FAFC;border-radius:16px;padding:14px 16px;min-height:56px;font-weight:700;font-size:17px;line-height:1.3;font-family:inherit;color:#152033;cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+.opt:hover{border-color:#1C5DA8}
+.opt:active{transform:scale(.98)}
+.opt .l{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#14285A;color:#fff;font-size:15px}
+.opt.sel{border-color:#1C5DA8;background:#EAF1FB}
+.opt.ok{border-color:#1E9E63;background:#E3F6EC}
+.opt.ok .l{background:#1E9E63}
+.opt.ko{border-color:#D8453A;background:#FDE8E6}
+.opt.ko .l{background:#D8453A}
+.opt[disabled]{cursor:default}
+.vf{grid-template-columns:1fr 1fr}
+.vf .opt{justify-content:center;font-size:20px;min-height:72px}
+.fb{margin-top:16px;border-radius:16px;padding:16px;line-height:1.5;font-size:16px;display:none}
+.fb.show{display:block;animation:pop .25s ease-out}
+.fb.good{background:#E3F6EC;border:2px solid #1E9E63}
+.fb.bad{background:#FFF4E0;border:2px solid #F2B33D}
+.fb b.v{display:block;font-size:18px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 22px;min-height:52px;font-weight:800;font-size:17px;font-family:inherit;cursor:pointer;text-decoration:none}
+.go{background:linear-gradient(120deg,#F2B33D,#E0574A);color:#fff;box-shadow:0 6px 18px rgba(224,87,74,.35);width:100%;margin-top:18px}
+.ghost{background:#EEF4F7;color:#14285A}
+.score{font-size:64px;font-weight:900;line-height:1;color:#E0574A;margin:6px 0}
+.score small{font-size:28px;color:#14285A}
+.share{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.share a,.share button{font-size:15px}
+.wa{background:#25D366;color:#fff}.fbk{background:#1877F2;color:#fff}.li{background:#0A66C2;color:#fff}.cp{background:#14285A;color:#fff}
+.native{grid-column:1/-1;background:linear-gradient(120deg,#0E6E7E,#1C5DA8);color:#fff}
+.more{margin-top:18px;display:grid;gap:10px}
+.note{color:rgba(255,255,255,.85);font-size:13px;margin-top:16px;text-align:center;max-width:520px}
+@keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="index.html">GÉOMÉDIATION</a><span class="count" id="count"></span></div>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<main class="card" id="card" aria-live="polite"></main>
+<p class="note">Le regard de la Géomédiation sur l'organisation de notre société.</p>
+<script>
+const Q=[
+ {t:'vf',q:'Tous les problèmes individuels et collectifs proviennent de l\u2019organisation de la société.',a:0,
+  x:'C\u2019est le point de départ de la Géomédiation : <b>et si nos problèmes venaient de l\u2019organisation de notre société\u00a0?</b> Mieux s\u2019organiser, c\u2019est ouvrir l\u2019accès aux solutions, pour soi comme pour tous.'},
+ {t:'mc',q:'Quelle science étudie l\u2019organisation de la société\u00a0?',o:['La géographie','La sociologie','L\u2019économie','La biologie'],a:0,
+  x:'<b>La géographie</b>, même si toutes les disciplines y contribuent. La géographie étudie justement <b>les liens entre toutes les disciplines</b> et les rend intelligibles pour améliorer l\u2019organisation de la société\u00a0: équilibre des écosystèmes, équilibre économique et <b>partage équitable du pouvoir</b>, pour favoriser la coopération des acteurs.'},
+ {t:'vf',q:'Tout ce que je vis est la projection de ma psychologie et de mes choix, construits par mon environnement.',a:0,
+  x:'Notre psychologie est construite par notre environnement… et notre environnement est le reflet de notre psychologie. Comprendre ce lien, c\u2019est se donner les moyens d\u2019<b>améliorer les deux</b>.'},
+ {t:'vf',q:'Ce qui se passe sur Terre est la conséquence des décisions des banques centrales, qui coordonnent leur impact à Bâle.',a:0,
+  x:'Les décisions des banques centrales, coordonnées à <b>Bâle</b>, pèsent sur tout\u00a0: <b>budgets, endettement, multinationales, médias, universités, valeur des matières premières et des devises</b>… Celui qui finance décide.'},
+ {t:'vf',q:'La paix intérieure, c\u2019est l\u2019équilibre entre le féminin et le masculin.',a:0,
+  x:'Le <b>féminin</b>\u00a0: contemplation, observation, tendresse. Le <b>masculin</b>\u00a0: contrôle, autorité, changement. La paix intérieure naît de leur équilibre.'},
+ {t:'mc',q:'Laquelle de ces phrases vous semble juste\u00a0?',o:['Je suis une âme (éternelle) et j\u2019ai un corps (fini)','Je suis un corps (fini) et j\u2019ai une âme (éternelle\u00a0?)'],a:0,
+  x:'<b>Je suis une âme éternelle, et j\u2019ai un corps.</b> Ce que l\u2019on <b>a</b>, on ne peut pas le garder éternellement\u00a0: on a un corps, qui est fini. Ce que l\u2019on <b>est</b>, l\u2019âme, est éternel.'},
+ {t:'vf',q:'On ne peut pas améliorer une situation si l\u2019on accepte que tout est parfait.',a:1,
+  x:'<b>Faux\u00a0!</b> On peut d\u2019autant plus améliorer une situation qu\u2019on accepte que <b>tout est parfait dans la réalité</b>, conséquence de l\u2019intelligence de l\u2019univers. Et on ne voit pleinement la beauté de toute chose et le sens de chaque événement que si l\u2019on a <b>des outils pour améliorer notre réalité</b>.'},
+ {t:'ms',q:'Pourquoi le Sud-Ouest a-t-il le plus de chances d\u2019expérimenter un changement de système\u00a0?',h:'Cochez toutes les bonnes réponses, puis validez.',
+  o:['La maîtrise de son bassin hydrographique','Un esprit ni nationaliste, ni indépendantiste','Une situation démographique, industrielle et économique favorable','Une situation agricole favorable','Le sentiment de pouvoir produire intelligemment ce dont la population a besoin'],a:[0,1,2,3,4],
+  x:'<b>Toutes les réponses sont bonnes\u00a0!</b> Le Sud-Ouest réunit toutes ces conditions pour devenir une <b>région pilote</b>… et inspirer les autres.'}
+];
+const L='ABCDE';let i=-1,score=0;
+const card=document.getElementById('card'),bar=document.getElementById('bar'),count=document.getElementById('count');
+function intro(){bar.style.width='0';count.textContent='';card.innerHTML=`<span class="tag">🎯 Le quiz</span><h1>Et si tout venait de l\u2019<em>organisation</em>\u00a0?</h1><p style="font-size:18px;line-height:1.5;margin:0 0 6px"><b>8 questions</b> pour tester votre regard sur notre société.</p><p style="font-size:16px;color:#4A5A6C;margin:0">Combien aurez-vous\u00a0?</p><button class="btn go" id="start">C\u2019est parti\u00a0! 🚀</button>`;document.getElementById('start').onclick=next}
+function next(){i++;if(i>=Q.length)return end();const d=Q[i];count.textContent=`Question ${i+1} / ${Q.length}`;bar.style.width=(i/Q.length*100)+'%';
+ let h=`<span class="tag">Question ${i+1}</span><p class="q">${d.q}</p>`;
+ if(d.t==='vf') h+=`<div class="opts vf"><button class="opt" data-k="0">✅ Vrai</button><button class="opt" data-k="1">❌ Faux</button></div>`;
+ else {if(d.h)h+=`<p class="hint">${d.h}</p>`;h+=`<div class="opts">`+d.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span>${o}</button>`).join('')+`</div>`; if(d.t==='ms')h+=`<button class="btn go" id="val">Valider</button>`;}
+ h+=`<div class="fb" id="fb"></div>`;card.innerHTML=h;card.scrollIntoView({block:'start',behavior:'smooth'});
+ const bs=[...card.querySelectorAll('.opt')];
+ if(d.t==='ms'){bs.forEach(b=>b.onclick=()=>b.classList.toggle('sel'));document.getElementById('val').onclick=()=>{const s=bs.filter(b=>b.classList.contains('sel')).map(b=>+b.dataset.k);if(!s.length)return;const ok=s.length===d.a.length&&d.a.every(k=>s.includes(k));bs.forEach(b=>{b.disabled=true;b.classList.remove('sel');b.classList.add(d.a.includes(+b.dataset.k)?'ok':'ko')});document.getElementById('val').remove();show(ok)}}
+ else bs.forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===d.a;bs.forEach(x=>{x.disabled=true;if(+x.dataset.k===d.a)x.classList.add('ok');else if(x===b)x.classList.add('ko')});show(ok)});
+}
+function show(ok){if(ok)score++;const d=Q[i],fb=document.getElementById('fb');fb.className='fb show '+(ok?'good':'bad');fb.innerHTML=`<b class="v">${ok?'🎉 Bien vu\u00a0!':'🤔 Pas tout à fait…'}</b>${d.x}<button class="btn go" id="nx">${i<Q.length-1?'Question suivante →':'Voir mon score 🏆'}</button>`;bar.style.width=((i+1)/Q.length*100)+'%';document.getElementById('nx').onclick=next}
+function end(){count.textContent='Terminé\u00a0!';bar.style.width='100%';
+ const m=score===Q.length?'Vous pensez déjà comme un géomédiateur\u00a0! 🌍':score>=4?'Vous êtes sur la bonne voie… et si on allait plus loin\u00a0?':'Et si on en parlait\u00a0? Tout commence par une question.';
+ const url=location.href.split('#')[0].split('?')[0];const txt=`J\u2019ai fait ${score}/${Q.length} au quiz Géomédiation 🎯 Et si tout venait de l\u2019organisation de notre société\u00a0? Et toi, combien\u00a0?`;
+ const e=encodeURIComponent;
+ card.innerHTML=`<span class="tag">🏆 Votre score</span><div class="score">${score}<small> / ${Q.length}</small></div><p style="font-size:19px;font-weight:800;color:#14285A;line-height:1.35;margin:10px 0 4px">${m}</p><p style="color:#4A5A6C;margin:0">Défiez vos proches\u00a0: partagez le quiz\u00a0!</p>
+ <div class="share">${navigator.share?'<button class="btn native" id="nat">📤 Partager</button>':''}
+ <a class="btn wa" href="https://wa.me/?text=${e(txt+' '+url)}" target="_blank" rel="noopener">WhatsApp</a>
+ <a class="btn fbk" href="https://www.facebook.com/sharer/sharer.php?u=${e(url)}" target="_blank" rel="noopener">Facebook</a>
+ <a class="btn li" href="https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}" target="_blank" rel="noopener">LinkedIn</a>
+ <button class="btn cp" id="cp">🔗 Copier le lien</button></div>
+ <div class="more"><a class="btn go" style="margin-top:0" href="index.html">Découvrir la méthode →</a><button class="btn ghost" id="again">↺ Rejouer</button></div>`;
+ const nat=document.getElementById('nat');if(nat)nat.onclick=()=>navigator.share({title:'Le quiz Géomédiation',text:txt,url}).catch(()=>{});
+ document.getElementById('cp').onclick=async e2=>{try{await navigator.clipboard.writeText(txt+' '+url);e2.target.textContent='✅ Lien copié'}catch(_){prompt('Copiez ce lien :',url)}};
+ document.getElementById('again').onclick=()=>{i=-1;score=0;intro()};
+}
+intro();
+</script>
+</body>
+</html>
